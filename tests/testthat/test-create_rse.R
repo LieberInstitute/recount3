@@ -47,3 +47,27 @@ test_that("Check non-standard recount3_url", {
         test_url
     )
 })
+
+test_that("Samples without exon-exon junctions get counts of 0", {
+    ## SRP187599 has 119 samples, but 6 of them have no exon-exon junction
+    ## reads and are not in the jxn files.
+    ## See https://github.com/LieberInstitute/recount3/issues/34
+    expect_message(
+        rse_jxn_SRP187599 <- create_rse_manual(
+            "SRP187599",
+            "data_sources/sra",
+            type = "jxn",
+            verbose = FALSE
+        ),
+        "6 samples have no exon-exon junction reads"
+    )
+    expect_equal(ncol(rse_jxn_SRP187599), 119L)
+    expect_s4_class(assay(rse_jxn_SRP187599, "counts"), "dgTMatrix")
+    no_jxn <- c(
+        "SRR8671321", "SRR8671322", "SRR8671324",
+        "SRR8671384", "SRR8671389", "SRR8671404"
+    )
+    jxn_reads <- Matrix::colSums(assay(rse_jxn_SRP187599, "counts"))
+    expect_true(all(jxn_reads[no_jxn] == 0))
+    expect_true(all(jxn_reads[!names(jxn_reads) %in% no_jxn] > 0))
+})

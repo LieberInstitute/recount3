@@ -1,3 +1,15 @@
+# recount3 1.24.9
+
+BUG FIXES
+
+* `create_rse()` and `create_rse_manual()` with `type = "jxn"` no longer fail
+with the error `'NA' indices are not (yet?) supported for sparse Matrices`
+for projects where some samples have no exon-exon junction reads, such as
+SRP187599. These samples are not in the exon-exon junction files, so they now
+get counts of 0, and a message lists them. Resolves
+<https://github.com/LieberInstitute/recount3/issues/34>.
+* This version has the same code and documentation as recount3 1.25.12.
+
 # recount3 1.24.8
 
 DOCUMENTATION
