@@ -132,7 +132,7 @@
 create_rse <-
     function(project_info,
     type = c("gene", "exon", "jxn"),
-    annotation = annotation_options(project_info$organism),
+    annotation = annotation_options(project_info$organism, recount3_url),
     bfc = recount3_cache(),
     jxn_format = c("ALL", "UNIQUE"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
@@ -157,14 +157,19 @@ create_rse <-
         .check_columns(project_info, c("project", "project_home", "organism"))
 
         type <- match.arg(type)
-        annotation <- match.arg(annotation)
+        organism <- .check_organism(
+            project_info$organism,
+            recount3_url,
+            arg = "project_info$organism"
+        )
+        annotation <- .check_annotation(annotation, organism, recount3_url)
         jxn_format <- match.arg(jxn_format)
 
         rse <- create_rse_manual(
             project = project_info$project,
             project_home = project_info$project_home,
             type = type,
-            organism = project_info$organism,
+            organism = organism,
             annotation = annotation,
             bfc = bfc,
             jxn_format = jxn_format,

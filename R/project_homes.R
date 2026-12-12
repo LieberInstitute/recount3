@@ -33,7 +33,7 @@
 project_homes <-
     function(organism = c("human", "mouse", "rat", "pig", "rabbit"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")) {
-        organism <- match.arg(organism)
+        organism <- .check_organism(organism, recount3_url)
 
         ## Choose cached values if they exist
         option_name <- paste0("recount3_organism_", organism, "_project_homes_URL_", recount3_url)

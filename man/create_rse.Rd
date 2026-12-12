@@ -7,7 +7,7 @@
 create_rse(
   project_info,
   type = c("gene", "exon", "jxn"),
-  annotation = annotation_options(project_info$organism),
+  annotation = annotation_options(project_info$organism, recount3_url),
   bfc = recount3_cache(),
   jxn_format = c("ALL", "UNIQUE"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
@@ -23,7 +23,8 @@ project to work on using \code{available_projects()}.}
 exon, or exon-exon junction counts.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
-download. Only used when \code{type} is either \code{gene} or \code{exon}.}
+download. Only used when \code{type} is either \code{gene} or \code{exon}. See
+\code{annotation_options()} for the options.}
 
 \item{bfc}{A \link[BiocFileCache:BiocFileCache-class]{BiocFileCache-class}
 object where the files will be cached to, typically created by

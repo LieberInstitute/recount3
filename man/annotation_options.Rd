@@ -4,12 +4,29 @@
 \alias{annotation_options}
 \title{List available annotation options for a given organism}
 \usage{
-annotation_options(organism = c("human", "mouse", "rat", "pig", "rabbit"))
+annotation_options(
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
+  recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")
+)
 }
 \arguments{
 \item{organism}{A \code{character(1)} specifying which organism you want to
 download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
-\code{"pig"}, or \code{"rabbit"}.}
+\code{"pig"}, or \code{"rabbit"}. Other organisms work with your own
+\code{recount3_url}, as explained in \code{annotation_options()}.}
+
+\item{recount3_url}{A \code{character(1)} specifying the home URL for \code{recount3}
+or a local directory where you have mirrored \code{recount3}. Defaults to
+\url{http://duffel.rail.bio/recount3}, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
+\url{https://recount-opendata.s3.amazonaws.com/recount3/release} from
+\url{https://registry.opendata.aws/recount/} (the same files that duffel
+redirects to) or from IDIES at JHU \url{https://idies.jhu.edu/recount3/data}
+(which redirects to \url{https://data.idies.jhu.edu/recount3/data/}), which only
+has the data from the original \code{recount3} release for human and mouse. You
+can
+set the R option \code{recount3_url} (for example in your \code{.Rprofile}) if
+you have a favorite mirror.}
 }
 \value{
 A \code{character()} vector with the supported annotation options for the
@@ -30,6 +47,36 @@ the main annotation is \code{"ensembl"}, which corresponds to:
 2019, which is the same across Ensembl releases 105 to 111).
 }
 }
+\section{Custom organisms and annotations}{
+
+With your own \code{recount3_url}, such as a local directory with the output of
+\href{https://github.com/langmead-lab/monorail-external}{Monorail} in the
+\code{recount3} directory structure, you can use other organisms and
+annotations. The organism is the name of its directory at \code{recount3_url},
+and can only have letters, numbers, \verb{_}, or \code{-}. The annotations are listed
+in the \verb{<recount3_url>/<organism>/annotation_index} tab-delimited file,
+with the columns \code{annotation} (the name you use in \code{create_rse()}) and
+\code{annotation_ext} (the code in the file names, see \code{annotation_ext()}), and
+optionally the columns \code{source}, \code{version}, \code{genome}, and \code{documentation}
+used by \code{annotation_info()}. For example:
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{annotation	annotation_ext	source	version	genome
+ensembl	Z111	Ensembl	111	danRer11
+}\if{html}{\out{</div>}}
+
+If there is no \code{annotation_index} file in a local \code{recount3_url}, the
+annotations are the ones with a
+\verb{<organism>/annotations/gene_sums/<organism>.gene_sums.<annotation_ext>.gtf.gz}
+file, and they are named after their \code{annotation_ext}. For \code{"human"},
+\code{"mouse"}, \code{"rat"}, \code{"pig"}, and \code{"rabbit"}, the custom annotations are
+added to the ones listed above. Custom organisms don't have the sequence
+lengths in the \code{seqinfo()} of the objects made by \code{create_rse()}, and
+\code{create_hub()} doesn't support them.
+
+For the \code{recount3} servers, only the organisms and annotations listed above
+are available.
+}
+
 \examples{
 
 annotation_options("human")

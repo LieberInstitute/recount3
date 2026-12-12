@@ -130,15 +130,15 @@ create_rse_manual <- function(project,
     ),
     type = c("gene", "exon", "jxn"),
     organism = c("human", "mouse", "rat", "pig", "rabbit"),
-    annotation = annotation_options(organism),
+    annotation = annotation_options(organism, recount3_url),
     bfc = recount3_cache(),
     jxn_format = c("ALL", "UNIQUE"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
     verbose = getOption("recount3_verbose", TRUE)) {
     project_home <- match.arg(project_home)
     type <- match.arg(type)
-    organism <- match.arg(organism)
-    annotation <- match.arg(annotation)
+    organism <- .check_organism(organism, recount3_url)
+    annotation <- .check_annotation(annotation, organism, recount3_url)
     jxn_format <- match.arg(jxn_format)
 
     ## First the metadata which is the smallest

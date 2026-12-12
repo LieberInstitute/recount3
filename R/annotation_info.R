@@ -41,7 +41,23 @@
 annotation_info <- function(
     organism = c("human", "mouse", "rat", "pig", "rabbit"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")) {
-    organism <- match.arg(organism, several.ok = TRUE)
+    if (!identical(organism, .recount3_organisms)) {
+        if (!is.character(organism) || length(organism) == 0) {
+            cli::cli_abort(c(
+                "{.arg organism} should be a {.cls character} vector with the
+                names of the organisms.",
+                "x" = "You supplied {.obj_type_friendly {organism}}."
+            ))
+        }
+        organism <- unique(vapply(
+            organism,
+            .check_organism,
+            character(1),
+            recount3_url = recount3_url,
+            arg = "organism",
+            USE.NAMES = FALSE
+        ))
+    }
 
     gencode_doc <- "https://www.gencodegenes.org/pages/data_format.html"
     ensembl_doc <- "https://www.ensembl.org/info/website/upload/gff.html"
@@ -120,15 +136,21 @@ annotation_info <- function(
     )
 
     res <- do.call(rbind, lapply(organism, function(org) {
+        ann <- .annotation_table(org, recount3_url)
         x <- info[[org]]
-        stopifnot(identical(x$annotation, annotation_options(org)))
-        x$annotation_ext <- vapply(
-            x$annotation,
-            annotation_ext,
-            character(1),
-            organism = org,
-            USE.NAMES = FALSE
+        if (is.null(x)) {
+            x <- ann[0, colnames(ercc)]
+        }
+        stopifnot(all(x$annotation %in% ann$annotation))
+        ## Custom annotations at your own recount3_url, described by their
+        ## annotation_index file
+        ## Related to https://github.com/LieberInstitute/recount3/issues/16
+        x <- rbind(
+            x,
+            ann[!ann$annotation %in% x$annotation, colnames(ercc)]
         )
+        x <- x[match(ann$annotation, x$annotation), ]
+        x$annotation_ext <- ann$annotation_ext
         for (type in c("gene", "exon")) {
             x[[paste0(type, "_gtf")]] <- vapply(
                 x$annotation,

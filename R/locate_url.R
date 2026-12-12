@@ -12,11 +12,13 @@
 #' (one per `sample`).
 #' @param organism A `character(1)` specifying which organism you want to
 #' download data from. Supported options are `"human"`, `"mouse"`, `"rat"`,
-#' `"pig"`, or `"rabbit"`.
+#' `"pig"`, or `"rabbit"`. Other organisms work with your own
+#' `recount3_url`, as explained in `annotation_options()`.
 #' @param sample A `character()` vector with the sample ID(s) you want to
 #' download.
 #' @param annotation A `character(1)` specifying which annotation you want to
-#' download. Only used when `type` is either `gene` or `exon`.
+#' download. Only used when `type` is either `gene` or `exon`. See
+#' `annotation_options()` for the options.
 #' @param jxn_format A `character(1)` specifying whether the exon-exon junction
 #' files are derived from all the reads (`ALL`) or only the uniquely mapping
 #' read counts (`UNIQUE`). Note that `UNIQUE` is only available for some
@@ -142,7 +144,7 @@ locate_url <-
         type = c("metadata", "gene", "exon", "jxn", "bw"),
         organism = c("human", "mouse", "rat", "pig", "rabbit"),
         sample = NULL,
-        annotation = annotation_options(organism),
+        annotation = annotation_options(organism, recount3_url),
         jxn_format = c("ALL", "UNIQUE"),
         recount3_url = getOption(
             "recount3_url",
@@ -151,8 +153,8 @@ locate_url <-
     ) {
         project_home <- match.arg(project_home)
         type <- match.arg(type)
-        organism <- match.arg(organism)
-        annotation <- match.arg(annotation)
+        organism <- .check_organism(organism, recount3_url)
+        annotation <- .check_annotation(annotation, organism, recount3_url)
         jxn_format <- match.arg(jxn_format)
 
         ## Define the base directories
@@ -167,7 +169,11 @@ locate_url <-
 
         ## Define the annotation to work with
         ann_ext <-
-            annotation_ext(organism = organism, annotation = annotation)
+            annotation_ext(
+                organism = organism,
+                annotation = annotation,
+                recount3_url = recount3_url
+            )
 
         ## Define the file extensions
         file_ext <- paste0(

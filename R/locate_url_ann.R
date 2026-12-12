@@ -22,11 +22,11 @@
 #' locate_url_ann(type = "exon", organism = "pig", annotation = "ercc")
 locate_url_ann <- function(type = c("gene", "exon"),
     organism = c("human", "mouse", "rat", "pig", "rabbit"),
-    annotation = annotation_options(organism),
+    annotation = annotation_options(organism, recount3_url),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")) {
     type <- match.arg(type)
-    organism <- match.arg(organism)
-    annotation <- match.arg(annotation)
+    organism <- .check_organism(organism, recount3_url)
+    annotation <- .check_annotation(annotation, organism, recount3_url)
 
     ## Define the base directories
     base_dir <- switch(type,
@@ -36,7 +36,11 @@ locate_url_ann <- function(type = c("gene", "exon"),
 
     ## Define the annotation to work with
     ann_ext <-
-        annotation_ext(organism = organism, annotation = annotation)
+        annotation_ext(
+            organism = organism,
+            annotation = annotation,
+            recount3_url = recount3_url
+        )
 
     base_file <- paste0(organism, ".", base_dir, ".", ann_ext)
     url <-
