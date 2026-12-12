@@ -73,10 +73,8 @@ transform_counts <- function(rse,
     ...) {
 
     ## Check inputs
-    stopifnot(is(rse, "RangedSummarizedExperiment"))
-    stopifnot("raw_counts" %in% assayNames(rse))
-    stopifnot(is.logical(round))
-    stopifnot(length(round) == 1)
+    .check_rse(rse)
+    .check_flag(round)
 
     ## Check RSE details
     counts <- SummarizedExperiment::assay(rse, "raw_counts")
@@ -187,11 +185,12 @@ compute_scale_factors <- function(x,
     by <- match.arg(by)
 
     ## Check inputs
-    stopifnot(all(c(auc, avg_mapped_read_length, mapped_reads, "external_id") %in% colnames(x)))
-    stopifnot(length(targetSize) == 1)
-    stopifnot(is.numeric(targetSize) || is.integer(targetSize))
-    stopifnot(length(L) == 1)
-    stopifnot(is.numeric(L) || is.integer(L))
+    .check_columns(
+        x,
+        c(auc, avg_mapped_read_length, mapped_reads, "external_id")
+    )
+    .check_number(targetSize)
+    .check_number(L)
 
     if (by == "auc") {
         # L cancels out:
@@ -269,7 +268,7 @@ is_paired_end <- function(x,
     avg_mapped_read_length = "recount_qc.star.average_mapped_length",
     avg_read_length = "recount_seq_qc.avg_len") {
     if (is(x, "RangedSummarizedExperiment")) x <- colData(x)
-    stopifnot(all(c(avg_read_length, avg_mapped_read_length, "external_id") %in% colnames(x)))
+    .check_columns(x, c(avg_read_length, avg_mapped_read_length, "external_id"))
     ratio <- round(x[[avg_mapped_read_length]] / x[[avg_read_length]], 0)
     if (!all(ratio %in% c(1, 2))) {
         cli::cli_warn(
@@ -349,9 +348,9 @@ is_paired_end <- function(x,
 #' plot(recount2 ~ recount3, data = recount_readsums)
 #' abline(a = 0, b = 1, col = "purple", lwd = 2, lty = 2)
 compute_read_counts <- function(rse, round = TRUE, avg_mapped_read_length = "recount_qc.star.average_mapped_length") {
-    stopifnot(is(rse, "RangedSummarizedExperiment"))
-    stopifnot("raw_counts" %in% assayNames(rse))
-    stopifnot(avg_mapped_read_length %in% colnames(colData(rse)))
+    .check_rse(rse)
+    .check_columns(colData(rse), avg_mapped_read_length, arg = "colData(rse)")
+    .check_flag(round)
 
 
     counts <- t(t(assays(rse)$raw_counts) / colData(rse)[[avg_mapped_read_length]])

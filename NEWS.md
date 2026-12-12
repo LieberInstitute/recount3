@@ -1,3 +1,14 @@
+# recount3 1.25.9
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* The checks of the inputs of `transform_counts()`, `compute_scale_factors()`,
+`is_paired_end()`, `compute_read_counts()`, `create_rse()`, `read_metadata()`,
+and `create_hub()` now use `cli` instead of `stopifnot()`. The errors now
+explain what was expected and what you supplied, such as which columns are
+missing. This finishes the switch to `cli` and `rlang` from recount3 1.25.2.
+Resolves <https://github.com/LieberInstitute/recount3/issues/51>.
+
 # recount3 1.25.8
 
 DOCUMENTATION
