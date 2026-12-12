@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.6</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
       </span>
     </div>
 
@@ -57,6 +57,12 @@
       <small>Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.7" id="recount3-1257">recount3 1.25.7<a class="anchor" aria-label="anchor" href="#recount3-1257"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>The objects made by <code><a href="../reference/create_rse.html">create_rse()</a></code> now have a complete <code>seqinfo()</code>: the length of each sequence, which ones are circular (like <code>chrM</code>), and the UCSC name of the reference genome (<code>hg38</code>, <code>mm10</code>, <code>rn7</code>, <code>susScr11</code>, or <code>oryCun2</code>). The genome is <code>NA</code> for the ERCC and SIRV spike-in controls. Resolves <a href="https://github.com/LieberInstitute/recount3/issues/1" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/1</a>.</li>
+<li>New function <code><a href="../reference/annotation_info.html">annotation_info()</a></code>, which describes each annotation: its source, version, reference genome, the URLs of its files, and a link to its documentation, which explains the columns of the <code>rowRanges()</code> such as the <code>tag</code> column from GENCODE. <code><a href="../reference/create_rse.html">create_rse()</a></code> stores this information for the annotation it used in <code>metadata(rse)$annotation_info</code> for gene and exon objects.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.6" id="recount3-1256">recount3 1.25.6<a class="anchor" aria-label="anchor" href="#recount3-1256"></a></h2>
 <p>DOCUMENTATION</p>

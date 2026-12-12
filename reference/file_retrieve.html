@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.6</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
       </span>
     </div>
 
@@ -99,6 +99,7 @@ updates.</p></dd>
     <h2>See also</h2>
     <div class="dont-index"><p>Other internal functions for accessing the recount3 data:
 <code><a href="annotation_ext.html">annotation_ext()</a></code>,
+<code><a href="annotation_info.html">annotation_info()</a></code>,
 <code><a href="create_rse_manual.html">create_rse_manual()</a></code>,
 <code><a href="locate_url.html">locate_url()</a></code>,
 <code><a href="locate_url_ann.html">locate_url_ann()</a></code>,
@@ -118,22 +119,22 @@ updates.</p></dd>
 <span class="r-in"><span><span class="va">local_SRP009615_meta</span> <span class="op">&lt;-</span> <span class="fu">file_retrieve</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    url <span class="op">=</span> <span class="va">url_SRP009615_meta</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:05:36 caching file sra.sra.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:05:37 caching file sra.recount_project.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:05:37 caching file sra.recount_qc.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:05:37 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:05:38 caching file sra.recount_pred.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:09 caching file sra.sra.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:09 caching file sra.recount_project.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:10 caching file sra.recount_qc.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:10 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:11 caching file sra.recount_pred.SRP009615.MD.gz.</span>
 <span class="r-in"><span><span class="va">local_SRP009615_meta</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                           sra.sra.SRP009615.MD.gz </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>             "/github/home/.cache/R/recount3/1fb016f9ec45_sra.sra.SRP009615.MD.gz" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                               sra.recount_project.SRP009615.MD.gz </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "/github/home/.cache/R/recount3/1fb043e06006_sra.recount_project.SRP009615.MD.gz" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                    sra.recount_qc.SRP009615.MD.gz </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      "/github/home/.cache/R/recount3/1fb014acb492_sra.recount_qc.SRP009615.MD.gz" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                sra.recount_seq_qc.SRP009615.MD.gz </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   "/github/home/.cache/R/recount3/1fb0c1e7cd9_sra.recount_seq_qc.SRP009615.MD.gz" </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                  sra.recount_pred.SRP009615.MD.gz </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    "/github/home/.cache/R/recount3/1fb041ce9432_sra.recount_pred.SRP009615.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                          sra.sra.SRP009615.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             "/github/home/.cache/R/recount3/32a58d151cf_sra.sra.SRP009615.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                              sra.recount_project.SRP009615.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "/github/home/.cache/R/recount3/32a51f0d506_sra.recount_project.SRP009615.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                   sra.recount_qc.SRP009615.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      "/github/home/.cache/R/recount3/32a2aab4103_sra.recount_qc.SRP009615.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                               sra.recount_seq_qc.SRP009615.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  "/github/home/.cache/R/recount3/32a56e91ca7_sra.recount_seq_qc.SRP009615.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                 sra.recount_pred.SRP009615.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    "/github/home/.cache/R/recount3/32a6f70f9a3_sra.recount_pred.SRP009615.MD.gz" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Download the gene counts file for project SRP009615</span></span></span>
 <span class="r-in"><span><span class="va">url_SRP009615_gene</span> <span class="op">&lt;-</span> <span class="fu"><a href="locate_url.html">locate_url</a></span><span class="op">(</span></span></span>
@@ -144,10 +145,10 @@ updates.</p></dd>
 <span class="r-in"><span><span class="va">local_SRP009615_gene</span> <span class="op">&lt;-</span> <span class="fu">file_retrieve</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    url <span class="op">=</span> <span class="va">url_SRP009615_gene</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:05:38 caching file sra.gene_sums.SRP009615.G026.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:11 caching file sra.gene_sums.SRP009615.G026.gz.</span>
 <span class="r-in"><span><span class="va">local_SRP009615_gene</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                               sra.gene_sums.SRP009615.G026.gz </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> "/github/home/.cache/R/recount3/1fb077f3d7b4_sra.gene_sums.SRP009615.G026.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                             sra.gene_sums.SRP009615.G026.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "/github/home/.cache/R/recount3/32a1595a20_sra.gene_sums.SRP009615.G026.gz" </span>
 </code></pre></div>
     </div>
   </div>

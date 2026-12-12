@@ -32,7 +32,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.6</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
       </span>
     </div>
 
@@ -206,7 +206,7 @@ to cite the package and the overall approach. Thank you!</p>
 <span><span class="co">#&gt;   project_. doi:10.18129/B9.bioc.recount3</span></span>
 <span><span class="co">#&gt;   &lt;https://doi.org/10.18129/B9.bioc.recount3&gt;.</span></span>
 <span><span class="co">#&gt;   https://github.com/LieberInstitute/recount3 - R package version</span></span>
-<span><span class="co">#&gt;   1.25.6, &lt;http://www.bioconductor.org/packages/recount3&gt;.</span></span>
+<span><span class="co">#&gt;   1.25.7, &lt;http://www.bioconductor.org/packages/recount3&gt;.</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   Wilks C, Zheng SC, Chen FY, Charles R, Solomon B, Ling JP, Imada EL,</span></span>
 <span><span class="co">#&gt;   Zhang D, Joseph L, Leek JT, Jaffe AE, Nellore A, Collado-Torres L,</span></span>
@@ -243,13 +243,13 @@ data.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Find all available human projects</span></span>
 <span><span class="va">human_projects</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/available_projects.html">available_projects</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:14 caching file sra.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:15 caching file gtex.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:15 caching file tcga.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:15 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:16 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:16 caching file ega.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:17 caching file LIBD.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:48 caching file sra.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:48 caching file gtex.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:49 caching file tcga.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:49 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:50 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:50 caching file ega.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:50 caching file LIBD.recount_project.MD.gz.</span></span>
 <span></span>
 <span><span class="co">## Find the project you are interested in,</span></span>
 <span><span class="co">## here we use SRP009615 as an example</span></span>
@@ -260,25 +260,26 @@ data.</p>
 <span></span>
 <span><span class="co">## Create a RangedSummarizedExperiment (RSE) object at the gene level</span></span>
 <span><span class="va">rse_gene_SRP009615</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span><span class="va">proj_info</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:21 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:22 caching file sra.sra.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:22 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:22 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:23 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:23 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:24 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:24 caching file human.gene_sums.G026.gtf.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:24 downloading and reading the counts: 12 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:55 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:56 caching file sra.sra.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:56 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:56 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:57 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:57 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:57 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:58 caching file human.gene_sums.G026.gtf.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:58 downloading and reading the counts: 12 samples across</span></span>
 <span><span class="co">#&gt;   63856 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:25 caching file sra.gene_sums.SRP009615.G026.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:25 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:58 caching file sra.gene_sums.SRP009615.G026.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:59 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span></span>
 <span><span class="co">## Explore that RSE object</span></span>
 <span><span class="va">rse_gene_SRP009615</span></span>
 <span><span class="co">#&gt; class: RangedSummarizedExperiment </span></span>
 <span><span class="co">#&gt; dim: 63856 12 </span></span>
-<span><span class="co">#&gt; metadata(8): time_created recount3_version ... annotation recount3_url</span></span>
+<span><span class="co">#&gt; metadata(9): time_created recount3_version ... recount3_url</span></span>
+<span><span class="co">#&gt;   annotation_info</span></span>
 <span><span class="co">#&gt; assays(1): raw_counts</span></span>
 <span><span class="co">#&gt; rownames(63856): ENSG00000278704.1 ENSG00000277400.1 ...</span></span>
 <span><span class="co">#&gt;   ENSG00000182484.15_PAR_Y ENSG00000227159.8_PAR_Y</span></span>
@@ -528,13 +529,13 @@ as shown below. This will return a <code><a href="https://rdrr.io/r/base/data.fr
 lists the unique project IDs.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">human_projects</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/available_projects.html">available_projects</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:25 caching file sra.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:26 caching file gtex.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:26 caching file tcga.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:27 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:27 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:27 caching file ega.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:28 caching file LIBD.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:59 caching file sra.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:00 caching file gtex.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:00 caching file tcga.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:00 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:01 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:01 caching file ega.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:02 caching file LIBD.recount_project.MD.gz.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">human_projects</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 8882    6</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">human_projects</span><span class="op">)</span></span>
@@ -679,6 +680,23 @@ Sanchez, Collado-Torres, Wilks et al., 2020</a>)</li>
 (release 105 for mRatBN7.2), pig (release 111 for Sscrofa11.1), and
 rabbit (the OryCun2.0 gene build from May 2019, which is the same across
 releases 105 to 111)</li>
+</ul>
+<p>You can find more details about each annotation, such as its version,
+reference genome, and a link to its documentation, with
+<code><a href="../reference/annotation_info.html">annotation_info()</a></code>. The documentation explains the columns
+of the <code>rowRanges()</code> of the objects made by
+<code><a href="../reference/create_rse.html">create_rse()</a></code>, like the <code>tag</code> column from
+GENCODE.</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/annotation_info.html">annotation_info</a></span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"annotation"</span>, <span class="st">"source"</span>, <span class="st">"version"</span>, <span class="st">"genome"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;    annotation                 source                         version genome</span></span>
+<span><span class="co">#&gt; 1 gencode_v26                GENCODE                 26 (Ensembl 88)   hg38</span></span>
+<span><span class="co">#&gt; 2 gencode_v29                GENCODE                 29 (Ensembl 94)   hg38</span></span>
+<span><span class="co">#&gt; 3 fantom6_cat            FANTOM6 CAT                         FANTOM6   hg38</span></span>
+<span><span class="co">#&gt; 4      refseq                 RefSeq          annotation release 109   hg38</span></span>
+<span><span class="co">#&gt; 5        ercc ERCC spike-in controls                    92 sequences   &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; 6        sirv SIRV spike-in controls 7 sequences with 69 transcripts   &lt;NA&gt;</span></span></code></pre></div>
+<ul>
 <li>
 <a href="https://www.nist.gov/programs-projects/external-rna-controls-consortium" class="external-link">ERCC</a>:
 External RNA Controls Consortium <a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>, commercially available from <a href="https://www.thermofisher.com/order/catalog/product/4456740#/4456740" class="external-link">ThermoFisher
@@ -714,28 +732,29 @@ reading them, and building the <code>RangedSummarizedExperiment</code>
 (RSE) object. <code><a href="../reference/create_rse.html">create_rse()</a></code> shows several status message
 updates that you can silence with
 <code>suppressMessages(create_rse())</code> if you want to.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Create a RSE object at the gene level</span></span>
 <span><span class="va">rse_gene_SRP009615</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span><span class="va">project_info</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:30 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:30 caching file sra.sra.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:31 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:31 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:31 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:32 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:32 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:32 caching file human.gene_sums.G026.gtf.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:34 downloading and reading the counts: 12 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:05 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:05 caching file sra.sra.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:06 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:06 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:06 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:07 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:07 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:08 caching file human.gene_sums.G026.gtf.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:08 downloading and reading the counts: 12 samples across</span></span>
 <span><span class="co">#&gt;   63856 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:34 caching file sra.gene_sums.SRP009615.G026.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:34 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:08 caching file sra.gene_sums.SRP009615.G026.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:09 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span></span>
 <span><span class="co">## Explore the resulting RSE gene object</span></span>
 <span><span class="va">rse_gene_SRP009615</span></span>
 <span><span class="co">#&gt; class: RangedSummarizedExperiment </span></span>
 <span><span class="co">#&gt; dim: 63856 12 </span></span>
-<span><span class="co">#&gt; metadata(8): time_created recount3_version ... annotation recount3_url</span></span>
+<span><span class="co">#&gt; metadata(9): time_created recount3_version ... recount3_url</span></span>
+<span><span class="co">#&gt;   annotation_info</span></span>
 <span><span class="co">#&gt; assays(1): raw_counts</span></span>
 <span><span class="co">#&gt; rownames(63856): ENSG00000278704.1 ENSG00000277400.1 ...</span></span>
 <span><span class="co">#&gt;   ENSG00000182484.15_PAR_Y ENSG00000227159.8_PAR_Y</span></span>
@@ -753,15 +772,15 @@ for <code>recount2</code>, <code><a href="../reference/create_rse.html">create_r
 about how this RSE object was made under <code><a href="https://pkgs.rstudio.com/rmarkdown/reference/metadata.html" class="external-link">metadata()</a></code>. This
 information is useful in case you share the RSE object and someone else
 wants to be able to re-make the object with the latest data <a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a>.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Information about how this RSE object was made</span></span>
 <span><span class="fu">metadata</span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $time_created</span></span>
-<span><span class="co">#&gt; [1] "2026-12-12 18:06:34 UTC"</span></span>
+<span><span class="co">#&gt; [1] "2026-12-12 19:45:09 UTC"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $recount3_version</span></span>
 <span><span class="co">#&gt;           package ondiskversion loadedversion                        path</span></span>
-<span><span class="co">#&gt; recount3 recount3        1.25.6        1.25.6 /__w/_temp/Library/recount3</span></span>
+<span><span class="co">#&gt; recount3 recount3        1.25.7        1.25.7 /__w/_temp/Library/recount3</span></span>
 <span><span class="co">#&gt;                           loadedpath attached is_base       date       source</span></span>
 <span><span class="co">#&gt; recount3 /__w/_temp/Library/recount3     TRUE   FALSE 2026-12-12 Bioconductor</span></span>
 <span><span class="co">#&gt;          md5ok            library</span></span>
@@ -783,13 +802,23 @@ wants to be able to re-make the object with the latest data <a href="#fn4" class
 <span><span class="co">#&gt; [1] "gencode_v26"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $recount3_url</span></span>
-<span><span class="co">#&gt; [1] "http://duffel.rail.bio/recount3"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "http://duffel.rail.bio/recount3"</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $annotation_info</span></span>
+<span><span class="co">#&gt;   organism  annotation annotation_ext  source         version genome</span></span>
+<span><span class="co">#&gt; 1    human gencode_v26           G026 GENCODE 26 (Ensembl 88)   hg38</span></span>
+<span><span class="co">#&gt;                                         documentation</span></span>
+<span><span class="co">#&gt; 1 https://www.gencodegenes.org/pages/data_format.html</span></span>
+<span><span class="co">#&gt;                                                                                  gene_gtf</span></span>
+<span><span class="co">#&gt; 1 http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G026.gtf.gz</span></span>
+<span><span class="co">#&gt;                                                                                  exon_gtf</span></span>
+<span><span class="co">#&gt; 1 http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.G026.gtf.gz</span></span></code></pre></div>
 <p>The SRP009615 study was composed of 12 samples, for which we have
 63,856 genes in GENCODE v26. The annotation-specific information is
 available through <code>rowRanges()</code> as shown below with the
 <code>gene_id</code> column used to identify genes in each of the
 annotations <a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a>.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Number of genes by number of samples</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 63856    12</span></span>
@@ -850,7 +879,26 @@ annotations <a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a>.</p
 <span><span class="co">#&gt;   ENSG00000182484.15_PAR_Y OTTHUMG00000022677.5         PAR</span></span>
 <span><span class="co">#&gt;    ENSG00000227159.8_PAR_Y OTTHUMG00000022678.1         PAR</span></span>
 <span><span class="co">#&gt;   -------</span></span>
-<span><span class="co">#&gt;   seqinfo: 374 sequences from an unspecified genome; no seqlengths</span></span></code></pre></div>
+<span><span class="co">#&gt;   seqinfo: 374 sequences (1 circular) from hg38 genome</span></span></code></pre></div>
+<p>The <code>seqinfo()</code> of the RSE object includes the length of
+each chromosome or contig, which ones are circular, and the reference
+genome used by <code>recount3</code>.</p>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">## Information about the chromosomes and contigs</span></span>
+<span><span class="fu">seqinfo</span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Seqinfo object with 374 sequences (1 circular) from hg38 genome:</span></span>
+<span><span class="co">#&gt;   seqnames   seqnames seqlengths isCircular genome</span></span>
+<span><span class="co">#&gt;   1        GL000009.2     201709      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   2        GL000194.1     191469      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   3        GL000195.1     182896      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   4        GL000205.2     185591      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   5        GL000209.2     177381      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   ...             ...        ...        ...    ...</span></span>
+<span><span class="co">#&gt;   370            chr8  145138636      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   371            chr9  138394717      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   372            chrM      16569       TRUE   hg38</span></span>
+<span><span class="co">#&gt;   373            chrX  156040895      FALSE   hg38</span></span>
+<span><span class="co">#&gt;   374            chrY   57227415      FALSE   hg38</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="sample-metadata">Sample metadata<a class="anchor" aria-label="anchor" href="#sample-metadata"></a>
@@ -865,7 +913,7 @@ tables include the columns <strong>rail_id</strong>,
 <strong>external_id</strong> and <strong>study</strong> which are used
 for merging the different tables. Finally, **BigWigUrl* provides the URL
 for the BigWig file for the given sample.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Sample metadata</span></span>
 <span><span class="va">recount3_cols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -892,12 +940,12 @@ for the BigWig file for the given sample.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   BigWigURL external_id     rail_id       study </span></span>
 <span><span class="co">#&gt;           1           1           1           1</span></span></code></pre></div>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Explore them all</span></span>
 <span><span class="va">recount3_cols</span></span></code></pre></div>
 <p>For studies from SRA, we can further extract the SRA attributes using
 <code><a href="../reference/expand_sra_attributes.html">expand_sra_attributes()</a></code> as shown below.</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">rse_gene_SRP009615_expanded</span> <span class="op">&lt;-</span></span>
 <span>    <span class="fu"><a href="../reference/expand_sra_attributes.html">expand_sra_attributes</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615_expanded</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span><span class="op">)</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">ncol</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615_expanded</span><span class="op">)</span><span class="op">)</span><span class="op">]</span></span>
@@ -951,14 +999,14 @@ To further understand them, check the <em><a href="https://bioconductor.org/pack
 DOI <a href="https://doi.org/10.12688/f1000research.12223.1" class="external-link">10.12688/f1000research.12223.1</a>.
 To highlight that these are raw base-pair coverage counts, they are
 stored in the “raw_counts” assay</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">assayNames</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "raw_counts"</span></span></code></pre></div>
 <p>Using <code><a href="../reference/transform_counts.html">transform_counts()</a></code> you can scale the counts and
 assign them to the “counts” assays slot to use them in downstream
 packages such as <em><a href="https://bioconductor.org/packages/3.24/DESeq2" class="external-link">DESeq2</a></em> and
 <em><a href="https://bioconductor.org/packages/3.24/limma" class="external-link">limma</a></em>.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Once you have your RSE object, you can transform the raw coverage</span></span>
 <span><span class="co">## base-pair coverage counts using transform_counts().</span></span>
 <span><span class="co">## For RPKM, TPM or read outputs, check the details in transform_counts().</span></span>
@@ -984,31 +1032,32 @@ might be interested in. For instance, you might want to study expression
 at the <strong>exon</strong> expression level instead of
 <strong>gene</strong>. To do so, use the <code>type</code> argument in
 <code><a href="../reference/create_rse.html">create_rse()</a></code> as shown below.</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Create a RSE object at the exon level</span></span>
 <span><span class="va">rse_exon_SRP009615</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span></span>
 <span>    <span class="va">proj_info</span>,</span>
 <span>    type <span class="op">=</span> <span class="st">"exon"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:34 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:35 caching file sra.sra.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:35 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:35 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:36 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:36 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:37 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:37 caching file human.exon_sums.G026.gtf.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:54 downloading and reading the counts: 12 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:09 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:10 caching file sra.sra.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:10 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:10 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:11 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:11 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:11 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:12 caching file human.exon_sums.G026.gtf.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:30 downloading and reading the counts: 12 samples across</span></span>
 <span><span class="co">#&gt;   1299686 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:55 caching file sra.exon_sums.SRP009615.G026.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:06:57 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:30 caching file sra.exon_sums.SRP009615.G026.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:32 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span></span>
 <span><span class="co">## Explore the resulting RSE exon object</span></span>
 <span><span class="va">rse_exon_SRP009615</span></span>
 <span><span class="co">#&gt; class: RangedSummarizedExperiment </span></span>
 <span><span class="co">#&gt; dim: 1299686 12 </span></span>
-<span><span class="co">#&gt; metadata(8): time_created recount3_version ... annotation recount3_url</span></span>
+<span><span class="co">#&gt; metadata(9): time_created recount3_version ... recount3_url</span></span>
+<span><span class="co">#&gt;   annotation_info</span></span>
 <span><span class="co">#&gt; assays(1): raw_counts</span></span>
 <span><span class="co">#&gt; rownames(1299686): GL000009.2|56140|58376|- GL000194.1|53594|54832|-</span></span>
 <span><span class="co">#&gt;   ... chrY|57213880|57213964|- chrY|57214350|57214397|-</span></span>
@@ -1023,7 +1072,7 @@ at the <strong>exon</strong> expression level instead of
 <p>Each exon is shown in this output, so, you might have to filter the
 exons of interest. Unlike in <code>recount2</code>, these are actual
 exons and not disjoint exons <a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a>.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Exon annotation information</span></span>
 <span><span class="fu">rowRanges</span><span class="op">(</span><span class="va">rse_exon_SRP009615</span><span class="op">)</span></span>
 <span><span class="co">#&gt; GRanges object with 1299686 ranges and 21 metadata columns:</span></span>
@@ -1145,7 +1194,7 @@ exons and not disjoint exons <a href="#fn6" class="footnote-ref" id="fnref6"><su
 <span><span class="co">#&gt;     chrY|57213880|57213964|- OTTHUMT00000058841.1 PGO:0000005        &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;     chrY|57214350|57214397|- OTTHUMT00000058841.1 PGO:0000005        &lt;NA&gt;</span></span>
 <span><span class="co">#&gt;   -------</span></span>
-<span><span class="co">#&gt;   seqinfo: 374 sequences from an unspecified genome; no seqlengths</span></span>
+<span><span class="co">#&gt;   seqinfo: 374 sequences (1 circular) from hg38 genome</span></span>
 <span></span>
 <span><span class="co">## Exon ids are repeated because a given exon can be part of</span></span>
 <span><span class="co">## more than one transcript</span></span>
@@ -1157,7 +1206,7 @@ might need to use a high performance computing environment. To help you
 proceed with caution, <code><a href="../reference/create_rse.html">create_rse()</a></code> shows how many features
 and samples it’s trying to access. So if you get an out of memory error,
 you’ll know why that happened.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Check how much memory the gene and exon RSE objects use</span></span>
 <span><span class="fu">lobstr</span><span class="fu">::</span><span class="fu"><a href="https://lobstr.r-lib.org/reference/obj_size.html" class="external-link">obj_size</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 30.94 MB</span></span>
@@ -1177,26 +1226,26 @@ of the data, the counts are provided using a sparse matrix object from
 <em><a href="https://CRAN.R-project.org/package=Matrix" class="external-link">Matrix</a></em>.
 Thus exon-exon junction files can be less memory demanding than the exon
 RSE files.</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Create a RSE object at the exon-exon junction level</span></span>
 <span><span class="va">rse_jxn_SRP009615</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span></span>
 <span>    <span class="va">proj_info</span>,</span>
 <span>    type <span class="op">=</span> <span class="st">"jxn"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:01 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:01 caching file sra.sra.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:02 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:02 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:02 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:03 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:03 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:03 caching file sra.junctions.SRP009615.ALL.RR.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:05 downloading and reading the counts: 12 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:37 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:37 caching file sra.sra.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:38 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:38 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:38 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:39 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:39 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:40 caching file sra.junctions.SRP009615.ALL.RR.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:41 downloading and reading the counts: 12 samples across</span></span>
 <span><span class="co">#&gt;   281448 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:05 caching file sra.junctions.SRP009615.ALL.MM.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:05 matching exon-exon junction counts with the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:06 caching file sra.junctions.SRP009615.ALL.ID.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 18:07:06 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:41 caching file sra.junctions.SRP009615.ALL.MM.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:42 matching exon-exon junction counts with the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:42 caching file sra.junctions.SRP009615.ALL.ID.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:45:42 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span></span>
 <span><span class="co">## Explore the resulting RSE exon-exon junctions object</span></span>
@@ -1257,7 +1306,7 @@ RSE files.</p>
 <span><span class="co">#&gt;   chrY:56848810-56851543:-                      0                      0</span></span>
 <span><span class="co">#&gt;   chrY:56850515-56850921:+                      0                      0</span></span>
 <span><span class="co">#&gt;   -------</span></span>
-<span><span class="co">#&gt;   seqinfo: 97 sequences from an unspecified genome; no seqlengths</span></span>
+<span><span class="co">#&gt;   seqinfo: 97 sequences (1 circular) from hg38 genome</span></span>
 <span></span>
 <span><span class="co">## Memory used</span></span>
 <span><span class="fu">lobstr</span><span class="fu">::</span><span class="fu"><a href="https://lobstr.r-lib.org/reference/obj_size.html" class="external-link">obj_size</a></span><span class="op">(</span><span class="va">rse_jxn_SRP009615</span><span class="op">)</span></span>
@@ -1275,7 +1324,7 @@ However, you might want to exclude the overlapping exonic parts from the
 counts. If that’s the case or if you are interested in specific regions
 of the <code>hg38</code>/<code>mm10</code> genomes, you might want to
 access the coverage BigWig files.</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## BigWig file names</span></span>
 <span><span class="co">## The full URL is stored in BigWigUrl</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/basename.html" class="external-link">basename</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">rse_gene_SRP009615</span><span class="op">$</span><span class="va">BigWigURL</span><span class="op">)</span><span class="op">)</span></span>
@@ -1315,7 +1364,7 @@ changed in the source</p>
 <p>If you want to inspect which files you have downloaded or even delete
 them, them you’ll want to use <code><a href="../reference/recount3_cache_files.html">recount3_cache_files()</a></code> and
 <code><a href="../reference/recount3_cache_rm.html">recount3_cache_rm()</a></code> as illustrated below.</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## List the URLs of the recount3 data that you have downloaded</span></span>
 <span><span class="fu"><a href="../reference/recount3_cache_files.html">recount3_cache_files</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/sra.recount_project.MD.gz"                       </span></span>
@@ -1396,7 +1445,7 @@ them, them you’ll want to use <code><a href="../reference/recount3_cache_files
 <span><span class="co">#&gt; [76] "http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/67/SRP103067/sra.recount_qc.SRP103067.MD.gz"     </span></span>
 <span><span class="co">#&gt; [77] "http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/67/SRP103067/sra.recount_seq_qc.SRP103067.MD.gz" </span></span>
 <span><span class="co">#&gt; [78] "http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/67/SRP103067/sra.recount_pred.SRP103067.MD.gz"</span></span></code></pre></div>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Delete the recount3 files from your cache</span></span>
 <span><span class="fu"><a href="../reference/recount3_cache_rm.html">recount3_cache_rm</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
@@ -1606,7 +1655,7 @@ Obenchain, Hester, and Pagès, 2019</a>)</li>
 2011</a>)</li>
 </ul>
 <p>Code for creating the vignette</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Create the vignette</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/rstudio/rmarkdown" class="external-link">"rmarkdown"</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="https://pkgs.rstudio.com/rmarkdown/reference/render.html" class="external-link">render</a></span><span class="op">(</span><span class="st">"recount3-quickstart.Rmd"</span>, <span class="st">"BiocStyle::html_document"</span><span class="op">)</span><span class="op">)</span></span>
@@ -1614,14 +1663,14 @@ Obenchain, Hester, and Pagès, 2019</a>)</li>
 <span><span class="co">## Extract the R code</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="st"><a href="https://yihui.org/knitr/" class="external-link">"knitr"</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/knit.html" class="external-link">knit</a></span><span class="op">(</span><span class="st">"recount3-quickstart.Rmd"</span>, tangle <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Clean up</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/files.html" class="external-link">file.remove</a></span><span class="op">(</span><span class="st">"quickstartRef.bib"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p>Date the vignette was generated.</p>
-<pre><code><span><span class="co">#&gt; [1] "2026-12-12 18:07:07 UTC"</span></span></code></pre>
+<pre><code><span><span class="co">#&gt; [1] "2026-12-12 19:45:44 UTC"</span></span></code></pre>
 <p>Wallclock time spent generating the vignette.</p>
-<pre><code><span><span class="co">#&gt; Time difference of 1.06 mins</span></span></code></pre>
+<pre><code><span><span class="co">#&gt; Time difference of 1.13 mins</span></span></code></pre>
 <p><code>R</code> session information.</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #00BBBB; font-weight: bold;">─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt;  <span style="color: #555555; font-style: italic;">setting </span> <span style="color: #555555; font-style: italic;">value</span></span></span>
@@ -1709,7 +1758,7 @@ Obenchain, Hester, and Pagès, 2019</a>)</li>
 <span><span class="co">#&gt;  ragg                   1.6.0      <span style="color: #555555;">2026-12-09</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  Rcpp                   1.1.2      <span style="color: #555555;">2026-07-05</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  RCurl                  1.98-1.20  <span style="color: #555555;">2026-08-21</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
-<span><span class="co">#&gt;  recount3             * 1.25.6     <span style="color: #555555;">2026-12-12</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor</span></span></span>
+<span><span class="co">#&gt;  recount3             * 1.25.7     <span style="color: #555555;">2026-12-12</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor</span></span></span>
 <span><span class="co">#&gt;  RefManageR             1.4.0      <span style="color: #555555;">2022-09-30</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  restfulr               0.0.17     <span style="color: #555555;">2026-06-11</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  rjson                  0.2.23     <span style="color: #555555;">2024-09-16</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
@@ -1773,7 +1822,7 @@ package version 2.13.0. 2025. <a href="https://henrikbengtsson.github.io/R.utils
 Files</em>. R package version 1.0.12. 2021. <a href="https://github.com/cboettig/knitcitations" class="external-link uri">https://github.com/cboettig/knitcitations</a>.</p>
 <p>[6] L. Collado-Torres. <em>Explore and download data from the
 recount3 project</em>. <a href="https://github.com/LieberInstitute/recount3" class="external-link uri">https://github.com/LieberInstitute/recount3</a> - R package
-version 1.25.6. 2026. DOI: 10.18129/B9.bioc.recount3. <a href="http://www.bioconductor.org/packages/recount3" class="external-link uri">http://www.bioconductor.org/packages/recount3</a>.</p>
+version 1.25.7. 2026. DOI: 10.18129/B9.bioc.recount3. <a href="http://www.bioconductor.org/packages/recount3" class="external-link uri">http://www.bioconductor.org/packages/recount3</a>.</p>
 <p>[7] L. Collado-Torres, A. Nellore, and A. E. Jaffe. “recount
 workflow: Accessing over 70,000 human RNA-seq samples with Bioconductor
 [version 1; referees: 1 approved, 2 approved with reservations]”. In:
