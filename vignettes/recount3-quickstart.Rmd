@@ -466,6 +466,8 @@ rowRanges(rse_jxn_SRP009615)
 lobstr::obj_size(rse_jxn_SRP009615)
 ```
 
+If you want to work with the exon-exon junction raw files directly, note that they come in 3 files: a sparse count matrix in Matrix Market format (`MM`), the junction coordinates (`RR`), and the sample `rail_id`s (`ID`). Row `i` of the `MM` file is the `i`-th junction in the `RR` file, and column `j` is the `j`-th sample in the `ID` file, not counting the header lines. The `ID` file is sorted by `rail_id`, which is not necessarily the order of the samples in the metadata, so you need to match them by `rail_id` as `create_rse()` does. Check the [exon-exon junction files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html#junction-files) documentation for an example.
+
 ## BigWig files
 
 Internally we used `GenomicFeatures::exonicParts()` when processing all annotations in `r Biocpkg('recount3')` instead of `GenomicRanges::disjoin()` that was used in `recount2`. We then re-assembled the counts for each exon/gene to create the count files provided in `r Biocpkg('recount3')`. However, you might want to exclude the overlapping exonic parts from the counts. If that's the case or if you are interested in specific regions of the `hg38`/`mm10` genomes, you might want to access the coverage BigWig files. 

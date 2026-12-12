@@ -1,3 +1,12 @@
+# recount3 1.24.5
+
+DOCUMENTATION
+
+* The vignette now explains how the 3 exon-exon junction raw files (`MM`, `RR`,
+and `ID`) fit together, and links to an example in the documentation website.
+Related to <https://github.com/LieberInstitute/recount3/issues/60>.
+* This version has the same code and documentation as recount3 1.25.8.
+
 # recount3 1.24.4
 
 NEW FEATURES

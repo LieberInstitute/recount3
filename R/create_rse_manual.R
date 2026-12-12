@@ -263,7 +263,9 @@ create_rse_manual <- function(project,
             ))
         }
         ## The samples in the MM jxn table are not in the same order as the
-        ## metadata!
+        ## metadata! The MM rows are the junctions in the RR file, and the MM
+        ## columns are the samples in the ID file, which is sorted by rail_id.
+        ## See https://github.com/LieberInstitute/recount3/issues/60
         jxn_rail <- read.delim(file_retrieve(
             url = jxn_files[grep("\\.ID\\.gz$", jxn_files)],
             bfc = bfc,
