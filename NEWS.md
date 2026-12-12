@@ -1,3 +1,28 @@
+# recount3 1.24.11
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* When a `recount3` server is not available, the error now describes the
+`recount3` servers accurately. Since January 2023, the default `recount3_url`
+<http://duffel.rail.bio/recount3> redirects all the `recount3` files to AWS
+(<https://github.com/nellore/digitalocean-duffel/commit/6004428e>), so when
+duffel is not available, the error suggests using AWS directly or the IDIES
+mirror at <https://data.idies.jhu.edu/recount3/data>, which only has the data
+from the original `recount3` release for human and mouse. When AWS is not
+available, it suggests IDIES instead of duffel.
+* duffel returns a 404 error when a file is not available on AWS. So
+`project_homes()` now treats a missing `homes_index` file at duffel or AWS,
+which always have these files, as a server that is not available instead of
+an invalid `recount3_url`. Related to
+<https://github.com/LieberInstitute/recount3/issues/59>.
+
+DOCUMENTATION
+
+* The documentation of `recount3_url`, the vignette, and the README now explain
+that duffel redirects to AWS, instead of describing duffel as a load balancer
+between AWS and IDIES.
+* This version has the same code and documentation as recount3 1.25.14.
+
 # recount3 1.24.10
 
 SIGNIFICANT USER-VISIBLE CHANGES

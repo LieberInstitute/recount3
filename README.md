@@ -80,7 +80,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>   project_. doi:10.18129/B9.bioc.recount3
 #>   <https://doi.org/10.18129/B9.bioc.recount3>.
 #>   https://github.com/LieberInstitute/recount3 - R package version
-#>   1.25.13, <http://www.bioconductor.org/packages/recount3>.
+#>   1.25.14, <http://www.bioconductor.org/packages/recount3>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -89,7 +89,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>     author = {Leonardo Collado-Torres},
 #>     year = {2026},
 #>     url = {http://www.bioconductor.org/packages/recount3},
-#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.13},
+#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.14},
 #>     doi = {10.18129/B9.bioc.recount3},
 #>   }
 #> 
@@ -178,8 +178,9 @@ The `ReCount` family involves the following teams:
   Deparment](http://jtleek.com/)
 - Data hosted by the [Registry of Open Data on
   AWS](https://registry.opendata.aws/recount/) and [SciServer from IDIES
-  at JHU](https://www.sciserver.org/) through a load balancer called
-  [duffel](https://github.com/nellore/digitalocean-duffel).
+  at JHU](https://www.sciserver.org/). The default `recount3_url` uses
+  the [duffel](https://github.com/nellore/digitalocean-duffel)
+  permalinks, which redirect to the files on AWS since January 2023.
 
 |  |  |  |  |
 |----|----|----|----|

@@ -3,11 +3,31 @@
 ## is not available right now (like a 503 error or no connection).
 ## See https://github.com/LieberInstitute/recount3/issues/59
 
-## The recount3 servers (mirrors) with all the recount3 data
-.recount3_mirrors <- c(
-    "http://duffel.rail.bio/recount3",
-    "https://recount-opendata.s3.amazonaws.com/recount3/release"
+## The recount3 servers:
+## * duffel: the default recount3_url. It provides permalinks that, since
+##   January 2023, redirect all the recount3 files to AWS. See
+##   https://github.com/nellore/digitalocean-duffel/commit/6004428e. If the
+##   file is not available on AWS, duffel returns a 404 error.
+## * aws: the Registry of Open Data on AWS, with all the recount3 data.
+## * idies: SciServer from IDIES at JHU, with only the data from the original
+##   recount3 release for human and mouse.
+.recount3_servers <- c(
+    duffel = "http://duffel.rail.bio/recount3",
+    aws = "https://recount-opendata.s3.amazonaws.com/recount3/release",
+    idies = "https://data.idies.jhu.edu/recount3/data"
 )
+
+## Which recount3 server a URL is from: "duffel", "aws", "idies", or "other"
+.recount3_server <- function(url) {
+    hosts <- c(
+        duffel = "duffel.rail.bio",
+        aws = "recount-opendata.s3.amazonaws.com",
+        idies = "idies.jhu.edu"
+    )
+    host <- sub("^https?://([^/]+).*$", "\\1", url)
+    found <- names(hosts)[host == hosts | endsWith(host, paste0(".", hosts))]
+    if (length(found) == 0) "other" else found[1]
+}
 
 ## Check the status of a URL. Returns a list with:
 ## * ok: whether the URL exists and is available
@@ -44,13 +64,44 @@
 ## the cli messages of other functions.
 .server_down_bullets <- function(url, reason) {
     server <- sub("^(https?://[^/]+).*$", "\\1", url)
-    others <- .recount3_mirrors[!startsWith(url, .recount3_mirrors)]
+    which_server <- .recount3_server(url)
+    duffel <- .recount3_servers[["duffel"]]
+    aws <- .recount3_servers[["aws"]]
+    idies <- .recount3_servers[["idies"]]
+    use_aws <- c(
+        "i" = "You can use the {.pkg recount3} files on AWS directly with
+        {.code options(recount3_url = \"{aws}\")}."
+    )
+    use_idies <- c(
+        "i" = "You can also use the IDIES mirror with
+        {.code options(recount3_url = \"{idies}\")}, which only has the data
+        from the original {.pkg recount3} release for human and mouse."
+    )
+    ## IDIES only has the human and mouse data from the original release
+    if (grepl("/(rat|pig|rabbit)/", url)) {
+        use_idies <- NULL
+    }
+    suggestions <- switch(which_server,
+        duffel = c(
+            "i" = "{.url {server}} redirects to the {.pkg recount3} files on
+            AWS (since January 2023), so the problem might be with either of
+            them.",
+            use_aws,
+            use_idies
+        ),
+        aws = c(
+            use_idies,
+            "i" = "Note that {.url {duffel}} (the
+            default {.arg recount3_url}) redirects to AWS, so it won't help."
+        ),
+        idies = use_aws,
+        c(use_aws, use_idies)
+    )
     bullets <- c(
         "x" = "The server at {.url {server}} is not available right now:
         {reason}",
         "i" = "This is usually temporary, so please try again later.",
-        "i" = "You can also use another {.pkg recount3} server with
-        {.code options(recount3_url = \"{others[1]}\")}.",
+        suggestions,
         "i" = "Check {.url https://rna.recount.bio/docs/raw-files.html} for
         all the {.pkg recount3} servers."
     )

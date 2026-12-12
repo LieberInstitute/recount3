@@ -77,15 +77,22 @@ project_homes <-
             ## Return result found
             return(homes_from_url)
         } else if (!file.exists(recount3_url)) {
-            ## The server is not available right now, such as a 503 error
+            ## The server is not available right now, such as a 503 error.
+            ## duffel and AWS always have the homes_index files, so an error
+            ## like a 404 also means that they are not available right now:
+            ## duffel returns a 404 error when AWS is not available.
             ## See https://github.com/LieberInstitute/recount3/issues/59
-            if (url_status$server_down) {
+            if (url_status$server_down ||
+                .recount3_server(recount3_url) %in% c("duffel", "aws")) {
                 cli::cli_abort(c(
                     "Could not read the list of project homes from
                     {.url {homes_url}}.",
                     .server_down_bullets(homes_url, url_status$reason),
-                    "i" = "If this is not a {.pkg recount3} server, check
-                    that {.arg recount3_url} is correct: {.val {recount3_url}}."
+                    if (.recount3_server(recount3_url) == "other") {
+                        c("i" = "If this is not a {.pkg recount3} server,
+                        check that {.arg recount3_url} is correct:
+                        {.val {recount3_url}}.")
+                    }
                 ))
             }
             cli::cli_abort(c(

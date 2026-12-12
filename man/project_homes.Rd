@@ -15,12 +15,15 @@ download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{
 \code{"pig"}, or \code{"rabbit"}.}
 
 \item{recount3_url}{A \code{character(1)} specifying the home URL for \code{recount3}
-or a local directory where you have mirrored \code{recount3}. Defaults to the
-load balancer \url{http://duffel.rail.bio/recount3}, but can also be
+or a local directory where you have mirrored \code{recount3}. Defaults to
+\url{http://duffel.rail.bio/recount3}, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
 \url{https://recount-opendata.s3.amazonaws.com/recount3/release} from
-\url{https://registry.opendata.aws/recount/} or from
-IDIES at JHU \url{https://idies.jhu.edu/recount3/data} (which redirects to
-\url{https://data.idies.jhu.edu/recount3/data/}). You can
+\url{https://registry.opendata.aws/recount/} (the same files that duffel
+redirects to) or from IDIES at JHU \url{https://idies.jhu.edu/recount3/data}
+(which redirects to \url{https://data.idies.jhu.edu/recount3/data/}), which only
+has the data from the original \code{recount3} release for human and mouse. You
+can
 set the R option \code{recount3_url} (for example in your \code{.Rprofile}) if
 you have a favorite mirror.}
 }
