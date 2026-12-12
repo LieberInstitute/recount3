@@ -95,7 +95,7 @@ The `ReCount` family involves the following teams:
 * [Leonardo Collado-Torres](http://lcolladotor.github.io/) and [Andrew E. Jaffe](http://aejaffe.com/) from [LIBD](https://www.libd.org/)
 * [Abhinav Nellore](https://github.com/nellore)
 * [Jeff Leek's lab at JHBSPH Biostatistics Deparment](http://jtleek.com/)
-* Data hosted by the [Registry of Open Data on AWS](https://registry.opendata.aws/recount/) and [SciServer from IDIES at JHU](https://www.sciserver.org/) through a load balancer called [duffel](https://github.com/nellore/digitalocean-duffel).
+* Data hosted by the [Registry of Open Data on AWS](https://registry.opendata.aws/recount/) and [SciServer from IDIES at JHU](https://www.sciserver.org/). The default `recount3_url` uses the [duffel](https://github.com/nellore/digitalocean-duffel) permalinks, which redirect to the files on AWS since January 2023.
 
 
 | | | | |

@@ -27,6 +27,11 @@ test_that(".url_status() detects servers that can't be reached", {
 })
 
 test_that("project_homes() explains when the server is not available", {
+    ## project_homes() saves the project homes it found in options, so remove
+    ## them for this test
+    saved <- grep("_project_homes_URL_", names(options()), value = TRUE)
+    old_options <- options(stats::setNames(vector("list", length(saved)), saved))
+    on.exit(options(old_options), add = TRUE)
     local_mocked_bindings(.url_status = server_down)
     expect_error(
         project_homes(
@@ -34,20 +39,17 @@ test_that("project_homes() explains when the server is not available", {
             recount3_url = "http://recount3.example.org/server_down"
         ),
         class = "rlang_error",
-        regexp = "not available right now"
+        regexp = "not available"
     )
-    ## Suggest another recount3 server. project_homes() saves the project
-    ## homes it found in an option, so remove it for this test.
-    duffel_option <- "recount3_organism_human_project_homes_URL_http://duffel.rail.bio/recount3"
-    old_options <- options(stats::setNames(list(NULL), duffel_option))
-    on.exit(options(old_options), add = TRUE)
-    expect_error(
-        project_homes(
-            "human",
-            recount3_url = "http://duffel.rail.bio/recount3"
-        ),
-        regexp = "recount-opendata.s3.amazonaws.com"
+    ## Suggest other recount3 servers
+    duffel_error <- tryCatch(
+        project_homes("human", recount3_url = "http://duffel.rail.bio/recount3"),
+        error = conditionMessage
     )
+    ## duffel redirects to AWS, so suggest both AWS directly and IDIES
+    expect_match(duffel_error, "redirects to the recount3 files on")
+    expect_match(duffel_error, "recount-opendata.s3.amazonaws.com", fixed = TRUE)
+    expect_match(duffel_error, "data.idies.jhu.edu", fixed = TRUE)
 
     ## A missing homes_index file still means that recount3_url is not valid
     local_mocked_bindings(.url_status = not_found)
@@ -58,6 +60,27 @@ test_that("project_homes() explains when the server is not available", {
         ),
         regexp = "not a valid supported URL"
     )
+    ## Except for duffel and AWS, which always have the homes_index files:
+    ## duffel returns a 404 error when AWS is not available
+    expect_error(
+        project_homes(
+            "rat",
+            recount3_url = "https://recount-opendata.s3.amazonaws.com/recount3/release"
+        ),
+        regexp = "not available"
+    )
+})
+
+test_that(".recount3_server() identifies the recount3 servers", {
+    expect_equal(.recount3_server("http://duffel.rail.bio/recount3/human"), "duffel")
+    expect_equal(.recount3_server("https://duffel.rail.bio/recount3"), "duffel")
+    expect_equal(
+        .recount3_server("https://recount-opendata.s3.amazonaws.com/recount3/release"),
+        "aws"
+    )
+    expect_equal(.recount3_server("https://idies.jhu.edu/recount3/data"), "idies")
+    expect_equal(.recount3_server("https://data.idies.jhu.edu/recount3/data"), "idies")
+    expect_equal(.recount3_server("http://snaptron.cs.jhu.edu/data/temp/recount3"), "other")
 })
 
 test_that("file_retrieve() uses the cache when the server is not available", {
@@ -81,7 +104,7 @@ test_that("file_retrieve() uses the cache when the server is not available", {
             bfc = bfc
         ),
         class = "rlang_error",
-        regexp = "not available right now"
+        regexp = "not available"
     )
 
     ## A file that doesn't exist still returns NA with a warning

@@ -22,12 +22,15 @@
 #' read counts (`UNIQUE`). Note that `UNIQUE` is only available for some
 #' projects: GTEx and TCGA for human.
 #' @param recount3_url A `character(1)` specifying the home URL for `recount3`
-#' or a local directory where you have mirrored `recount3`. Defaults to the
-#' load balancer <http://duffel.rail.bio/recount3>, but can also be
+#' or a local directory where you have mirrored `recount3`. Defaults to
+#' <http://duffel.rail.bio/recount3>, whose permalinks redirect to the files
+#' on AWS since January 2023. It can also be
 #' <https://recount-opendata.s3.amazonaws.com/recount3/release> from
-#' <https://registry.opendata.aws/recount/> or from
-#' IDIES at JHU <https://idies.jhu.edu/recount3/data> (which redirects to
-#' <https://data.idies.jhu.edu/recount3/data/>). You can
+#' <https://registry.opendata.aws/recount/> (the same files that duffel
+#' redirects to) or from IDIES at JHU <https://idies.jhu.edu/recount3/data>
+#' (which redirects to <https://data.idies.jhu.edu/recount3/data/>), which only
+#' has the data from the original `recount3` release for human and mouse. You
+#' can
 #' set the R option `recount3_url` (for example in your `.Rprofile`) if
 #' you have a favorite mirror.
 #'
