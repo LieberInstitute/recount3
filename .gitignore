@@ -4,3 +4,5 @@
 *.Rproj
 inst/doc
 docs
+## Created by BiocFileCache when the tests use inst/test_files
+inst/test_files/BiocFileCache.sqlite.LOCK
