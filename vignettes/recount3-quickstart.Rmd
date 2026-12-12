@@ -520,6 +520,24 @@ recount3_cache_files()
 
 The main documentation website documents how the raw files should be organized in your mirror or for your own data. You can inspect the structure of the data by checking the internals of `locate_url()` and `locate_url_ann()`. Both functions can be used to get the full list of URLs. In addition, for a given mirror, `available_projects()` will show the local data sources and collections. Finally, `file_retrieve()` won't cache the data if it detects that the data already exists in the local disk.
 
+With your own `recount3_url`, you can also use organisms and annotations that `r Biocpkg('recount3')` doesn't provide, such as the output of [Monorail](https://github.com/langmead-lab/monorail-external) for zebrafish. The `organism` is then the name of its directory at `recount3_url`. The annotations are listed in a `<organism>/annotation_index` tab-delimited file with the columns `annotation` and `annotation_ext`, or for a local directory, found from the `<organism>/annotations/gene_sums/<organism>.gene_sums.<annotation_ext>.gtf.gz` files. Check the _Custom organisms and annotations_ section of `?annotation_options` for the details.
+
+```{r "custom_organism", eval = FALSE}
+## For example, with the output of Monorail for zebrafish at
+## /path/to/recount3/zebrafish and the gene annotation file at
+## /path/to/recount3/zebrafish/annotations/gene_sums/zebrafish.gene_sums.Z111.gtf.gz
+annotation_options("zebrafish", recount3_url = "/path/to/recount3")
+proj_info_zebrafish <- available_projects(
+    "zebrafish",
+    recount3_url = "/path/to/recount3"
+)
+rse_zebrafish <- create_rse(
+    proj_info_zebrafish[1, ],
+    annotation = "Z111",
+    recount3_url = "/path/to/recount3"
+)
+```
+
 In particular, this functionality can be useful if you want to access the data through [Registry of Open Data on AWS](https://registry.opendata.aws/recount/) or at [IDIES](https://idies.jhu.edu/) using [SciServer Compute](https://apps.sciserver.org/compute/), which are the two official mirrors for `recount3` data.
 
 <a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a>

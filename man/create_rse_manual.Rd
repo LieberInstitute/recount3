@@ -9,7 +9,7 @@ create_rse_manual(
   project_home = project_homes(organism = organism, recount3_url = recount3_url),
   type = c("gene", "exon", "jxn"),
   organism = c("human", "mouse", "rat", "pig", "rabbit"),
-  annotation = annotation_options(organism),
+  annotation = annotation_options(organism, recount3_url),
   bfc = recount3_cache(),
   jxn_format = c("ALL", "UNIQUE"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
@@ -27,10 +27,12 @@ exon, or exon-exon junction counts.}
 
 \item{organism}{A \code{character(1)} specifying which organism you want to
 download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
-\code{"pig"}, or \code{"rabbit"}.}
+\code{"pig"}, or \code{"rabbit"}. Other organisms work with your own
+\code{recount3_url}, as explained in \code{annotation_options()}.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
-download. Only used when \code{type} is either \code{gene} or \code{exon}.}
+download. Only used when \code{type} is either \code{gene} or \code{exon}. See
+\code{annotation_options()} for the options.}
 
 \item{bfc}{A \link[BiocFileCache:BiocFileCache-class]{BiocFileCache-class}
 object where the files will be cached to, typically created by

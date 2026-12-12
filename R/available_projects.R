@@ -56,7 +56,7 @@ available_samples <- function(organism = c("human", "mouse", "rat", "pig", "rabb
         organism = organism,
         recount3_url = recount3_url
     )) {
-    organism <- match.arg(organism)
+    organism <- .check_organism(organism, recount3_url)
 
     urls <- file.path(
         recount3_url,
@@ -107,6 +107,12 @@ available_samples <- function(organism = c("human", "mouse", "rat", "pig", "rabb
     samples$organism[samples$organism == "Rattus norvegicus"] <- "rat"
     samples$organism[samples$organism == "Sus scrofa"] <- "pig"
     samples$organism[samples$organism == "Oryctolagus cuniculus"] <- "rabbit"
+    ## Custom organisms use the name of their directory at recount3_url, so
+    ## create_rse() can find their files
+    ## Related to https://github.com/LieberInstitute/recount3/issues/16
+    if (!organism %in% .recount3_organisms) {
+        samples$organism <- organism
+    }
 
     ## Remove study since it's duplicated with project
     stopifnot(identical(samples$project, samples$study))
@@ -198,7 +204,7 @@ available_projects <- function(organism = c("human", "mouse", "rat", "pig", "rab
         organism = organism,
         recount3_url = recount3_url
     )) {
-    organism <- match.arg(organism)
+    organism <- .check_organism(organism, recount3_url)
 
     samples <- available_samples(
         organism = organism,

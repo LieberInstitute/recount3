@@ -1,3 +1,22 @@
+# recount3 1.25.15
+
+NEW FEATURES
+
+* With your own `recount3_url`, such as a local directory with the output of
+Monorail, `recount3` now works with organisms and annotations that it doesn't
+provide, like zebrafish. The organism is the name of its directory at
+`recount3_url`. The annotations are listed in a new
+`<organism>/annotation_index` tab-delimited file with the columns
+`annotation` and `annotation_ext` (and optionally `source`, `version`,
+`genome`, and `documentation`), or for a local directory, found from the
+gene annotation GTF files. See the _Custom organisms and annotations_ section
+of `?annotation_options` for the details. For the `recount3` servers, the
+errors still list the organisms and annotations that are available, now with
+`cli` messages instead of `match.arg()` errors. Resolves
+<https://github.com/LieberInstitute/recount3/issues/16>.
+* `annotation_options()` and `annotation_ext()` have a new `recount3_url`
+argument, which is the last argument so it doesn't change existing code.
+
 # recount3 1.25.14
 
 SIGNIFICANT USER-VISIBLE CHANGES

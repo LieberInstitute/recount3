@@ -6,16 +6,31 @@
 \usage{
 annotation_ext(
   organism = c("human", "mouse", "rat", "pig", "rabbit"),
-  annotation = annotation_options(organism)
+  annotation = annotation_options(organism, recount3_url),
+  recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")
 )
 }
 \arguments{
 \item{organism}{A \code{character(1)} specifying which organism you want to
 download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
-\code{"pig"}, or \code{"rabbit"}.}
+\code{"pig"}, or \code{"rabbit"}. Other organisms work with your own
+\code{recount3_url}, as explained in \code{annotation_options()}.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
 use.}
+
+\item{recount3_url}{A \code{character(1)} specifying the home URL for \code{recount3}
+or a local directory where you have mirrored \code{recount3}. Defaults to
+\url{http://duffel.rail.bio/recount3}, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
+\url{https://recount-opendata.s3.amazonaws.com/recount3/release} from
+\url{https://registry.opendata.aws/recount/} (the same files that duffel
+redirects to) or from IDIES at JHU \url{https://idies.jhu.edu/recount3/data}
+(which redirects to \url{https://data.idies.jhu.edu/recount3/data/}), which only
+has the data from the original \code{recount3} release for human and mouse. You
+can
+set the R option \code{recount3_url} (for example in your \code{.Rprofile}) if
+you have a favorite mirror.}
 }
 \value{
 A \code{character(1)} with the annotation file extension to be used.

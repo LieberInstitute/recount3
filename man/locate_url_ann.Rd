@@ -7,7 +7,7 @@
 locate_url_ann(
   type = c("gene", "exon"),
   organism = c("human", "mouse", "rat", "pig", "rabbit"),
-  annotation = annotation_options(organism),
+  annotation = annotation_options(organism, recount3_url),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")
 )
 }
@@ -17,10 +17,12 @@ counts or exon data.}
 
 \item{organism}{A \code{character(1)} specifying which organism you want to
 download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
-\code{"pig"}, or \code{"rabbit"}.}
+\code{"pig"}, or \code{"rabbit"}. Other organisms work with your own
+\code{recount3_url}, as explained in \code{annotation_options()}.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
-download. Only used when \code{type} is either \code{gene} or \code{exon}.}
+download. Only used when \code{type} is either \code{gene} or \code{exon}. See
+\code{annotation_options()} for the options.}
 
 \item{recount3_url}{A \code{character(1)} specifying the home URL for \code{recount3}
 or a local directory where you have mirrored \code{recount3}. Defaults to

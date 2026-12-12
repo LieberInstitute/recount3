@@ -10,7 +10,7 @@ locate_url(
   type = c("metadata", "gene", "exon", "jxn", "bw"),
   organism = c("human", "mouse", "rat", "pig", "rabbit"),
   sample = NULL,
-  annotation = annotation_options(organism),
+  annotation = annotation_options(organism, recount3_url),
   jxn_format = c("ALL", "UNIQUE"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")
 )
@@ -27,13 +27,15 @@ counts, exon counts, exon-exon junctions or base-pair BigWig coverage files
 
 \item{organism}{A \code{character(1)} specifying which organism you want to
 download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
-\code{"pig"}, or \code{"rabbit"}.}
+\code{"pig"}, or \code{"rabbit"}. Other organisms work with your own
+\code{recount3_url}, as explained in \code{annotation_options()}.}
 
 \item{sample}{A \code{character()} vector with the sample ID(s) you want to
 download.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
-download. Only used when \code{type} is either \code{gene} or \code{exon}.}
+download. Only used when \code{type} is either \code{gene} or \code{exon}. See
+\code{annotation_options()} for the options.}
 
 \item{jxn_format}{A \code{character(1)} specifying whether the exon-exon junction
 files are derived from all the reads (\code{ALL}) or only the uniquely mapping
