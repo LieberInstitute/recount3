@@ -54,6 +54,7 @@ local_SRP009615_gene
 \seealso{
 Other internal functions for accessing the recount3 data:
 \code{\link[=annotation_ext]{annotation_ext()}},
+\code{\link[=annotation_info]{annotation_info()}},
 \code{\link[=create_rse_manual]{create_rse_manual()}},
 \code{\link[=locate_url]{locate_url()}},
 \code{\link[=locate_url_ann]{locate_url_ann()}},

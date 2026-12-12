@@ -1,3 +1,19 @@
+# recount3 1.25.7
+
+NEW FEATURES
+
+* The objects made by `create_rse()` now have a complete `seqinfo()`: the
+length of each sequence, which ones are circular (like `chrM`), and the UCSC
+name of the reference genome (`hg38`, `mm10`, `rn7`, `susScr11`, or `oryCun2`).
+The genome is `NA` for the ERCC and SIRV spike-in controls. Resolves
+<https://github.com/LieberInstitute/recount3/issues/1>.
+* New function `annotation_info()`, which describes each annotation: its
+source, version, reference genome, the URLs of its files, and a link to its
+documentation, which explains the columns of the `rowRanges()` such as the
+`tag` column from GENCODE. `create_rse()` stores this information for the
+annotation it used in `metadata(rse)$annotation_info` for gene and exon
+objects.
+
 # recount3 1.25.6
 
 DOCUMENTATION

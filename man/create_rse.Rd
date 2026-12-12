@@ -50,7 +50,12 @@ updates.}
 \value{
 A
 \link[SummarizedExperiment:RangedSummarizedExperiment-class]{RangedSummarizedExperiment-class}
-object.
+object. Its \code{seqinfo()} has the length of each sequence, which ones are
+circular (like \code{chrM}), and the UCSC name of the reference genome (like
+\code{hg38}), which is \code{NA} for the ERCC and SIRV spike-in controls. For \code{gene}
+and \code{exon} objects, \code{metadata()$annotation_info} describes the annotation
+that was used, including a link to its documentation; see
+\code{annotation_info()}.
 }
 \description{
 Once you have identified a project you want to work with, you can use this

@@ -298,6 +298,12 @@ The main sources are:
 * [RefSeq](https://www.ncbi.nlm.nih.gov/refseq/): NCBI Reference Sequence Database
 * FANTOM6_CAT which was first used with `recount2` `r citep(bib[["recount2fantom"]])`
 * [Ensembl](https://www.ensembl.org/): used for rat (release 105 for mRatBN7.2), pig (release 111 for Sscrofa11.1), and rabbit (the OryCun2.0 gene build from May 2019, which is the same across releases 105 to 111)
+
+You can find more details about each annotation, such as its version, reference genome, and a link to its documentation, with `annotation_info()`. The documentation explains the columns of the `rowRanges()` of the objects made by `create_rse()`, like the `tag` column from GENCODE.
+
+```{r "annotation_info"}
+annotation_info("human")[, c("annotation", "source", "version", "genome")]
+```
 * [ERCC](https://www.nist.gov/programs-projects/external-rna-controls-consortium): External RNA Controls Consortium ^[These are 92 control spike-in sequences that are commonly used in bulk RNA-seq projects.], commercially available from [ThermoFisher Scientific](https://www.thermofisher.com/order/catalog/product/4456740#/4456740)
 * [SIRV](https://www.biorxiv.org/content/10.1101/080747v1) ^[69 controls sequences.], commercially available from [Lexogen](https://www.lexogen.com/sirvs/)
 
@@ -332,6 +338,13 @@ dim(rse_gene_SRP009615)
 
 ## Information about the genes
 rowRanges(rse_gene_SRP009615)
+```
+
+The `seqinfo()` of the RSE object includes the length of each chromosome or contig, which ones are circular, and the reference genome used by `recount3`.
+
+```{r "seqinfo"}
+## Information about the chromosomes and contigs
+seqinfo(rse_gene_SRP009615)
 ```
 
 ## Sample metadata

@@ -57,7 +57,12 @@ updates.}
 \value{
 A
 \link[SummarizedExperiment:RangedSummarizedExperiment-class]{RangedSummarizedExperiment-class}
-object.
+object. Its \code{seqinfo()} has the length of each sequence, which ones are
+circular (like \code{chrM}), and the UCSC name of the reference genome (like
+\code{hg38}), which is \code{NA} for the ERCC and SIRV spike-in controls. For \code{gene}
+and \code{exon} objects, \code{metadata()$annotation_info} describes the annotation
+that was used, including a link to its documentation; see
+\code{annotation_info()}.
 }
 \description{
 This function is used internally by \code{create_rse()} to construct a \code{recount3}
@@ -168,6 +173,7 @@ base-pair coverage counts used in recount2 and recount3.
 \seealso{
 Other internal functions for accessing the recount3 data:
 \code{\link[=annotation_ext]{annotation_ext()}},
+\code{\link[=annotation_info]{annotation_info()}},
 \code{\link[=file_retrieve]{file_retrieve()}},
 \code{\link[=locate_url]{locate_url()}},
 \code{\link[=locate_url_ann]{locate_url_ann()}},

@@ -13,7 +13,12 @@
 #'
 #' @return A
 #'  [RangedSummarizedExperiment-class][SummarizedExperiment::RangedSummarizedExperiment-class]
-#'  object.
+#'  object. Its `seqinfo()` has the length of each sequence, which ones are
+#'  circular (like `chrM`), and the UCSC name of the reference genome (like
+#'  `hg38`), which is `NA` for the ERCC and SIRV spike-in controls. For `gene`
+#'  and `exon` objects, `metadata()$annotation_info` describes the annotation
+#'  that was used, including a link to its documentation; see
+#'  `annotation_info()`.
 #' @export
 #'
 #' @examples
