@@ -81,6 +81,17 @@
 #'     "SRR25424500"
 #' )
 #'
+#' ## Projects added to the human and mouse sra data sources after the
+#' ## original recount3 release also use one directory per sample. For these,
+#' ## locate_url() checks which URL exists.
+#' locate_url(
+#'     "SRP044860",
+#'     "data_sources/sra",
+#'     "bw",
+#'     "human",
+#'     "SRR1525296"
+#' )
+#'
 #' ## Locate the gene counts for a rat project
 #' locate_url(
 #'     "SRP037986",
@@ -228,13 +239,23 @@ locate_url <-
                         )
                 ))
             )
-            ## Data sources added after the original recount3 release (and
-            ## the rat, pig, and rabbit data) store each BigWig file in a
-            ## directory named after the sample
-            if (!.bw_flat_layout(organism, project_home)) {
+            base_file <- paste0(base_file, "_", sample)
+            ## Data sources added after the original recount3 release, the
+            ## rat, pig, and rabbit data, and the projects added to the human
+            ## and mouse sra data sources after the original release store
+            ## each BigWig file in a directory named after the sample
+            if (!.bw_flat_layout(
+                organism,
+                project_home,
+                flat_url = file.path(base_url[1], paste0(base_file[1], file_ext)),
+                sample_url = file.path(
+                    base_url[1],
+                    sample[1],
+                    paste0(base_file[1], file_ext)
+                )
+            )) {
                 base_url <- file.path(base_url, sample)
             }
-            base_file <- paste0(base_file, "_", sample)
         }
 
         ## Construct the final url(s)
@@ -298,10 +319,29 @@ locate_url <-
 ## the last 2 characters of the sample ID (TRUE), as in the original recount3
 ## release for human and mouse, or in a sub-directory named after the sample
 ## ID (FALSE), as for data sources added later and for rat, pig, and rabbit.
-.bw_flat_layout <- function(organism, project_home) {
+## The human and mouse sra data sources have both layouts: the projects added
+## after the original recount3 release use a sub-directory per sample. For
+## these, check which URL of the first sample exists, and use the original
+## layout if neither does or if the URLs can't be checked.
+.bw_flat_layout <- function(organism, project_home, flat_url, sample_url) {
     original_homes <- list(
         human = c("data_sources/sra", "data_sources/gtex", "data_sources/tcga"),
         mouse = "data_sources/sra"
     )
-    project_home %in% original_homes[[organism]]
+    if (!project_home %in% original_homes[[organism]]) {
+        return(FALSE)
+    }
+    if (project_home != "data_sources/sra" || !grepl("^https?://", flat_url)) {
+        return(TRUE)
+    }
+    url_exists <- function(url) {
+        tryCatch(
+            !httr::http_error(httr::HEAD(url, httr::timeout(30))),
+            error = function(e) NA
+        )
+    }
+    if (!isFALSE(url_exists(flat_url))) {
+        return(TRUE)
+    }
+    !isTRUE(url_exists(sample_url))
 }

@@ -1,3 +1,16 @@
+# recount3 1.24.2
+
+BUG FIXES
+
+* `locate_url()` now finds the BigWig files of the projects that were added to
+the human and mouse `sra` data sources after the original `recount3` release,
+which are stored in one directory per sample like the newer data sources. As
+of 2026-12-12, 20 of the 125 new human `sra` projects and 5 of the 28 new
+mouse `sra` projects have BigWig files. For the human and mouse `sra` data
+sources, `locate_url()` checks whether the BigWig file of the first sample
+exists to choose between the two layouts. This change was backported from
+`recount3` version 1.25.4 in Bioconductor devel.
+
 # recount3 1.24.1
 
 NEW FEATURES

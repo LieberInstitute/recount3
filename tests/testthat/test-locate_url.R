@@ -136,6 +136,62 @@ test_that("Locating BigWig URLs with one directory per sample works", {
     )
 })
 
+test_that("Locating BigWig URLs for sra projects added after the original release works", {
+    s3 <- "https://recount-opendata.s3.amazonaws.com/recount3/release"
+    ## SRP044860 was added to the human sra data source after the original
+    ## recount3 release and uses one directory per sample
+    url_new <- locate_url("SRP044860",
+        "data_sources/sra",
+        "bw",
+        sample = c("SRR1525296", "SRR1525385"),
+        recount3_url = s3
+    )
+    expect_equivalent(
+        url_new,
+        paste0(
+            s3,
+            "/human/data_sources/sra/base_sums/60/SRP044860/",
+            c("96/SRR1525296", "85/SRR1525385"),
+            "/sra.base_sums.SRP044860_",
+            c("SRR1525296", "SRR1525385"),
+            ".ALL.bw"
+        )
+    )
+    expect_false(httr::http_error(url_new[1]))
+    url_mouse <- locate_url("SRP183070",
+        "data_sources/sra",
+        "bw",
+        organism = "mouse",
+        sample = "SRR8512384",
+        recount3_url = s3
+    )
+    expect_equivalent(
+        url_mouse,
+        paste0(
+            s3,
+            "/mouse/data_sources/sra/base_sums/70/SRP183070/84/SRR8512384/",
+            "sra.base_sums.SRP183070_SRR8512384.ALL.bw"
+        )
+    )
+    expect_false(httr::http_error(url_mouse))
+    ## Projects from the original release keep their layout
+    url_old <- locate_url("SRP009615",
+        "data_sources/sra",
+        "bw",
+        sample = "SRR387777",
+        recount3_url = s3
+    )
+    expect_equivalent(
+        url_old,
+        paste0(
+            s3,
+            "/human/data_sources/sra/base_sums/15/SRP009615/77/",
+            "sra.base_sums.SRP009615_SRR387777.ALL.bw"
+        )
+    )
+    expect_false(httr::http_error(url_old))
+})
+
 test_that("Locating URLs for collections works", {
     skip_if_no_test_server()
     expect_equivalent(
