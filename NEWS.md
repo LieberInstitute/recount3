@@ -1,3 +1,19 @@
+# recount3 1.25.13
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* When a `recount3` server is not available, such as when it returns a 503
+error, `project_homes()` (and thus `available_projects()`, `create_rse()`, and
+other functions) and `file_retrieve()` now say so, instead of saying that
+`recount3_url` is not valid or that a file does not exist. The error suggests
+trying again later or using another `recount3` server with
+`options(recount3_url = ...)`. Missing files and invalid URLs give the same
+messages as before. Related to
+<https://github.com/LieberInstitute/recount3/issues/59>.
+* When a `recount3` server is not available, `file_retrieve()` now uses the
+cached copy of a file if you downloaded it before, so you can keep working
+with the files you already have.
+
 # recount3 1.25.12
 
 BUG FIXES

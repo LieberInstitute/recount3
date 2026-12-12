@@ -13,7 +13,6 @@
 #'
 #' @return A `character()` vector with the available `project_home` options.
 #'
-#' @importFrom httr http_error
 #' @family internal functions for accessing the recount3 data
 #' @export
 #'
@@ -64,12 +63,9 @@ project_homes <-
         homes_url <-
             paste(recount3_url, organism, "homes_index", sep = "/")
 
-        url_failed <- tryCatch(
-            http_error(homes_url),
-            error = function(e) { return (TRUE)}
-        )
+        url_status <- .url_status(homes_url)
 
-        if (!url_failed) {
+        if (url_status$ok) {
             homes_from_url <- readLines(homes_url)
 
             ## Cache the result for the resulting organism so we don't need
@@ -81,6 +77,17 @@ project_homes <-
             ## Return result found
             return(homes_from_url)
         } else if (!file.exists(recount3_url)) {
+            ## The server is not available right now, such as a 503 error
+            ## See https://github.com/LieberInstitute/recount3/issues/59
+            if (url_status$server_down) {
+                cli::cli_abort(c(
+                    "Could not read the list of project homes from
+                    {.url {homes_url}}.",
+                    .server_down_bullets(homes_url, url_status$reason),
+                    "i" = "If this is not a {.pkg recount3} server, check
+                    that {.arg recount3_url} is correct: {.val {recount3_url}}."
+                ))
+            }
             cli::cli_abort(c(
                 "{.arg recount3_url} is not a valid supported URL since it's
                 missing the {.file URL/<organism>/homes_index} text file, or

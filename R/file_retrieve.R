@@ -13,8 +13,6 @@
 #' @export
 #' @importFrom BiocFileCache bfcrpath
 #' @importFrom methods is
-#' @importFrom httr http_error
-#'
 #' @family internal functions for accessing the recount3 data
 #' @examples
 #'
@@ -59,13 +57,38 @@ file_retrieve <-
         if (file.exists(url)) {
             return(url)
         } else {
-            url_failed <- tryCatch(
-                http_error(url),
-                error = function(e) {
-                    return(TRUE)
+            url_status <- .url_status(url)
+            ## When the server is not available right now (such as a 503
+            ## error), use the cached file if there is one, or explain why
+            ## the file can't be downloaded.
+            ## See https://github.com/LieberInstitute/recount3/issues/59
+            if (!url_status$ok && url_status$server_down) {
+                .check_bfc(bfc)
+                cached <- BiocFileCache::bfcquery(
+                    bfc,
+                    url,
+                    field = "rname",
+                    exact = TRUE
+                )
+                if (nrow(cached) > 0) {
+                    cli::cli_inform(c(
+                        "!" = "Using the cached copy of {basename(url)} since
+                        the server is not available right now:
+                        {url_status$reason}"
+                    ))
+                    res <- unname(BiocFileCache::bfcrpath(
+                        bfc,
+                        rids = cached$rid[1]
+                    ))
+                    names(res) <- names(url)
+                    return(res)
                 }
-            )
-            if (url_failed) {
+                cli::cli_abort(c(
+                    "Could not download {.url {url}}.",
+                    .server_down_bullets(url, url_status$reason)
+                ))
+            }
+            if (!url_status$ok) {
                 ## The recount_seq_qc and recount_pred metadata files are not
                 ## available for all projects, such as GTEx and TCGA
                 ## (recount_pred) or projects processed after the original

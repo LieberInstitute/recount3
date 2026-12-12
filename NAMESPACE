@@ -44,7 +44,6 @@ importFrom(SummarizedExperiment,
   colData
 )
 importFrom(data.table,fread)
-importFrom(httr,http_error)
 importFrom(methods,is)
 importFrom(rtracklayer,import.gff)
 importFrom(sessioninfo,package_info)
