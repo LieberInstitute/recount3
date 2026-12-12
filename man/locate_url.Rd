@@ -104,6 +104,17 @@ locate_url(
     "SRR25424500"
 )
 
+## Projects added to the human and mouse sra data sources after the
+## original recount3 release also use one directory per sample. For these,
+## locate_url() checks which URL exists.
+locate_url(
+    "SRP044860",
+    "data_sources/sra",
+    "bw",
+    "human",
+    "SRR1525296"
+)
+
 ## Locate the gene counts for a rat project
 locate_url(
     "SRP037986",
