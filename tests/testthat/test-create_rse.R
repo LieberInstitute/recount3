@@ -28,9 +28,22 @@ test_that("Creating an RSE works (ercc) - user friendly function", {
 })
 
 
-# test_that("Check non-standard recount3_url", {
-#     hp <-
-#         available_projects(recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3test", available_homes = "data_sources/sra")
-#     proj_info <- subset(hp, project == "DRP004088" & project_type == "data_sources")
-#     rse_gene_DRP004088 <- create_rse(proj_info, recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3test")
-# })
+test_that("Check non-standard recount3_url", {
+    skip_if_no_test_server()
+    test_url <- "http://snaptron.cs.jhu.edu/data/temp/recount3test"
+    hp <- available_projects(
+        recount3_url = test_url,
+        available_homes = "data_sources/sra"
+    )
+    expect_equal(sort(hp$project), c("DRP004088", "ERP001942"))
+    ## Using the homes_index file at this custom recount3_url
+    expect_equal(available_projects(recount3_url = test_url), hp)
+
+    proj_info <- subset(hp, project == "DRP004088")
+    rse_gene_DRP004088 <- create_rse(proj_info, recount3_url = test_url)
+    expect_equal(dim(rse_gene_DRP004088), c(63856L, 2L))
+    expect_equal(
+        S4Vectors::metadata(rse_gene_DRP004088)$recount3_url,
+        test_url
+    )
+})

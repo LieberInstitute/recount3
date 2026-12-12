@@ -86,7 +86,6 @@ table(
 available_projects(organism = "pig")
 available_projects(organism = "rabbit")
 
-\dontrun{
 ## Use with a custom recount3_url:
 available_projects(
     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3test",
@@ -99,5 +98,4 @@ available_projects(
 available_projects(
     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3test"
 )
-}
 }

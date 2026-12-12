@@ -48,9 +48,6 @@
 #' ## Test with a collection that has a single sample
 #' ## NOTE: this requires loading the full data for this study when
 #' ## creating the RSE object
-#' ## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
-#' ## available at the moment, so this example is not run.
-#' \dontrun{
 #' rse_gene_ERP110066_collection_manual <- create_rse_manual(
 #'     "ERP110066",
 #'     "collections/geuvadis_smartseq",
@@ -60,7 +57,6 @@
 #'
 #' ## Check how much memory this RSE object uses
 #' lobstr::obj_size(rse_gene_ERP110066_collection_manual)
-#' }
 #'
 #' ## Mouse example
 #' rse_gene_DRP002367_manual <- create_rse_manual(

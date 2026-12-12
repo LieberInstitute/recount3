@@ -38,9 +38,6 @@ colnames(ERP110066_meta)
 ## Read the metadata files for a project in a collection
 ## Note: using the test files since I can't access collections right now
 ## for this collection
-## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
-## available at the moment, so this example is not run.
-\dontrun{
 ERP110066_collection_meta <- read_metadata(
     metadata_files = file_retrieve(
         locate_url(
@@ -53,7 +50,6 @@ ERP110066_collection_meta <- read_metadata(
 dim(ERP110066_collection_meta)
 ## New columns for this collection
 colnames(ERP110066_collection_meta)[!colnames(ERP110066_collection_meta) \%in\% colnames(ERP110066_meta)]
-}
 
 ## Read the metadata for a mouse project
 DRP002367_meta <- read_metadata(

@@ -1,3 +1,15 @@
+# recount3 1.24.7
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* The recount3 test files at <http://snaptron.cs.jhu.edu/data/temp/recount3>
+are available again, so the examples and tests that use them run again. These
+include the examples for the `collections/geuvadis_smartseq` collection in
+`create_rse_manual()`, `locate_url()`, and `read_metadata()`, as well as the
+examples with a custom `recount3_url` in `available_projects()`. The tests are
+still skipped when this server is not available.
+* This version has the same code and documentation as recount3 1.25.10.
+
 # recount3 1.24.6
 
 SIGNIFICANT USER-VISIBLE CHANGES
