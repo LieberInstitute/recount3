@@ -80,7 +80,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>   project_. doi:10.18129/B9.bioc.recount3
 #>   <https://doi.org/10.18129/B9.bioc.recount3>.
 #>   https://github.com/LieberInstitute/recount3 - R package version
-#>   1.25.6, <http://www.bioconductor.org/packages/recount3>.
+#>   1.25.8, <http://www.bioconductor.org/packages/recount3>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -89,7 +89,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>     author = {Leonardo Collado-Torres},
 #>     year = {2026},
 #>     url = {http://www.bioconductor.org/packages/recount3},
-#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.6},
+#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.8},
 #>     doi = {10.18129/B9.bioc.recount3},
 #>   }
 #> 
