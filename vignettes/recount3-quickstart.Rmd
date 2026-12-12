@@ -405,6 +405,16 @@ assay(rse_gene_SRP009615, "counts") <- transform_counts(rse_gene_SRP009615)
 
 Just like with `r Biocpkg('recount')` for `recount2`, you can transform the raw base-pair coverage counts `r citep(bib[["recount2workflow"]])` to read counts with `compute_read_counts()`, RPKM with `recount::getRPKM()` or TPM values with `recount::getTPM()`. Check `transform_counts()` from `r Biocpkg('recount3')` for more details.
 
+Note that `recount::getRPKM()` and `recount::getTPM()` need two things from your RSE object: the `counts` assay, which you can compute with `transform_counts()` as shown above, and the gene or exon lengths in the `bp_length` column of `rowData()`. The `bp_length` column is available since `r Biocpkg('recount3')` version 1.3.3 (Bioconductor 3.14). Older versions named it `score`, which made `recount::getTPM()` fail with the error `subscript contains invalid names` ([#30](https://github.com/LieberInstitute/recount3/issues/30)).
+
+```{r "tpm"}
+## Compute TPMs using the counts assay and rowData(rse)$bp_length
+assay(rse_gene_SRP009615, "TPM") <- recount::getTPM(rse_gene_SRP009615)
+
+## The TPMs add up to 1 million for each sample
+colSums(assay(rse_gene_SRP009615, "TPM")) / 1e6
+```
+
 
 
 ## Exon

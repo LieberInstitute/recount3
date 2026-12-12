@@ -1,3 +1,13 @@
+# recount3 1.25.11
+
+DOCUMENTATION
+
+* The vignette now explains that `recount::getRPKM()` and `recount::getTPM()`
+need the `counts` assay from `transform_counts()` and the `bp_length` column
+of `rowData()`, which older `recount3` versions (before 1.3.3) named `score`.
+It also shows how to compute TPMs. Related to
+<https://github.com/LieberInstitute/recount3/issues/30>.
+
 # recount3 1.25.10
 
 SIGNIFICANT USER-VISIBLE CHANGES
