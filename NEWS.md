@@ -1,3 +1,20 @@
+# recount3 1.25.5
+
+BUG FIXES
+
+* `expand_sra_attributes()` now works when some samples have no SRA attributes,
+which made it fail with "different row counts implied by arguments" for
+projects such as SRP017465. Resolves
+<https://github.com/LieberInstitute/recount3/issues/35>.
+* `expand_sra_attributes()` now matches the SRA attributes by name across
+samples, and sets those that are missing from a sample to `NA`. Before, it
+combined them by their position, which put values in the wrong columns when
+samples had different attributes. For example, in SRP009615 some samples have
+a `cells` attribute and others a `cell line` attribute, and their values were
+all reported under `sra_attribute.cells`. If a sample lists the same attribute
+more than once, its values are now combined with `"|"`.
+* Replaced the broken logo of the Langmead lab in the `README`.
+
 # recount3 1.25.4
 
 BUG FIXES

@@ -34,7 +34,7 @@ issues](https://img.shields.io/github/issues/LieberInstitute/recount3)](https://
 pulls](https://img.shields.io/github/issues-pr/LieberInstitute/recount3)](https://github.com/LieberInstitute/recount3/pulls)
 <!-- badges: end -->
 
-The *[recount3](https://bioconductor.org/packages/3.16/recount3)*
+The *[recount3](https://bioconductor.org/packages/3.24/recount3)*
 R/Bioconductor package is part of the `recount3` project and is the
 latest iteration of the `ReCount` family of projects that provide access
 to uniformly-processed RNA sequencing datasets. The **main documentation
@@ -46,7 +46,7 @@ R/Bioconductor package and other tools are related to each other.
 ## Documentation
 
 For more information about
-*[recount3](https://bioconductor.org/packages/3.16/recount3)* check the
+*[recount3](https://bioconductor.org/packages/3.24/recount3)* check the
 vignettes [through
 Bioconductor](http://bioconductor.org/packages/recount3) or at the
 [documentation website](http://lieberinstitute.github.io/recount3).
@@ -55,7 +55,7 @@ Bioconductor](http://bioconductor.org/packages/recount3) or at the
 
 Get the latest stable `R` release from
 [CRAN](http://cran.r-project.org/). Then install
-*[recount3](https://bioconductor.org/packages/3.16/recount3)* from
+*[recount3](https://bioconductor.org/packages/3.24/recount3)* from
 [Bioconductor](http://bioconductor.org/) using the following code:
 
 ``` r
@@ -74,23 +74,22 @@ Please run this yourself to check for any updates on how to cite
 
 ``` r
 print(citation("recount3"), bibtex = TRUE)
-#> 
 #> To cite package 'recount3' in publications use:
 #> 
-#>   Collado-Torres L (2023). _Explore and download data from the recount3
+#>   Collado-Torres L (2026). _Explore and download data from the recount3
 #>   project_. doi:10.18129/B9.bioc.recount3
-#>   <https://doi.org/10.18129/B9.bioc.recount3>,
+#>   <https://doi.org/10.18129/B9.bioc.recount3>.
 #>   https://github.com/LieberInstitute/recount3 - R package version
-#>   1.9.1, <http://www.bioconductor.org/packages/recount3>.
+#>   1.25.5, <http://www.bioconductor.org/packages/recount3>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
 #>     title = {Explore and download data from the recount3 project},
 #>     author = {Leonardo Collado-Torres},
-#>     year = {2023},
+#>     year = {2026},
 #>     url = {http://www.bioconductor.org/packages/recount3},
-#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.9.1},
+#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.5},
 #>     doi = {10.18129/B9.bioc.recount3},
 #>   }
 #> 
@@ -99,7 +98,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>   Hansen KD, Langmead B (2021). "recount3: summaries and queries for
 #>   large-scale RNA-seq expression and splicing." _Genome Biol_.
 #>   doi:10.1186/s13059-021-02533-6
-#>   <https://doi.org/10.1186/s13059-021-02533-6>,
+#>   <https://doi.org/10.1186/s13059-021-02533-6>.
 #>   <https://doi.org/10.1186/s13059-021-02533-6>.
 #> 
 #> A BibTeX entry for LaTeX users is
@@ -115,7 +114,7 @@ print(citation("recount3"), bibtex = TRUE)
 ```
 
 Please note that
-*[recount3](https://bioconductor.org/packages/3.16/recount3)* was only
+*[recount3](https://bioconductor.org/packages/3.24/recount3)* was only
 made possible thanks to many other R and bioinformatics software
 authors, which are cited either in the vignettes and/or the paper(s)
 describing this package.
@@ -137,7 +136,7 @@ By contributing to this project, you agree to abide by its terms.
   *[rcmdcheck](https://CRAN.R-project.org/package=rcmdcheck)* customized
   to use [Bioconductor’s docker
   containers](https://www.bioconductor.org/help/docker/) and
-  *[BiocCheck](https://bioconductor.org/packages/3.16/BiocCheck)*.
+  *[BiocCheck](https://bioconductor.org/packages/3.24/BiocCheck)*.
 - Code coverage assessment is possible thanks to
   [codecov](https://codecov.io/gh) and
   *[covr](https://CRAN.R-project.org/package=covr)*.
@@ -157,11 +156,11 @@ For more details, check the `dev` directory.
 To clarify the relationship between the R/Bioconductor packages and the
 phases of `ReCount` please check the table below:
 
-| Year | Phase                                                         | Main references                                                                                                                            | R/Bioconductor                                                |
-|------|---------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------|
-| 2011 | [`ReCount`](http://bowtie-bio.sourceforge.net/recount/)       | DOI: [10.1186/1471-2105-12-449](https://doi.org/10.1186/1471-2105-12-449)                                                                  | none                                                          |
-| 2017 | [`recount2`](https://jhubiostatistics.shinyapps.io/recount/)  | DOI: [10.1038/nbt.3838](https://doi.org/10.1038/nbt.3838) [10.12688/f1000research.12223.1](https://doi.org/10.12688/f1000research.12223.1) | *[recount](https://bioconductor.org/packages/3.16/recount)*   |
-| 2021 | [`recount3`](https://LieberInstitute.github.io/recount3-docs) | DOI: [10.1186/s13059-021-02533-6](https://doi.org/10.1186/s13059-021-02533-6)                                                              | *[recount3](https://bioconductor.org/packages/3.16/recount3)* |
+| Year | Phase | Main references | R/Bioconductor |
+|----|----|----|----|
+| 2011 | [`ReCount`](http://bowtie-bio.sourceforge.net/recount/) | DOI: [10.1186/1471-2105-12-449](https://doi.org/10.1186/1471-2105-12-449) | none |
+| 2017 | [`recount2`](https://jhubiostatistics.shinyapps.io/recount/) | DOI: [10.1038/nbt.3838](https://doi.org/10.1038/nbt.3838) [10.12688/f1000research.12223.1](https://doi.org/10.12688/f1000research.12223.1) | *[recount](https://bioconductor.org/packages/3.24/recount)* |
+| 2021 | [`recount3`](https://LieberInstitute.github.io/recount3-docs) | DOI: [10.1186/s13059-021-02533-6](https://doi.org/10.1186/s13059-021-02533-6) | *[recount3](https://bioconductor.org/packages/3.24/recount3)* |
 
 ## Teams involved
 
@@ -182,17 +181,19 @@ The `ReCount` family involves the following teams:
   at JHU](https://www.sciserver.org/) through a load balancer called
   [duffel](https://github.com/nellore/digitalocean-duffel).
 
-|                                                                                                                                                                               |                                                                                                              |                                                                                                                                                                         |                                                                                                                                                   |                                                                                                                                                 |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| <a href="http://www.langmead-lab.org/"><img src="http://www.langmead-lab.org/wp-content/uploads/2014/01/Screen-Shot-2014-02-02-at-5.20.13-PM-1024x199.png" width="250px"></a> | <a href="https://www.libd.org/"><img src="http://lcolladotor.github.io/img/LIBD_logo.jpg" width="250px"></a> | <a href="http://nellore.bio/"><img src="https://seekvectorlogo.net/wp-content/uploads/2018/08/oregon-health-science-university-ohsu-vector-logo.png" width="250px"></a> | <a href="https://www.sciserver.org/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="250px"></a> | <a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a> |
+|  |  |  |  |  |
+|----|----|----|----|----|
+| <a href="https://www.langmead-lab.org/"><img src="https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/logos/hopkins.png" width="250px"></a> | <a href="https://www.libd.org/"><img src="http://lcolladotor.github.io/img/LIBD_logo.jpg" width="250px"></a> | <a href="http://nellore.bio/"><img src="https://seekvectorlogo.net/wp-content/uploads/2018/08/oregon-health-science-university-ohsu-vector-logo.png" width="250px"></a> | <a href="https://www.sciserver.org/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="250px"></a> | <a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a> |
 
 <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=n&d=4xd7F6p1BfdRypx-yEodrXiKhC0xvF0bJJywqR8rMKQ'></script>
+
 <!-- Global site tag (gtag.js) - Google Analytics -->
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-163623894-1"></script>
+
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  gtag('config', 'UA-163623894-1');
+&#10;  gtag('config', 'UA-163623894-1');
 </script>

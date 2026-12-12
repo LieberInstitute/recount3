@@ -11,6 +11,10 @@
 #' easily with `cbind()` and will need to manually merge the `colData()` slots
 #' from your set of RSE files before being able to run `cbind()`.
 #'
+#' Samples can have different SRA attributes, or none at all. The attributes
+#' are matched by name across samples and those missing from a sample are set
+#' to `NA`. If a sample lists the same attribute more than once, its values
+#' are combined with `"|"`.
 #'
 #' @param rse A [RangedSummarizedExperiment-class][SummarizedExperiment::RangedSummarizedExperiment-class]
 #' object created by `create_rse()` or `create_rse_manual()`.
@@ -46,19 +50,47 @@ expand_sra_attributes <- function(rse) {
         ))
         return(rse)
     }
-    d <- strsplit(rse$sra.sample_attributes, "|", fixed = TRUE)
-    names(d) <- colnames(rse)
-    d <- lapply(d, function(x) {
-        names(x) <- .ss(x, ";;")
-        x <- .ss(x, ";;", 2)
-    })
-    d <- do.call(rbind, d)
-    colnames(d) <- paste0("sra_attribute.", gsub(" ", "_", colnames(d)))
-    colData(rse) <- cbind(colData(rse), d)
-    return(rse)
-}
 
-## Taken from https://github.com/LieberInstitute/jaffelab/blob/master/R/ss.R
-.ss <- function(x, pattern, slot = 1, ...) {
-    sapply(strsplit(x = x, split = pattern, ...), "[", slot)
+    ## Each sample has its attributes as "key1;;value1|key2;;value2". Samples
+    ## can have different attributes, in a different order, or none at all
+    attributes <- as.character(rse$sra.sample_attributes)
+    attributes[is.na(attributes)] <- ""
+    d <- lapply(strsplit(attributes, "|", fixed = TRUE), function(x) {
+        x <- x[nzchar(x)]
+        key <- sub(";;.*$", "", x)
+        value <- ifelse(
+            grepl(";;", x, fixed = TRUE),
+            sub("^.*?;;", "", x, perl = TRUE),
+            NA_character_
+        )
+        ## Combine the values of an attribute listed more than once
+        vapply(split(value, factor(key, levels = unique(key))), function(v) {
+            if (all(is.na(v))) NA_character_ else paste(v[!is.na(v)], collapse = "|")
+        }, character(1))
+    })
+
+    ## Match the attributes by name across samples
+    keys <- unique(unlist(lapply(d, names), use.names = FALSE))
+    if (length(keys) == 0) {
+        cli::cli_warn(c(
+            "None of the samples have SRA attributes in
+            {.field sra.sample_attributes}.",
+            "i" = "Returning the original {.arg rse} object."
+        ))
+        return(rse)
+    }
+    d <- matrix(
+        unlist(lapply(d, function(x) unname(x[keys])), use.names = FALSE),
+        nrow = ncol(rse),
+        byrow = TRUE,
+        dimnames = list(
+            colnames(rse),
+            paste0("sra_attribute.", gsub(" ", "_", keys))
+        )
+    )
+    colData(rse) <- cbind(
+        colData(rse),
+        S4Vectors::DataFrame(d, check.names = FALSE)
+    )
+    return(rse)
 }
