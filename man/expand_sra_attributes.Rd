@@ -26,6 +26,11 @@ Furthermore, SRA attributes are project-specific. Thus, if you use this
 function in more than one RSE object, you won't be able to combine them
 easily with \code{cbind()} and will need to manually merge the \code{colData()} slots
 from your set of RSE files before being able to run \code{cbind()}.
+
+Samples can have different SRA attributes, or none at all. The attributes
+are matched by name across samples and those missing from a sample are set
+to \code{NA}. If a sample lists the same attribute more than once, its values
+are combined with \code{"|"}.
 }
 \examples{
 
