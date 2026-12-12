@@ -10,3 +10,4 @@
 ^dev$
 ^LICENSE$
 ^data-raw$
+^inst/test_files/BiocFileCache\.sqlite\.LOCK$
