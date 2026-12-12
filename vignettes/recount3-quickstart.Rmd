@@ -509,7 +509,7 @@ The `ReCount` family involves the following teams:
 * [Ben Langmead's lab](http://www.langmead-lab.org/) at JHU Computer Science
 * [Kasper Daniel Hansen's lab](https://www.hansenlab.org/)  at JHBSPH Biostatistics Department
 * [Leonardo Collado-Torres](http://lcolladotor.github.io/) and [Andrew E. Jaffe](http://aejaffe.com/) from [LIBD](https://www.libd.org/)
-* [Abhinav Nellore's lab](http://nellore.bio/)  at OHSU
+* [Abhinav Nellore](https://github.com/nellore)
 * [Jeff Leek's lab](http://jtleek.com/) at JHBSPH Biostatistics Deparment
 * Data hosted by the [Registry of Open Data on AWS](https://registry.opendata.aws/recount/) and [SciServer from IDIES at JHU](https://www.sciserver.org/) through a load balancer called [duffel](https://github.com/nellore/digitalocean-duffel).
 

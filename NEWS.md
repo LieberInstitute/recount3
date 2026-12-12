@@ -1,3 +1,11 @@
+# recount3 1.25.6
+
+DOCUMENTATION
+
+* Updated the link for Abhinav Nellore in the vignette and the `README`, since
+<http://nellore.bio/> no longer exists and he is no longer at OHSU. The OHSU
+logo was removed from the `README`.
+
 # recount3 1.25.5
 
 BUG FIXES

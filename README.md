@@ -80,7 +80,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>   project_. doi:10.18129/B9.bioc.recount3
 #>   <https://doi.org/10.18129/B9.bioc.recount3>.
 #>   https://github.com/LieberInstitute/recount3 - R package version
-#>   1.25.5, <http://www.bioconductor.org/packages/recount3>.
+#>   1.25.6, <http://www.bioconductor.org/packages/recount3>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -89,7 +89,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>     author = {Leonardo Collado-Torres},
 #>     year = {2026},
 #>     url = {http://www.bioconductor.org/packages/recount3},
-#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.5},
+#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.6},
 #>     doi = {10.18129/B9.bioc.recount3},
 #>   }
 #> 
@@ -173,7 +173,7 @@ The `ReCount` family involves the following teams:
 - [Leonardo Collado-Torres](http://lcolladotor.github.io/) and
   [Andrew E. Jaffe](http://aejaffe.com/) from
   [LIBD](https://www.libd.org/)
-- [Abhinav Nellore’s lab at OHSU](http://nellore.bio/)
+- [Abhinav Nellore](https://github.com/nellore)
 - [Jeff Leek’s lab at JHBSPH Biostatistics
   Deparment](http://jtleek.com/)
 - Data hosted by the [Registry of Open Data on
@@ -181,9 +181,9 @@ The `ReCount` family involves the following teams:
   at JHU](https://www.sciserver.org/) through a load balancer called
   [duffel](https://github.com/nellore/digitalocean-duffel).
 
-|  |  |  |  |  |
-|----|----|----|----|----|
-| <a href="https://www.langmead-lab.org/"><img src="https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/logos/hopkins.png" width="250px"></a> | <a href="https://www.libd.org/"><img src="http://lcolladotor.github.io/img/LIBD_logo.jpg" width="250px"></a> | <a href="http://nellore.bio/"><img src="https://seekvectorlogo.net/wp-content/uploads/2018/08/oregon-health-science-university-ohsu-vector-logo.png" width="250px"></a> | <a href="https://www.sciserver.org/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="250px"></a> | <a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a> |
+|  |  |  |  |
+|----|----|----|----|
+| <a href="https://www.langmead-lab.org/"><img src="https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/logos/hopkins.png" width="250px"></a> | <a href="https://www.libd.org/"><img src="http://lcolladotor.github.io/img/LIBD_logo.jpg" width="250px"></a> | <a href="https://www.sciserver.org/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="250px"></a> | <a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a> |
 
 <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=n&d=4xd7F6p1BfdRypx-yEodrXiKhC0xvF0bJJywqR8rMKQ'></script>
 
