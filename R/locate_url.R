@@ -44,15 +44,11 @@
 #' )
 #'
 #' ## Example for metadata files from a project that is part of a collection
-#' ## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
-#' ## available at the moment, so this example is not run.
-#' \dontrun{
 #' locate_url(
 #'     "ERP110066",
 #'     "collections/geuvadis_smartseq",
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3"
 #' )
-#' }
 #'
 #' ## Example for a BigWig file
 #' locate_url(
@@ -114,16 +110,12 @@
 #' )
 #'
 #' ## Example for a gene count file from a project that is part of a collection
-#' ## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
-#' ## available at the moment, so this example is not run.
-#' \dontrun{
 #' locate_url(
 #'     "ERP110066",
 #'     "collections/geuvadis_smartseq",
 #'     "gene",
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3"
 #' )
-#' }
 #'
 #' ## Locate example junction files
 #' locate_url(

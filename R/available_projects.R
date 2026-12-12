@@ -179,7 +179,6 @@ available_samples <- function(organism = c("human", "mouse", "rat", "pig", "rabb
 #' available_projects(organism = "pig")
 #' available_projects(organism = "rabbit")
 #'
-#' \dontrun{
 #' ## Use with a custom recount3_url:
 #' available_projects(
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3test",
@@ -192,7 +191,6 @@ available_samples <- function(organism = c("human", "mouse", "rat", "pig", "rabb
 #' available_projects(
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3test"
 #' )
-#' }
 available_projects <- function(organism = c("human", "mouse", "rat", "pig", "rabbit"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
     bfc = recount3_cache(),
