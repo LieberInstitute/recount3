@@ -73,14 +73,30 @@ read_metadata <- function(metadata_files) {
     }
 
     ## Check the inputs
-    stopifnot(
-        "'metadata_files' should be a character" =
-            is.character(metadata_files),
-        "'metadata_files' should point a local file that exists" =
-            all(file.exists(metadata_files)),
-        "'metadata_files' should be named" =
-            length(names(metadata_files)) == length(metadata_files)
-    )
+    if (!is.character(metadata_files)) {
+        cli::cli_abort(c(
+            "{.arg metadata_files} should be a {.cls character} vector with
+            the paths to the metadata files.",
+            "x" = "You supplied {.obj_type_friendly {metadata_files}}."
+        ))
+    }
+    missing_files <- metadata_files[!file.exists(metadata_files)]
+    if (length(missing_files) > 0) {
+        cli::cli_abort(c(
+            "{.arg metadata_files} should point to local files that exist.",
+            "x" = "{cli::qty(missing_files)}{?This file does/These files do}
+            not exist: {.file {missing_files}}.",
+            "i" = "Use {.fn file_retrieve} to download them."
+        ))
+    }
+    if (length(names(metadata_files)) != length(metadata_files)) {
+        cli::cli_abort(c(
+            "{.arg metadata_files} should be named, like the output of
+            {.fn locate_url} with {.code type = \"metadata\"}.",
+            "i" = "Use single brackets {.code [ ]} instead of double brackets
+            {.code [[ ]]} to keep the names when you select some of the files."
+        ))
+    }
 
     ## Read in the metadata files
     meta_list <- lapply(

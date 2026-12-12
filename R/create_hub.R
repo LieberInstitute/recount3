@@ -62,17 +62,27 @@ create_hub <-
     hub_long_label = "recount3 summaries and queries for large-scaleRNA-seq expression and splicing",
     hub_description_url = "https://rna.recount.bio/index.html",
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")) {
-        stopifnot(is(x, "data.frame"))
-        stopifnot(all(
-            c(
-                "external_id",
-                "project",
-                "organism",
-                "file_source",
-                "project_home"
-            ) %in% colnames(x)
+        if (!is.data.frame(x)) {
+            cli::cli_abort(c(
+                "{.arg x} should be a {.cls data.frame} like the one from
+                {.fn available_samples}.",
+                "x" = "You supplied {.obj_type_friendly {x}}."
+            ))
+        }
+        .check_columns(x, c(
+            "external_id",
+            "project",
+            "organism",
+            "file_source",
+            "project_home"
         ))
-        stopifnot(length(unique(x$organism)) == 1)
+        if (length(unique(x$organism)) != 1) {
+            cli::cli_abort(c(
+                "The samples in {.arg x} should all be from the same
+                organism.",
+                "x" = "{.arg x} has samples from: {.val {unique(x$organism)}}."
+            ))
+        }
 
         if (grepl(" ", hub_name)) {
             cli::cli_abort(c(

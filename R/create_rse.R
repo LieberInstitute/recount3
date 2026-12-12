@@ -138,17 +138,23 @@ create_rse <-
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
     verbose = getOption("recount3_verbose", TRUE)) {
         ## Check the inputs
-        stopifnot(
-            "'project_info' should be a data.frame" =
-                is.data.frame(project_info),
-            "'project_info' should only have one row" =
-                nrow(project_info) == 1,
-            "'project_info' should contain columns 'project', 'project_home' and 'organism'." =
-                all(
-                    c("project", "project_home", "organism") %in%
-                        colnames(project_info)
-                )
-        )
+        if (!is.data.frame(project_info)) {
+            cli::cli_abort(c(
+                "{.arg project_info} should be a {.cls data.frame} with one
+                row from {.fn available_projects}.",
+                "x" = "You supplied {.obj_type_friendly {project_info}}."
+            ))
+        }
+        if (nrow(project_info) != 1) {
+            cli::cli_abort(c(
+                "{.arg project_info} should have one row, for the project you
+                want.",
+                "x" = "It has {nrow(project_info)} row{?s}.",
+                "i" = "Use {.fn subset} on the output of
+                {.fn available_projects} to choose one project."
+            ))
+        }
+        .check_columns(project_info, c("project", "project_home", "organism"))
 
         type <- match.arg(type)
         annotation <- match.arg(annotation)

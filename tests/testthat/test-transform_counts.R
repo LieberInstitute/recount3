@@ -24,8 +24,14 @@ test_that("transforming counts works", {
         ),
         "raw_counts"
     )
-    expect_error(transform_counts(rse_DRP002835, round = 1), "logical")
-    expect_error(transform_counts(rse_DRP002835, round = c(TRUE, FALSE)), "== 1 is not TRUE")
+    expect_error(
+        transform_counts(rse_DRP002835, round = 1),
+        "should be `TRUE` or `FALSE`"
+    )
+    expect_error(
+        transform_counts(rse_DRP002835, round = c(TRUE, FALSE)),
+        "logical vector"
+    )
     expect_equivalent(colSums(transform_counts(rse_DRP002835)), c(1, 3))
     expect_equivalent(colSums(transform_counts(rse_DRP002835, by = "mapped_reads")), c(3, 9))
 })
