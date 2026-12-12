@@ -10,5 +10,9 @@ test_that("Annotation options by organism", {
             "sirv"
         )
     )
-    expect_equal(annotation_options("mouse"), "gencode_v23")
+    expect_equal(annotation_options("mouse"), c("gencode_v23", "ercc", "sirv"))
+    for (organism in c("rat", "pig", "rabbit")) {
+        expect_equal(annotation_options(organism), c("ensembl", "ercc", "sirv"))
+    }
+    expect_error(annotation_options("dog"), "should be one of")
 })

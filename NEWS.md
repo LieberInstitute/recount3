@@ -1,3 +1,69 @@
+# recount3 1.24.1
+
+NEW FEATURES
+
+* `recount3` now supports the rat, pig, and rabbit data that was added to
+`recount3` in 2026 (a few projects per organism). Use
+`organism = "rat"`, `organism = "pig"`, or `organism = "rabbit"` with
+`available_projects()`, `create_rse_manual()`, `locate_url()`, and other
+functions. Their main annotation is `"ensembl"`: Ensembl release 105 for rat
+(mRatBN7.2), Ensembl release 111 for pig (Sscrofa11.1), and Ensembl for
+rabbit (OryCun2.0, gene build from May 2019). See `annotation_options()`.
+* The ERCC and SIRV spike-in annotations (`"ercc"` and `"sirv"`) are now
+available for mouse and the new organisms, not only human.
+* `locate_url()` now supports the BigWig files of the data added after the
+original `recount3` release, such as the human `ANSWER_ALS`, `TARGET_ALS`,
+`ega`, and `LIBD` data sources and the rat, pig, and rabbit data, which are
+stored in one directory per sample.
+* `create_hub()` now supports the rat (`rn7`), pig (`susScr11`), and rabbit
+(`oryCun2`) UCSC genomes.
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `recount3` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. Errors now include the
+value you supplied when it was invalid, such as for `bfc`, `hub_name`, and
+`recount3_url`.
+
+MINOR IMPROVEMENTS
+
+* Updated the GitHub Actions workflow with `biocthis::use_bioc_github_action()`
+from `biocthis` version 1.25.24, keeping the lines specific to `recount3`.
+* Added the R-universe GitHub Actions workflow with
+`biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
+`BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
+now has two R-universe badges: one for the Bioconductor R-universe checks at
+<https://bioc.r-universe.dev/recount3> and one for the results of this workflow.
+* The `URL` field of `DESCRIPTION` and `_pkgdown.yml` now include the URL of
+the documentation website, as `pkgdown::check_pkgdown()` requires.
+* The GitHub Actions workflow of the `RELEASE_3_24` branch checks the package
+with Bioconductor 3.24.
+
+BUG FIXES
+
+* Updated the tests and examples for the new human data sources
+(`ANSWER_ALS`, `TARGET_ALS`, `ega`, and `LIBD`) and the new projects in
+`recount3`, which made `project_homes("human")` and
+`available_projects("human")` return more results than the tests expected.
+The tests now check for a minimum number of projects at the default
+`recount3_url`, since new projects can be added over time.
+* `available_samples()` and `available_projects()` now drop project homes that
+don't have a metadata file, with a warning, instead of failing. This is the
+case for the rat `data_sources/NEUMORA` project home as of 2026-12-12.
+* `file_retrieve()` no longer warns when the `recount_seq_qc` or
+`recount_pred` metadata files are missing, since they are not available for
+the projects processed after the original `recount3` release.
+* The examples and tests that use the `recount3` test files at
+<http://snaptron.cs.jhu.edu> are no longer run, or are skipped, since this
+server is not available at the moment.
+* Fixed a typo in the error message of `read_metadata()`: "The are no
+metadata files" is now "There are no metadata files". The tests of
+`recount3_cache_files()` and `recount3_cache_rm()` now check the error
+message for an invalid `bfc`, instead of passing it as an unused argument.
+* These changes were backported from `recount3` versions 1.25.1 to 1.25.3 in
+Bioconductor devel.
+
 # recount3 1.21.1
 
 BUG FIXES

@@ -39,10 +39,11 @@
 #' rse_gene_SRP009615 <- expand_sra_attributes(rse_gene_SRP009615)
 expand_sra_attributes <- function(rse) {
     if (!"sra.sample_attributes" %in% colnames(colData(rse))) {
-        warning(
-            "sra.sample_attributes was absent from the input rse. Will return the original rse object.",
-            call. = FALSE
-        )
+        cli::cli_warn(c(
+            "{.field sra.sample_attributes} was absent from the input
+            {.arg rse}.",
+            "i" = "Returning the original {.arg rse} object."
+        ))
         return(rse)
     }
     d <- strsplit(rse$sra.sample_attributes, "|", fixed = TRUE)

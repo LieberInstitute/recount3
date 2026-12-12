@@ -272,9 +272,9 @@ is_paired_end <- function(x,
     stopifnot(all(c(avg_read_length, avg_mapped_read_length, "external_id") %in% colnames(x)))
     ratio <- round(x[[avg_mapped_read_length]] / x[[avg_read_length]], 0)
     if (!all(ratio %in% c(1, 2))) {
-        warning(
-            "is_paired_end(): Looks like some samples failed to align and will return NA.",
-            call. = FALSE
+        cli::cli_warn(
+            "Looks like some samples failed to align, so {.fn is_paired_end}
+            will return {.val NA} for them."
         )
         ratio[!ratio %in% c(1, 2)] <- NA
     }

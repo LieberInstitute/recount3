@@ -58,9 +58,9 @@ DRP000499_meta <- read_metadata(
 is_paired_end(DRP000499_meta)
 }
 \seealso{
-Other count transformation functions: 
-\code{\link{compute_read_counts}()},
-\code{\link{compute_scale_factors}()},
-\code{\link{transform_counts}()}
+Other count transformation functions:
+\code{\link[=compute_read_counts]{compute_read_counts()}},
+\code{\link[=compute_scale_factors]{compute_scale_factors()}},
+\code{\link[=transform_counts]{transform_counts()}}
 }
 \concept{count transformation functions}

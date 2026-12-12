@@ -15,11 +15,7 @@
 #' ## List the URLs you have downloaded
 #' recount3_cache_files()
 recount3_cache_files <- function(bfc = recount3_cache()) {
-    if (!methods::is(bfc, "BiocFileCache")) {
-        stop("'bfc' should be a BiocFileCache::BiocFileCache object.",
-            call. = FALSE
-        )
-    }
+    .check_bfc(bfc)
 
     ## Locate all files
     bfc_files <- bfcinfo(bfc)

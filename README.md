@@ -11,6 +11,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 status](http://www.bioconductor.org/shields/build/release/bioc/recount3.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/recount3)
 [![Bioc devel
 status](http://www.bioconductor.org/shields/build/devel/bioc/recount3.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/recount3)
+[![R-universe
+checks](https://bioc.r-universe.dev/recount3/badges/checks)](https://bioc.r-universe.dev/recount3)
 [![Bioc downloads
 rank](https://bioconductor.org/shields/downloads/release/recount3.svg)](http://bioconductor.org/packages/stats/bioc/recount3/)
 [![Bioc
@@ -22,9 +24,10 @@ commit](https://bioconductor.org/shields/lastcommit/devel/bioc/recount3.svg)](ht
 [![Bioc
 dependencies](https://bioconductor.org/shields/dependencies/release/recount3.svg)](https://bioconductor.org/packages/release/bioc/html/recount3.html#since)
 [![Codecov test
-coverage](https://codecov.io/gh/LieberInstitute/recount3/branch/master/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/recount3?branch=master)
+coverage](https://codecov.io/gh/LieberInstitute/recount3/branch/devel/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/recount3?branch=devel)
 [![R build
 status](https://github.com/LieberInstitute/recount3/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/LieberInstitute/recount3/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/LieberInstitute/recount3/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/recount3/actions/workflows/r-universe.yml)
 [![GitHub
 issues](https://img.shields.io/github/issues/LieberInstitute/recount3)](https://github.com/LieberInstitute/recount3/issues)
 [![GitHub

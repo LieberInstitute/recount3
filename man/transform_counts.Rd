@@ -96,9 +96,9 @@ assays(rse_gene_SRP009615)$TPM <- recount::getTPM(rse_gene_SRP009615)
 colSums(assay(rse_gene_SRP009615, "TPM")) / 1e6 ## Should all be equal to 1
 }
 \seealso{
-Other count transformation functions: 
-\code{\link{compute_read_counts}()},
-\code{\link{compute_scale_factors}()},
-\code{\link{is_paired_end}()}
+Other count transformation functions:
+\code{\link[=compute_read_counts]{compute_read_counts()}},
+\code{\link[=compute_scale_factors]{compute_scale_factors()}},
+\code{\link[=is_paired_end]{is_paired_end()}}
 }
 \concept{count transformation functions}

@@ -89,14 +89,12 @@ read_counts <- function(counts_file, samples = NULL) {
         to_read <- colnames(counts_info)
     } else {
         if (!all(samples %in% colnames(counts_info))) {
-            invalid_samples <-
-                paste(samples[!samples %in% colnames(counts_info)], collapse = "', '")
-            stop(
-                "Not all 'samples' are present in the 'counts_file'. Invalid sample names are: '",
-                invalid_samples,
-                "'",
-                call. = FALSE
-            )
+            invalid_samples <- samples[!samples %in% colnames(counts_info)]
+            cli::cli_abort(c(
+                "Not all {.arg samples} are present in the
+                {.arg counts_file}.",
+                "x" = "Invalid sample name{?s}: {.val {invalid_samples}}."
+            ))
         }
 
         to_read <- c(colnames(counts_info)[1], samples)

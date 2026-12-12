@@ -17,7 +17,7 @@ test_that("caching recount3 files", {
     expect_equal(file_retrieve(tempdir()), tempdir())
     expect_error(
         file_retrieve(test_url, bfc = tempdir()),
-        "should be a BiocFileCache::BiocFileCache"
+        "should be a <BiocFileCache> object"
     )
     expect_warning(
         file_retrieve("http://idies.jhu.edu/recount4"),

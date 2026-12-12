@@ -8,18 +8,24 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-The recount3 package enables access to a large amount of uniformly processed RNA-seq data from human and mouse. You can download RangedSummarizedExperiment objects at the gene, exon or exon-exon junctions level with sample metadata and QC statistics. In addition we provide access to sample coverage BigWig files.
+The recount3 package enables access to a large amount of uniformly processed RNA-seq data from human, mouse, rat, pig, and rabbit. You can download RangedSummarizedExperiment objects at the gene, exon or exon-exon junctions level with sample metadata and QC statistics. In addition we provide access to sample coverage BigWig files.
 }
 \seealso{
 Useful links:
 \itemize{
   \item \url{https://github.com/LieberInstitute/recount3}
+  \item \url{https://research.libd.org/recount3/}
   \item Report bugs at \url{https://github.com/LieberInstitute/recount3/issues}
 }
 
 }
 \author{
 \strong{Maintainer}: Leonardo Collado-Torres \email{lcolladotor@gmail.com} (\href{https://orcid.org/0000-0003-2140-308X}{ORCID})
+
+Authors:
+\itemize{
+  \item Leonardo Collado-Torres \email{lcolladotor@gmail.com} (\href{https://orcid.org/0000-0003-2140-308X}{ORCID})
+}
 
 }
 \keyword{internal}

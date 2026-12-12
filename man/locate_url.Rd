@@ -8,7 +8,7 @@ locate_url(
   project,
   project_home = project_homes(organism = organism, recount3_url = recount3_url),
   type = c("metadata", "gene", "exon", "jxn", "bw"),
-  organism = c("human", "mouse"),
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
   sample = NULL,
   annotation = annotation_options(organism),
   jxn_format = c("ALL", "UNIQUE"),
@@ -26,7 +26,8 @@ counts, exon counts, exon-exon junctions or base-pair BigWig coverage files
 (one per \code{sample}).}
 
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 
 \item{sample}{A \code{character()} vector with the sample ID(s) you want to
 download.}
@@ -66,11 +67,15 @@ locate_url(
 )
 
 ## Example for metadata files from a project that is part of a collection
+## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
+## available at the moment, so this example is not run.
+\dontrun{
 locate_url(
     "ERP110066",
     "collections/geuvadis_smartseq",
     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3"
 )
+}
 
 ## Example for a BigWig file
 locate_url(
@@ -79,6 +84,32 @@ locate_url(
     "bw",
     "human",
     "SRR387777"
+)
+
+## Data sources added after the original recount3 release, as well as
+## the rat, pig, and rabbit data, store each BigWig file in a directory
+## named after the sample
+locate_url(
+    "BSP1_DLPFC",
+    "data_sources/LIBD",
+    "bw",
+    "human",
+    "R3500"
+)
+locate_url(
+    "SRP451453",
+    "data_sources/sra",
+    "bw",
+    "pig",
+    "SRR25424500"
+)
+
+## Locate the gene counts for a rat project
+locate_url(
+    "SRP037986",
+    "data_sources/sra",
+    "gene",
+    "rat"
 )
 
 ## Locate example gene count files
@@ -95,12 +126,16 @@ locate_url(
 )
 
 ## Example for a gene count file from a project that is part of a collection
+## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
+## available at the moment, so this example is not run.
+\dontrun{
 locate_url(
     "ERP110066",
     "collections/geuvadis_smartseq",
     "gene",
     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3"
 )
+}
 
 ## Locate example junction files
 locate_url(
@@ -116,13 +151,13 @@ locate_url(
 )
 }
 \seealso{
-Other internal functions for accessing the recount3 data: 
-\code{\link{annotation_ext}()},
-\code{\link{create_rse_manual}()},
-\code{\link{file_retrieve}()},
-\code{\link{locate_url_ann}()},
-\code{\link{project_homes}()},
-\code{\link{read_counts}()},
-\code{\link{read_metadata}()}
+Other internal functions for accessing the recount3 data:
+\code{\link[=annotation_ext]{annotation_ext()}},
+\code{\link[=create_rse_manual]{create_rse_manual()}},
+\code{\link[=file_retrieve]{file_retrieve()}},
+\code{\link[=locate_url_ann]{locate_url_ann()}},
+\code{\link[=project_homes]{project_homes()}},
+\code{\link[=read_counts]{read_counts()}},
+\code{\link[=read_metadata]{read_metadata()}}
 }
 \concept{internal functions for accessing the recount3 data}

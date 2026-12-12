@@ -25,8 +25,8 @@ to. It is powered by
 recount3_cache()
 }
 \seealso{
-Other recount3 cache functions: 
-\code{\link{recount3_cache_files}()},
-\code{\link{recount3_cache_rm}()}
+Other recount3 cache functions:
+\code{\link[=recount3_cache_files]{recount3_cache_files()}},
+\code{\link[=recount3_cache_rm]{recount3_cache_rm()}}
 }
 \concept{recount3 cache functions}

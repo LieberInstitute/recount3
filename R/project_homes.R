@@ -23,13 +23,16 @@
 #' ## arguments
 #' project_homes("human")
 #' project_homes("mouse")
+#' project_homes("rat")
+#' project_homes("pig")
+#' project_homes("rabbit")
 #'
 #' ## Test files
 #' project_homes("human",
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3"
 #' )
 project_homes <-
-    function(organism = c("human", "mouse"),
+    function(organism = c("human", "mouse", "rat", "pig", "rabbit"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")) {
         organism <- match.arg(organism)
 
@@ -78,10 +81,12 @@ project_homes <-
             ## Return result found
             return(homes_from_url)
         } else if (!file.exists(recount3_url)) {
-            stop(
-                "'recount3_url' is not a valid supported URL since it's missing the URL/<organism>/homes_index text file or 'recount3_url' is not an existing directory in your file system.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg recount3_url} is not a valid supported URL since it's
+                missing the {.file URL/<organism>/homes_index} text file, or
+                it is not an existing directory in your file system.",
+                "x" = "You supplied {.val {recount3_url}}."
+            ))
         }
 
         ## Define the base directories

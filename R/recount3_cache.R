@@ -21,3 +21,21 @@ recount3_cache <- function(cache_dir = getOption("recount3_cache", NULL)) {
     if (is.null(cache_dir)) cache_dir <- tools::R_user_dir("recount3", "cache")
     BiocFileCache::BiocFileCache(cache_dir)
 }
+
+
+## Check that 'bfc' is a BiocFileCache object, as needed by the functions that
+## work with the recount3 cache. 'call' is used to name the function the user
+## called in the error message.
+.check_bfc <- function(bfc, call = rlang::caller_env()) {
+    if (!methods::is(bfc, "BiocFileCache")) {
+        cli::cli_abort(
+            c(
+                "{.arg bfc} should be a {.cls BiocFileCache} object, such as
+                the one from {.fn recount3_cache}.",
+                "x" = "You supplied {.obj_type_friendly {bfc}}."
+            ),
+            call = call
+        )
+    }
+    invisible(bfc)
+}

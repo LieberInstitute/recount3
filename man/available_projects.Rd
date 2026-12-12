@@ -5,7 +5,7 @@
 \title{List available projects in recount3}
 \usage{
 available_projects(
-  organism = c("human", "mouse"),
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
   bfc = recount3_cache(),
   available_homes = project_homes(organism = organism, recount3_url = recount3_url)
@@ -13,7 +13,8 @@ available_projects(
 }
 \arguments{
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 
 \item{recount3_url}{A \code{character(1)} specifying the home URL for \code{recount3}
 or a local directory where you have mirrored \code{recount3}. Defaults to the
@@ -31,7 +32,8 @@ object where the files will be cached to, typically created by
 
 \item{available_homes}{A \code{character()} vector with the available project homes
 for the given \code{recount3_url}. If you use a non-standard \code{recount3_url}, you
-will likely need to specify manually the valid values for \code{available_homes}.}
+will likely need to specify manually the valid values for \code{available_homes}.
+Project homes without a metadata file are dropped with a warning.}
 }
 \value{
 A \code{data.frame()} with the project ID (\code{project}), the \code{organism}, the
@@ -79,6 +81,10 @@ table(mouse_projects$project_type, useNA = "ifany")
 table(
     mouse_projects$file_source[mouse_projects$project_type == "data_sources"]
 )
+
+## Find all the pig and rabbit projects
+available_projects(organism = "pig")
+available_projects(organism = "rabbit")
 
 \dontrun{
 ## Use with a custom recount3_url:

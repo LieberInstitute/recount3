@@ -75,22 +75,28 @@ create_hub <-
         stopifnot(length(unique(x$organism)) == 1)
 
         if (grepl(" ", hub_name)) {
-            stop(
-                "hub_name should be a single word starting with a letter as stated at http://genome.ucsc.edu/goldenPath/help/hgTrackHubHelp.html.",
-                call. = FALSE
-            )
+            cli::cli_abort(c(
+                "{.arg hub_name} should be a single word starting with a
+                letter.",
+                "x" = "You supplied {.val {hub_name}}.",
+                "i" = "See {.url https://genome.ucsc.edu/goldenPath/help/hgTrackHubHelp.html}."
+            ))
         }
         if (nchar(hub_short_label) > 17) {
-            warning(
-                "The recommended maximum character length for the short label is 17 at http://genome.ucsc.edu/goldenPath/help/hgTrackHubHelp.html.",
-                call. = FALSE
-            )
+            cli::cli_warn(c(
+                "The recommended maximum character length for
+                {.arg hub_short_label} is 17, but yours has
+                {nchar(hub_short_label)} characters.",
+                "i" = "See {.url https://genome.ucsc.edu/goldenPath/help/hgTrackHubHelp.html}."
+            ))
         }
         if (nchar(hub_long_label) > 80) {
-            warning(
-                "The recommended maximum character length for the long label is 80 at http://genome.ucsc.edu/goldenPath/help/hgTrackHubHelp.html.",
-                call. = FALSE
-            )
+            cli::cli_warn(c(
+                "The recommended maximum character length for
+                {.arg hub_long_label} is 80, but yours has
+                {nchar(hub_long_label)} characters.",
+                "i" = "See {.url https://genome.ucsc.edu/goldenPath/help/hgTrackHubHelp.html}."
+            ))
         }
 
         dir.create(output_dir, recursive = TRUE)
@@ -111,7 +117,17 @@ create_hub <-
             )
         writeLines(content_hub, file.path(output_dir, "hub.txt"))
 
-        org <- ifelse(unique(x$organism) == "human", "hg38", "mm10")
+        ## UCSC genome names for the genome assemblies used by recount3
+        org <- switch(unique(x$organism),
+            human = "hg38",
+            mouse = "mm10",
+            rat = "rn7",
+            pig = "susScr11",
+            rabbit = "oryCun2",
+            cli::cli_abort(
+                "{.val {unique(x$organism)}} is not a supported organism."
+            )
+        )
         dir.create(file.path(output_dir, org))
         content_genomes <-
             paste0("genome ", org, "\ntrackDb ", org, "/trackDb.txt\n")

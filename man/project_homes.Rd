@@ -5,13 +5,14 @@
 \title{Find available project home options}
 \usage{
 project_homes(
-  organism = c("human", "mouse"),
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")
 )
 }
 \arguments{
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 
 \item{recount3_url}{A \code{character(1)} specifying the home URL for \code{recount3}
 or a local directory where you have mirrored \code{recount3}. Defaults to the
@@ -42,6 +43,9 @@ should contain each possible project home per line. See
 ## arguments
 project_homes("human")
 project_homes("mouse")
+project_homes("rat")
+project_homes("pig")
+project_homes("rabbit")
 
 ## Test files
 project_homes("human",
@@ -49,13 +53,13 @@ project_homes("human",
 )
 }
 \seealso{
-Other internal functions for accessing the recount3 data: 
-\code{\link{annotation_ext}()},
-\code{\link{create_rse_manual}()},
-\code{\link{file_retrieve}()},
-\code{\link{locate_url}()},
-\code{\link{locate_url_ann}()},
-\code{\link{read_counts}()},
-\code{\link{read_metadata}()}
+Other internal functions for accessing the recount3 data:
+\code{\link[=annotation_ext]{annotation_ext()}},
+\code{\link[=create_rse_manual]{create_rse_manual()}},
+\code{\link[=file_retrieve]{file_retrieve()}},
+\code{\link[=locate_url]{locate_url()}},
+\code{\link[=locate_url_ann]{locate_url_ann()}},
+\code{\link[=read_counts]{read_counts()}},
+\code{\link[=read_metadata]{read_metadata()}}
 }
 \concept{internal functions for accessing the recount3 data}

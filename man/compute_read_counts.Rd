@@ -85,9 +85,9 @@ approved, 2 approved with reservations. F1000Research 2017, 6:1558
 doi: 10.12688/f1000research.12223.1.
 }
 \seealso{
-Other count transformation functions: 
-\code{\link{compute_scale_factors}()},
-\code{\link{is_paired_end}()},
-\code{\link{transform_counts}()}
+Other count transformation functions:
+\code{\link[=compute_scale_factors]{compute_scale_factors()}},
+\code{\link[=is_paired_end]{is_paired_end()}},
+\code{\link[=transform_counts]{transform_counts()}}
 }
 \concept{count transformation functions}

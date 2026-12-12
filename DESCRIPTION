@@ -1,14 +1,14 @@
 Package: recount3
 Title: Explore and download data from the recount3 project
-Version: 1.24.0
-Date: 2026-03-31
+Version: 1.24.1
+Date: 2026-12-12
 Authors@R: 
     c(
     person("Leonardo", "Collado-Torres", role = c("aut", "cre"), 
     email = "lcolladotor@gmail.com", comment = c(ORCID = "0000-0003-2140-308X"))
     )
 Description: The recount3 package enables access to a large amount of uniformly
-    processed RNA-seq data from human and mouse. You can download
+    processed RNA-seq data from human, mouse, rat, pig, and rabbit. You can download
     RangedSummarizedExperiment objects at the gene, exon or exon-exon junctions
     level with sample metadata and QC statistics. In addition we provide access
     to sample coverage BigWig files.
@@ -16,8 +16,8 @@ License: Artistic-2.0
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
-URL: https://github.com/LieberInstitute/recount3
+URL: https://github.com/LieberInstitute/recount3,
+    https://research.libd.org/recount3/
 BugReports: https://github.com/LieberInstitute/recount3/issues
 biocViews: Coverage, DifferentialExpression, GeneExpression, RNASeq, Sequencing,
     Software, DataImport
@@ -36,14 +36,17 @@ Depends:
     SummarizedExperiment
 Imports:
     BiocFileCache,
+    cli (>= 3.6.0),
     data.table,
     GenomicRanges,
     httr,
     Matrix,
     methods,
     R.utils,
+    rlang (>= 1.0.0),
     rtracklayer,
     S4Vectors,
     sessioninfo,
     tools,
-    utils 
+    utils
+Config/roxygen2/version: 8.1.2

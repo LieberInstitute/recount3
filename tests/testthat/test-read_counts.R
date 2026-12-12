@@ -22,6 +22,6 @@ test_that("Reading counts works", {
     expect_equal(dim(read_counts(cts_file, samples = colnames(cts)[1])), c(92, 1))
     expect_error(
         read_counts(cts_file, samples = "random"),
-        "Invalid sample names are: 'random'"
+        'Invalid sample name: "random"'
     )
 })

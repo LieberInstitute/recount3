@@ -9,6 +9,7 @@
 #' @param available_homes A `character()` vector with the available project homes
 #' for the given `recount3_url`. If you use a non-standard `recount3_url`, you
 #' will likely need to specify manually the valid values for `available_homes`.
+#' Project homes without a metadata file are dropped with a warning.
 #'
 #' @return A `data.frame()` with the sample ID used by the original source of
 #' the data (`external_id`), the project ID (`project`), the `organism`, the
@@ -42,7 +43,12 @@
 #'
 #' ## How many are from a data source vs a compilation?
 #' table(mouse_samples$project_type, useNA = "ifany")
-available_samples <- function(organism = c("human", "mouse"),
+#'
+#' ## Find all the rat samples available from recount3
+#' rat_samples <- available_samples("rat")
+#' dim(rat_samples)
+#' table(rat_samples$project)
+available_samples <- function(organism = c("human", "mouse", "rat", "pig", "rabbit"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
     bfc = recount3_cache(),
     verbose = getOption("recount3_verbose", TRUE),
@@ -63,6 +69,26 @@ available_samples <- function(organism = c("human", "mouse"),
 
     local_files <- file_retrieve(urls, bfc = bfc, verbose = verbose)
 
+    ## Drop the project homes that don't have a metadata file, which can
+    ## happen if a project home was listed before its data was made public
+    missing_homes <- is.na(local_files)
+    if (any(missing_homes)) {
+        cli::cli_warn(c(
+            "Dropping {sum(missing_homes)} project home{?s} for
+            {.val {organism}} that {?doesn't/don't} have a metadata file:
+            {.val {available_homes[missing_homes]}}.",
+            "i" = "The data from {?this/these} project home{?s} might not be
+            available yet at {.url {recount3_url}}."
+        ))
+        local_files <- local_files[!missing_homes]
+    }
+    if (length(local_files) == 0) {
+        cli::cli_abort(
+            "There are no project homes with a metadata file for
+            {.val {organism}} at {.url {recount3_url}}."
+        )
+    }
+
     samples_list <- lapply(
         local_files,
         utils::read.delim,
@@ -78,6 +104,9 @@ available_samples <- function(organism = c("human", "mouse"),
     ## Make organism names consistent with the R package
     samples$organism[samples$organism == "Homo sapiens"] <- "human"
     samples$organism[samples$organism == "Mus musculus"] <- "mouse"
+    samples$organism[samples$organism == "Rattus norvegicus"] <- "rat"
+    samples$organism[samples$organism == "Sus scrofa"] <- "pig"
+    samples$organism[samples$organism == "Oryctolagus cuniculus"] <- "rabbit"
 
     ## Remove study since it's duplicated with project
     stopifnot(identical(samples$project, samples$study))
@@ -146,6 +175,10 @@ available_samples <- function(organism = c("human", "mouse"),
 #'     mouse_projects$file_source[mouse_projects$project_type == "data_sources"]
 #' )
 #'
+#' ## Find all the pig and rabbit projects
+#' available_projects(organism = "pig")
+#' available_projects(organism = "rabbit")
+#'
 #' \dontrun{
 #' ## Use with a custom recount3_url:
 #' available_projects(
@@ -160,7 +193,7 @@ available_samples <- function(organism = c("human", "mouse"),
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3test"
 #' )
 #' }
-available_projects <- function(organism = c("human", "mouse"),
+available_projects <- function(organism = c("human", "mouse", "rat", "pig", "rabbit"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
     bfc = recount3_cache(),
     available_homes = project_homes(

@@ -85,8 +85,59 @@ test_that("Locating URLs works", {
             "data_sources/sra",
             "bw"
         ),
-        "You need to specify the 'sample' when type = 'bw'"
+        "You need to specify the `sample` when `type = 'bw'`"
     )
+})
+
+test_that("Locating BigWig URLs with one directory per sample works", {
+    s3 <- "https://recount-opendata.s3.amazonaws.com/recount3/release"
+    expect_equivalent(
+        locate_url("BSP1_DLPFC",
+            "data_sources/LIBD",
+            "bw",
+            sample = c("R3500", "R2901"),
+            recount3_url = s3
+        ),
+        paste0(
+            s3,
+            "/human/data_sources/LIBD/base_sums/FC/BSP1_DLPFC/",
+            c("00/R3500", "01/R2901"),
+            "/LIBD.base_sums.BSP1_DLPFC_",
+            c("R3500", "R2901"),
+            ".ALL.bw"
+        )
+    )
+    expect_equivalent(
+        locate_url("SRP451453",
+            "data_sources/sra",
+            "bw",
+            organism = "pig",
+            sample = "SRR25424500",
+            recount3_url = s3
+        ),
+        paste0(
+            s3,
+            "/pig/data_sources/sra/base_sums/53/SRP451453/00/SRR25424500/",
+            "sra.base_sums.SRP451453_SRR25424500.ALL.bw"
+        )
+    )
+    expect_equivalent(
+        locate_url("SRP037986",
+            "data_sources/sra",
+            "gene",
+            organism = "rat",
+            recount3_url = s3
+        ),
+        paste0(
+            s3,
+            "/rat/data_sources/sra/gene_sums/86/SRP037986/",
+            "sra.gene_sums.SRP037986.M105.gz"
+        )
+    )
+})
+
+test_that("Locating URLs for collections works", {
+    skip_if_no_test_server()
     expect_equivalent(
         locate_url(
             "ERP110066",

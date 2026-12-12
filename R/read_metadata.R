@@ -32,6 +32,9 @@
 #' ## Read the metadata files for a project in a collection
 #' ## Note: using the test files since I can't access collections right now
 #' ## for this collection
+#' ## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
+#' ## available at the moment, so this example is not run.
+#' \dontrun{
 #' ERP110066_collection_meta <- read_metadata(
 #'     metadata_files = file_retrieve(
 #'         locate_url(
@@ -44,6 +47,7 @@
 #' dim(ERP110066_collection_meta)
 #' ## New columns for this collection
 #' colnames(ERP110066_collection_meta)[!colnames(ERP110066_collection_meta) %in% colnames(ERP110066_meta)]
+#' }
 #'
 #' ## Read the metadata for a mouse project
 #' DRP002367_meta <- read_metadata(
@@ -65,7 +69,7 @@
 read_metadata <- function(metadata_files) {
     metadata_files <- metadata_files[!is.na(metadata_files)]
     if (length(metadata_files) == 0) {
-        stop("The are no metadata files to work with.", call. = FALSE)
+        cli::cli_abort("There are no metadata files to work with.")
     }
 
     ## Check the inputs
@@ -90,9 +94,9 @@ read_metadata <- function(metadata_files) {
 
     meta_rows <- vapply(meta_list, nrow, integer(1)) > 0
     if (any(!meta_rows)) {
-        warning("The following metadata files are empty and will be dropped: ",
-            paste(names(meta_rows)[!meta_rows], collapse = ", "),
-            call. = FALSE
+        cli::cli_warn(
+            "The following metadata files are empty and will be dropped:
+            {.file {names(meta_rows)[!meta_rows]}}."
         )
     }
     meta_list <- meta_list[meta_rows]
@@ -107,11 +111,11 @@ read_metadata <- function(metadata_files) {
 
         ## Add support for older recount3 files
         if ("study_acc" %in% colnames(meta_list[[i]]) && !"study" %in% colnames(meta_list[[i]])) {
-            warning("Replacing study_acc by study in ", names(meta_list)[i], call. = FALSE)
+            cli::cli_warn("Replacing {.field study_acc} by {.field study} in {.file {names(meta_list)[i]}}.")
             colnames(meta_list[[i]])[colnames(meta_list[[i]]) == "study_acc"] <- "study"
         }
         if ("run_acc" %in% colnames(meta_list[[i]]) && !"external_id" %in% colnames(meta_list[[i]])) {
-            warning("Replacing run_acc by external_id in ", names(meta_list)[i], call. = FALSE)
+            cli::cli_warn("Replacing {.field run_acc} by {.field external_id} in {.file {names(meta_list)[i]}}.")
             colnames(meta_list[[i]])[colnames(meta_list[[i]]) == "run_acc"] <- "external_id"
         }
     }
