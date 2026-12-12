@@ -66,7 +66,11 @@ file_retrieve <-
                 }
             )
             if (url_failed) {
-                if (!grepl("tcga\\.recount_pred|gtex\\.recount_pred", url)) {
+                ## The recount_seq_qc and recount_pred metadata files are not
+                ## available for all projects, such as GTEx and TCGA
+                ## (recount_pred) or projects processed after the original
+                ## recount3 release (both), so don't warn about them
+                if (!grepl("\\.recount_pred\\.|\\.recount_seq_qc\\.", url)) {
                     cli::cli_warn(
                         "This {.arg url} does not exist or is not available:
                         {.url {url}}."

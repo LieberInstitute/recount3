@@ -21,22 +21,27 @@ export(recount3_cache)
 export(recount3_cache_files)
 export(recount3_cache_rm)
 export(transform_counts)
-importFrom(BiocFileCache,bfcinfo)
-importFrom(BiocFileCache,bfcremove)
-importFrom(BiocFileCache,bfcrpath)
-importFrom(GenomicRanges,"mcols<-")
-importFrom(GenomicRanges,GRanges)
-importFrom(GenomicRanges,mcols)
+importFrom(BiocFileCache,
+  bfcinfo,
+  bfcremove,
+  bfcrpath
+)
+importFrom(GenomicRanges,
+  "mcols<-",
+  GRanges,
+  mcols
+)
 importFrom(Matrix,readMM)
 importFrom(R.utils,gunzip)
 importFrom(S4Vectors,DataFrame)
-importFrom(SummarizedExperiment,"assayNames<-")
-importFrom(SummarizedExperiment,"colData<-")
-importFrom(SummarizedExperiment,"metadata<-")
-importFrom(SummarizedExperiment,SummarizedExperiment)
-importFrom(SummarizedExperiment,assayNames)
-importFrom(SummarizedExperiment,assays)
-importFrom(SummarizedExperiment,colData)
+importFrom(SummarizedExperiment,
+  "assayNames<-",
+  "colData<-",
+  SummarizedExperiment,
+  assayNames,
+  assays,
+  colData
+)
 importFrom(data.table,fread)
 importFrom(httr,http_error)
 importFrom(methods,is)

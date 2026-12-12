@@ -4,11 +4,12 @@
 \alias{annotation_options}
 \title{List available annotation options for a given organism}
 \usage{
-annotation_options(organism = c("human", "mouse"))
+annotation_options(organism = c("human", "mouse", "rat", "pig", "rabbit"))
 }
 \arguments{
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 }
 \value{
 A \code{character()} vector with the supported annotation options for the
@@ -18,8 +19,22 @@ given \code{organism}.
 This function will return the available annotation options for a given
 \code{organism}.
 }
+\details{
+The \code{"ercc"} and \code{"sirv"} options are for the ERCC and SIRV spike-in
+sequences, which are available for all organisms. For rat, pig, and rabbit
+the main annotation is \code{"ensembl"}, which corresponds to:
+\itemize{
+\item rat: Ensembl release 105 for the mRatBN7.2 genome assembly.
+\item pig: Ensembl release 111 for the Sscrofa11.1 genome assembly.
+\item rabbit: Ensembl for the OryCun2.0 genome assembly (gene build from May
+2019, which is the same across Ensembl releases 105 to 111).
+}
+}
 \examples{
 
 annotation_options("human")
 annotation_options("mouse")
+annotation_options("rat")
+annotation_options("pig")
+annotation_options("rabbit")
 }

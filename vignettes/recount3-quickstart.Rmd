@@ -229,7 +229,13 @@ knitr::include_graphics("https://raw.githubusercontent.com/LieberInstitute/recou
 * **project_home**: the location for where the project is located at in the main `recount3` data host: IDIES SciServer. We have two types of project homes:
   * **data_source**: this identifies where the raw data was downloaded from for creating `recount3`.
   * **collection**: this identifies a human-curated set of projects or samples. The main difference compared to a *data_source* is that a *collection* has collection-specific metadata. For example, someone might have created a table of information about samples in several projects by reading the papers describing these studies as in `recount-brain` `r citep(bib[["recountbrain"]])`.
-* **organism**: the reference organism (species) for the RNA-seq data, which is either _human_ (hg38) or _mouse_ (mm10).
+* **organism**: the reference organism (species) for the RNA-seq data, which is either _human_ (hg38), _mouse_ (mm10), _rat_ (mRatBN7.2, also known as rn7), _pig_ (Sscrofa11.1, also known as susScr11), or _rabbit_ (OryCun2.0, also known as oryCun2). Data for rat, pig, and rabbit was added in 2026 and is available for a few projects per organism.
+
+Since the original `recount3` release, data from new projects was added to the data sources described in the `recount3` paper `r citep(bib[['recount3paper']])` (`sra`, `gtex`, and `tcga`), and new human data sources were added: `ANSWER_ALS`, `TARGET_ALS`, `ega`, and `LIBD`. You can find which ones are available with `project_homes()`.
+
+```{r "project_homes"}
+project_homes("human")
+```
 
 Many of the [`recount3` raw files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html) include three columns that are used to identify each sample and that allow merging the data across these files. Those are:
 
@@ -269,7 +275,7 @@ Note that one of the projects for GTEx is `STUDY_NA`, that's because in `r Biocp
 Ultimately, we need three pieces of information in order to download a specific dataset from `r Biocpkg('recount3')`. Those are:
 
 * **project**: the project ID,
-* **organism**: either human or mouse,
+* **organism**: either human, mouse, rat, pig, or rabbit,
 * **project_home**: where the data lives which varies between data sources and collections.
 
 ```{r "display_proj_info"}
@@ -283,6 +289,7 @@ Now that we have identified our project of interest, the next step is to choose 
 ```{r "annotations"}
 annotation_options("human")
 annotation_options("mouse")
+annotation_options("rat")
 ```
 
 The main sources are:
@@ -290,6 +297,7 @@ The main sources are:
 * [GENCODE](https://www.gencodegenes.org/) project
 * [RefSeq](https://www.ncbi.nlm.nih.gov/refseq/): NCBI Reference Sequence Database
 * FANTOM6_CAT which was first used with `recount2` `r citep(bib[["recount2fantom"]])`
+* [Ensembl](https://www.ensembl.org/): used for rat (release 105 for mRatBN7.2), pig (release 111 for Sscrofa11.1), and rabbit (the OryCun2.0 gene build from May 2019, which is the same across releases 105 to 111)
 * [ERCC](https://www.nist.gov/programs-projects/external-rna-controls-consortium): External RNA Controls Consortium ^[These are 92 control spike-in sequences that are commonly used in bulk RNA-seq projects.], commercially available from [ThermoFisher Scientific](https://www.thermofisher.com/order/catalog/product/4456740#/4456740)
 * [SIRV](https://www.biorxiv.org/content/10.1101/080747v1) ^[69 controls sequences.], commercially available from [Lexogen](https://www.lexogen.com/sirvs/)
 

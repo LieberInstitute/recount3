@@ -80,13 +80,13 @@ summary(SRP009615_exon_counts[, seq_len(6)])
 base-pair coverage counts used in recount2 and recount3.
 }
 \seealso{
-Other internal functions for accessing the recount3 data: 
-\code{\link{annotation_ext}()},
-\code{\link{create_rse_manual}()},
-\code{\link{file_retrieve}()},
-\code{\link{locate_url}()},
-\code{\link{locate_url_ann}()},
-\code{\link{project_homes}()},
-\code{\link{read_metadata}()}
+Other internal functions for accessing the recount3 data:
+\code{\link[=annotation_ext]{annotation_ext()}},
+\code{\link[=create_rse_manual]{create_rse_manual()}},
+\code{\link[=file_retrieve]{file_retrieve()}},
+\code{\link[=locate_url]{locate_url()}},
+\code{\link[=locate_url_ann]{locate_url_ann()}},
+\code{\link[=project_homes]{project_homes()}},
+\code{\link[=read_metadata]{read_metadata()}}
 }
 \concept{internal functions for accessing the recount3 data}

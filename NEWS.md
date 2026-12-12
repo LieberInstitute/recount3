@@ -1,3 +1,41 @@
+# recount3 1.25.3
+
+NEW FEATURES
+
+* `recount3` now supports the rat, pig, and rabbit data that was added to
+`recount3` in 2026 (a few projects per organism). Use
+`organism = "rat"`, `organism = "pig"`, or `organism = "rabbit"` with
+`available_projects()`, `create_rse_manual()`, `locate_url()`, and other
+functions. Their main annotation is `"ensembl"`: Ensembl release 105 for rat
+(mRatBN7.2), Ensembl release 111 for pig (Sscrofa11.1), and Ensembl for
+rabbit (OryCun2.0, gene build from May 2019). See `annotation_options()`.
+* The ERCC and SIRV spike-in annotations (`"ercc"` and `"sirv"`) are now
+available for mouse and the new organisms, not only human.
+* `locate_url()` now supports the BigWig files of the data added after the
+original `recount3` release, such as the human `ANSWER_ALS`, `TARGET_ALS`,
+`ega`, and `LIBD` data sources and the rat, pig, and rabbit data, which are
+stored in one directory per sample.
+* `create_hub()` now supports the rat (`rn7`), pig (`susScr11`), and rabbit
+(`oryCun2`) UCSC genomes.
+
+BUG FIXES
+
+* Updated the tests and examples for the new human data sources
+(`ANSWER_ALS`, `TARGET_ALS`, `ega`, and `LIBD`) and the new projects in
+`recount3`, which made `project_homes("human")` and
+`available_projects("human")` return more results than the tests expected.
+The tests now check for a minimum number of projects at the default
+`recount3_url`, since new projects can be added over time.
+* `available_samples()` and `available_projects()` now drop project homes that
+don't have a metadata file, with a warning, instead of failing. This is the
+case for the rat `data_sources/NEUMORA` project home as of 2026-12-12.
+* `file_retrieve()` no longer warns when the `recount_seq_qc` or
+`recount_pred` metadata files are missing, since they are not available for
+the projects processed after the original `recount3` release.
+* The examples and tests that use the `recount3` test files at
+<http://snaptron.cs.jhu.edu> are no longer run, or are skipped, since this
+server is not available at the moment.
+
 # recount3 1.25.2
 
 SIGNIFICANT USER-VISIBLE CHANGES

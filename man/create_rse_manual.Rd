@@ -8,7 +8,7 @@ create_rse_manual(
   project,
   project_home = project_homes(organism = organism, recount3_url = recount3_url),
   type = c("gene", "exon", "jxn"),
-  organism = c("human", "mouse"),
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
   annotation = annotation_options(organism),
   bfc = recount3_cache(),
   jxn_format = c("ALL", "UNIQUE"),
@@ -26,7 +26,8 @@ create_rse_manual(
 exon, or exon-exon junction counts.}
 
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
 download. Only used when \code{type} is either \code{gene} or \code{exon}.}
@@ -80,6 +81,9 @@ lobstr::obj_size(rse_gene_SRP009615_manual)
 ## Test with a collection that has a single sample
 ## NOTE: this requires loading the full data for this study when
 ## creating the RSE object
+## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
+## available at the moment, so this example is not run.
+\dontrun{
 rse_gene_ERP110066_collection_manual <- create_rse_manual(
     "ERP110066",
     "collections/geuvadis_smartseq",
@@ -89,6 +93,7 @@ rse_gene_ERP110066_collection_manual
 
 ## Check how much memory this RSE object uses
 lobstr::obj_size(rse_gene_ERP110066_collection_manual)
+}
 
 ## Mouse example
 rse_gene_DRP002367_manual <- create_rse_manual(
@@ -100,6 +105,14 @@ rse_gene_DRP002367_manual
 
 ## Information about how this RSE was made
 metadata(rse_gene_DRP002367_manual)
+
+## Rat example
+rse_gene_SRP037986_manual <- create_rse_manual(
+    "SRP037986",
+    "data_sources/sra",
+    organism = "rat"
+)
+rse_gene_SRP037986_manual
 
 ## Test with a collection that has one sample, at the exon level
 ## NOTE: this requires loading the full data for this study (nearly 6GB!)
@@ -153,13 +166,13 @@ verbose <- TRUE
 base-pair coverage counts used in recount2 and recount3.
 }
 \seealso{
-Other internal functions for accessing the recount3 data: 
-\code{\link{annotation_ext}()},
-\code{\link{file_retrieve}()},
-\code{\link{locate_url}()},
-\code{\link{locate_url_ann}()},
-\code{\link{project_homes}()},
-\code{\link{read_counts}()},
-\code{\link{read_metadata}()}
+Other internal functions for accessing the recount3 data:
+\code{\link[=annotation_ext]{annotation_ext()}},
+\code{\link[=file_retrieve]{file_retrieve()}},
+\code{\link[=locate_url]{locate_url()}},
+\code{\link[=locate_url_ann]{locate_url_ann()}},
+\code{\link[=project_homes]{project_homes()}},
+\code{\link[=read_counts]{read_counts()}},
+\code{\link[=read_metadata]{read_metadata()}}
 }
 \concept{internal functions for accessing the recount3 data}

@@ -6,7 +6,7 @@
 \usage{
 locate_url_ann(
   type = c("gene", "exon"),
-  organism = c("human", "mouse"),
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
   annotation = annotation_options(organism),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3")
 )
@@ -16,7 +16,8 @@ locate_url_ann(
 counts or exon data.}
 
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
 download. Only used when \code{type} is either \code{gene} or \code{exon}.}
@@ -44,15 +45,17 @@ annotation file. This function is used by \code{create_rse_manual()}.
 
 locate_url_ann()
 locate_url_ann(organism = "mouse")
+locate_url_ann(organism = "rat")
+locate_url_ann(type = "exon", organism = "pig", annotation = "ercc")
 }
 \seealso{
-Other internal functions for accessing the recount3 data: 
-\code{\link{annotation_ext}()},
-\code{\link{create_rse_manual}()},
-\code{\link{file_retrieve}()},
-\code{\link{locate_url}()},
-\code{\link{project_homes}()},
-\code{\link{read_counts}()},
-\code{\link{read_metadata}()}
+Other internal functions for accessing the recount3 data:
+\code{\link[=annotation_ext]{annotation_ext()}},
+\code{\link[=create_rse_manual]{create_rse_manual()}},
+\code{\link[=file_retrieve]{file_retrieve()}},
+\code{\link[=locate_url]{locate_url()}},
+\code{\link[=project_homes]{project_homes()}},
+\code{\link[=read_counts]{read_counts()}},
+\code{\link[=read_metadata]{read_metadata()}}
 }
 \concept{internal functions for accessing the recount3 data}

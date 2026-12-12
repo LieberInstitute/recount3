@@ -11,7 +11,8 @@
 #' counts, exon counts, exon-exon junctions or base-pair BigWig coverage files
 #' (one per `sample`).
 #' @param organism A `character(1)` specifying which organism you want to
-#' download data from. Supported options are `"human"` or `"mouse"`.
+#' download data from. Supported options are `"human"`, `"mouse"`, `"rat"`,
+#' `"pig"`, or `"rabbit"`.
 #' @param sample A `character()` vector with the sample ID(s) you want to
 #' download.
 #' @param annotation A `character(1)` specifying which annotation you want to
@@ -43,11 +44,15 @@
 #' )
 #'
 #' ## Example for metadata files from a project that is part of a collection
+#' ## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
+#' ## available at the moment, so this example is not run.
+#' \dontrun{
 #' locate_url(
 #'     "ERP110066",
 #'     "collections/geuvadis_smartseq",
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3"
 #' )
+#' }
 #'
 #' ## Example for a BigWig file
 #' locate_url(
@@ -56,6 +61,32 @@
 #'     "bw",
 #'     "human",
 #'     "SRR387777"
+#' )
+#'
+#' ## Data sources added after the original recount3 release, as well as
+#' ## the rat, pig, and rabbit data, store each BigWig file in a directory
+#' ## named after the sample
+#' locate_url(
+#'     "BSP1_DLPFC",
+#'     "data_sources/LIBD",
+#'     "bw",
+#'     "human",
+#'     "R3500"
+#' )
+#' locate_url(
+#'     "SRP451453",
+#'     "data_sources/sra",
+#'     "bw",
+#'     "pig",
+#'     "SRR25424500"
+#' )
+#'
+#' ## Locate the gene counts for a rat project
+#' locate_url(
+#'     "SRP037986",
+#'     "data_sources/sra",
+#'     "gene",
+#'     "rat"
 #' )
 #'
 #' ## Locate example gene count files
@@ -72,12 +103,16 @@
 #' )
 #'
 #' ## Example for a gene count file from a project that is part of a collection
+#' ## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not
+#' ## available at the moment, so this example is not run.
+#' \dontrun{
 #' locate_url(
 #'     "ERP110066",
 #'     "collections/geuvadis_smartseq",
 #'     "gene",
 #'     recount3_url = "http://snaptron.cs.jhu.edu/data/temp/recount3"
 #' )
+#' }
 #'
 #' ## Locate example junction files
 #' locate_url(
@@ -99,7 +134,7 @@ locate_url <-
             recount3_url = recount3_url
         ),
         type = c("metadata", "gene", "exon", "jxn", "bw"),
-        organism = c("human", "mouse"),
+        organism = c("human", "mouse", "rat", "pig", "rabbit"),
         sample = NULL,
         annotation = annotation_options(organism),
         jxn_format = c("ALL", "UNIQUE"),
@@ -193,6 +228,12 @@ locate_url <-
                         )
                 ))
             )
+            ## Data sources added after the original recount3 release (and
+            ## the rat, pig, and rabbit data) store each BigWig file in a
+            ## directory named after the sample
+            if (!.bw_flat_layout(organism, project_home)) {
+                base_url <- file.path(base_url, sample)
+            }
             base_file <- paste0(base_file, "_", sample)
         }
 
@@ -252,3 +293,15 @@ locate_url <-
         ## Done
         return(url)
     }
+
+## Whether the BigWig files are stored directly in the directory named after
+## the last 2 characters of the sample ID (TRUE), as in the original recount3
+## release for human and mouse, or in a sub-directory named after the sample
+## ID (FALSE), as for data sources added later and for rat, pig, and rabbit.
+.bw_flat_layout <- function(organism, project_home) {
+    original_homes <- list(
+        human = c("data_sources/sra", "data_sources/gtex", "data_sources/tcga"),
+        mouse = "data_sources/sra"
+    )
+    project_home %in% original_homes[[organism]]
+}

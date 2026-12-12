@@ -117,7 +117,17 @@ create_hub <-
             )
         writeLines(content_hub, file.path(output_dir, "hub.txt"))
 
-        org <- ifelse(unique(x$organism) == "human", "hg38", "mm10")
+        ## UCSC genome names for the genome assemblies used by recount3
+        org <- switch(unique(x$organism),
+            human = "hg38",
+            mouse = "mm10",
+            rat = "rn7",
+            pig = "susScr11",
+            rabbit = "oryCun2",
+            cli::cli_abort(
+                "{.val {unique(x$organism)}} is not a supported organism."
+            )
+        )
         dir.create(file.path(output_dir, org))
         content_genomes <-
             paste0("genome ", org, "\ntrackDb ", org, "/trackDb.txt\n")

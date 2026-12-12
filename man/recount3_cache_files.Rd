@@ -24,8 +24,8 @@ stored in your \code{recount3_cache()}.
 recount3_cache_files()
 }
 \seealso{
-Other recount3 cache functions: 
-\code{\link{recount3_cache}()},
-\code{\link{recount3_cache_rm}()}
+Other recount3 cache functions:
+\code{\link[=recount3_cache]{recount3_cache()}},
+\code{\link[=recount3_cache_rm]{recount3_cache_rm()}}
 }
 \concept{recount3 cache functions}

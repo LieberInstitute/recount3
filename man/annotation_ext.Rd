@@ -5,13 +5,14 @@
 \title{Obtain the file extension for a given organism and annotation}
 \usage{
 annotation_ext(
-  organism = c("human", "mouse"),
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
   annotation = annotation_options(organism)
 )
 }
 \arguments{
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 
 \item{annotation}{A \code{character(1)} specifying which annotation you want to
 use.}
@@ -29,15 +30,18 @@ annotation_ext("human")
 annotation_ext("human", "fantom6_cat")
 annotation_ext("human", "refseq")
 annotation_ext("mouse")
+annotation_ext("rat")
+annotation_ext("pig")
+annotation_ext("rabbit", "ercc")
 }
 \seealso{
-Other internal functions for accessing the recount3 data: 
-\code{\link{create_rse_manual}()},
-\code{\link{file_retrieve}()},
-\code{\link{locate_url}()},
-\code{\link{locate_url_ann}()},
-\code{\link{project_homes}()},
-\code{\link{read_counts}()},
-\code{\link{read_metadata}()}
+Other internal functions for accessing the recount3 data:
+\code{\link[=create_rse_manual]{create_rse_manual()}},
+\code{\link[=file_retrieve]{file_retrieve()}},
+\code{\link[=locate_url]{locate_url()}},
+\code{\link[=locate_url_ann]{locate_url_ann()}},
+\code{\link[=project_homes]{project_homes()}},
+\code{\link[=read_counts]{read_counts()}},
+\code{\link[=read_metadata]{read_metadata()}}
 }
 \concept{internal functions for accessing the recount3 data}

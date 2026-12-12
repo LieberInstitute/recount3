@@ -105,9 +105,9 @@ plot(recount2 ~ recount3, data = recount_factors)
 abline(a = 0, b = 1, col = "purple", lwd = 2, lty = 2)
 }
 \seealso{
-Other count transformation functions: 
-\code{\link{compute_read_counts}()},
-\code{\link{is_paired_end}()},
-\code{\link{transform_counts}()}
+Other count transformation functions:
+\code{\link[=compute_read_counts]{compute_read_counts()}},
+\code{\link[=is_paired_end]{is_paired_end()}},
+\code{\link[=transform_counts]{transform_counts()}}
 }
 \concept{count transformation functions}

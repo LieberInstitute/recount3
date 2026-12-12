@@ -5,7 +5,7 @@
 \title{List available samples in recount3}
 \usage{
 available_samples(
-  organism = c("human", "mouse"),
+  organism = c("human", "mouse", "rat", "pig", "rabbit"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
   bfc = recount3_cache(),
   verbose = getOption("recount3_verbose", TRUE),
@@ -14,7 +14,8 @@ available_samples(
 }
 \arguments{
 \item{organism}{A \code{character(1)} specifying which organism you want to
-download data from. Supported options are \code{"human"} or \code{"mouse"}.}
+download data from. Supported options are \code{"human"}, \code{"mouse"}, \code{"rat"},
+\code{"pig"}, or \code{"rabbit"}.}
 
 \item{recount3_url}{A \code{character(1)} specifying the home URL for \code{recount3}
 or a local directory where you have mirrored \code{recount3}. Defaults to the
@@ -35,7 +36,8 @@ updates.}
 
 \item{available_homes}{A \code{character()} vector with the available project homes
 for the given \code{recount3_url}. If you use a non-standard \code{recount3_url}, you
-will likely need to specify manually the valid values for \code{available_homes}.}
+will likely need to specify manually the valid values for \code{available_homes}.
+Project homes without a metadata file are dropped with a warning.}
 }
 \value{
 A \code{data.frame()} with the sample ID used by the original source of
@@ -72,4 +74,9 @@ head(mouse_samples)
 
 ## How many are from a data source vs a compilation?
 table(mouse_samples$project_type, useNA = "ifany")
+
+## Find all the rat samples available from recount3
+rat_samples <- available_samples("rat")
+dim(rat_samples)
+table(rat_samples$project)
 }
