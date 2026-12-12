@@ -476,7 +476,7 @@ rowRanges(rse_jxn_SRP009615)
 lobstr::obj_size(rse_jxn_SRP009615)
 ```
 
-If you want to work with the exon-exon junction raw files directly, note that they come in 3 files: a sparse count matrix in Matrix Market format (`MM`), the junction coordinates (`RR`), and the sample `rail_id`s (`ID`). Row `i` of the `MM` file is the `i`-th junction in the `RR` file, and column `j` is the `j`-th sample in the `ID` file, not counting the header lines. The `ID` file is sorted by `rail_id`, which is not necessarily the order of the samples in the metadata, so you need to match them by `rail_id` as `create_rse()` does. Check the [exon-exon junction files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html#junction-files) documentation for an example.
+If you want to work with the exon-exon junction raw files directly, note that they come in 3 files: a sparse count matrix in Matrix Market format (`MM`), the junction coordinates (`RR`), and the sample `rail_id`s (`ID`). Row `i` of the `MM` file is the `i`-th junction in the `RR` file, and column `j` is the `j`-th sample in the `ID` file, not counting the header lines. The `ID` file is sorted by `rail_id`, which is not necessarily the order of the samples in the metadata, so you need to match them by `rail_id` as `create_rse()` does. Samples without any exon-exon junction reads are not included in these files, and `create_rse()` gives them counts of 0. Check the [exon-exon junction files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html#junction-files) documentation for an example.
 
 ## BigWig files
 

@@ -268,10 +268,36 @@ create_rse_manual <- function(project,
             verbose = verbose
         ))
         m <- match(metadata$rail_id, jxn_rail$rail_id)
-        stopifnot(
-            "Metadata rail_id and exon-exon junctions rail_id are not matching." =
-                !all(is.na(m))
-        )
+        if (all(is.na(m))) {
+            cli::cli_abort(
+                "None of the samples in the metadata are in the exon-exon
+                junctions {.file ID} file of project {.val {project}}."
+            )
+        }
+        ## Samples without any exon-exon junction reads are not included in
+        ## the jxn files, so give them counts of 0 to keep all the samples.
+        ## See https://github.com/LieberInstitute/recount3/issues/34
+        no_jxn <- is.na(m)
+        if (any(no_jxn)) {
+            cli::cli_inform(c(
+                "!" = "{sum(no_jxn)} sample{?s} ha{?s/ve} no exon-exon
+                junction reads, so {?its/their} counts are 0:
+                {.val {metadata$external_id[no_jxn]}}.",
+                "i" = "These samples are not in the exon-exon junction files
+                of project {.val {project}}. They typically have very few
+                reads, as shown by {.code recount_qc.star.all_mapped_reads}."
+            ))
+            counts <- cbind(
+                counts,
+                Matrix::sparseMatrix(
+                    i = integer(0),
+                    j = integer(0),
+                    dims = c(nrow(counts), 1L),
+                    repr = "T"
+                )
+            )
+            m[no_jxn] <- ncol(counts)
+        }
         counts <- counts[, m, drop = FALSE]
         colnames(counts) <- metadata$external_id
     }
