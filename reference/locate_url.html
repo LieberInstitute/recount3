@@ -19,7 +19,7 @@ the file using file_retrieve()."><meta property="og:image" content="https://rese
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
       </span>
     </div>
 
@@ -73,7 +73,7 @@ the file using <code><a href="file_retrieve.html">file_retrieve()</a></code>.</p
 <span>  type <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metadata"</span>, <span class="st">"gene"</span>, <span class="st">"exon"</span>, <span class="st">"jxn"</span>, <span class="st">"bw"</span><span class="op">)</span>,</span>
 <span>  organism <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"human"</span>, <span class="st">"mouse"</span>, <span class="st">"rat"</span>, <span class="st">"pig"</span>, <span class="st">"rabbit"</span><span class="op">)</span>,</span>
 <span>  sample <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  annotation <span class="op">=</span> <span class="fu"><a href="annotation_options.html">annotation_options</a></span><span class="op">(</span><span class="va">organism</span><span class="op">)</span>,</span>
+<span>  annotation <span class="op">=</span> <span class="fu"><a href="annotation_options.html">annotation_options</a></span><span class="op">(</span><span class="va">organism</span>, <span class="va">recount3_url</span><span class="op">)</span>,</span>
 <span>  jxn_format <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"ALL"</span>, <span class="st">"UNIQUE"</span><span class="op">)</span>,</span>
 <span>  recount3_url <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"recount3_url"</span>, <span class="st">"http://duffel.rail.bio/recount3"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -101,7 +101,8 @@ counts, exon counts, exon-exon junctions or base-pair BigWig coverage files
 <dt id="arg-organism">organism<a class="anchor" aria-label="anchor" href="#arg-organism"></a></dt>
 <dd><p>A <code>character(1)</code> specifying which organism you want to
 download data from. Supported options are <code>"human"</code>, <code>"mouse"</code>, <code>"rat"</code>,
-<code>"pig"</code>, or <code>"rabbit"</code>.</p></dd>
+<code>"pig"</code>, or <code>"rabbit"</code>. Other organisms work with your own
+<code>recount3_url</code>, as explained in <code><a href="annotation_options.html">annotation_options()</a></code>.</p></dd>
 
 
 <dt id="arg-sample">sample<a class="anchor" aria-label="anchor" href="#arg-sample"></a></dt>
@@ -111,7 +112,8 @@ download.</p></dd>
 
 <dt id="arg-annotation">annotation<a class="anchor" aria-label="anchor" href="#arg-annotation"></a></dt>
 <dd><p>A <code>character(1)</code> specifying which annotation you want to
-download. Only used when <code>type</code> is either <code>gene</code> or <code>exon</code>.</p></dd>
+download. Only used when <code>type</code> is either <code>gene</code> or <code>exon</code>. See
+<code><a href="annotation_options.html">annotation_options()</a></code> for the options.</p></dd>
 
 
 <dt id="arg-jxn-format">jxn_format<a class="anchor" aria-label="anchor" href="#arg-jxn-format"></a></dt>
@@ -123,12 +125,15 @@ projects: GTEx and TCGA for human.</p></dd>
 
 <dt id="arg-recount-url">recount3_url<a class="anchor" aria-label="anchor" href="#arg-recount-url"></a></dt>
 <dd><p>A <code>character(1)</code> specifying the home URL for <code>recount3</code>
-or a local directory where you have mirrored <code>recount3</code>. Defaults to the
-load balancer <a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, but can also be
+or a local directory where you have mirrored <code>recount3</code>. Defaults to
+<a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
 <a href="https://recount-opendata.s3.amazonaws.com/recount3/release" class="external-link">https://recount-opendata.s3.amazonaws.com/recount3/release</a> from
-<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> or from
-IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a> (which redirects to
-<a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>). You can
+<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> (the same files that duffel
+redirects to) or from IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a>
+(which redirects to <a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>), which only
+has the data from the original <code>recount3</code> release for human and mouse. You
+can
 set the R option <code>recount3_url</code> (for example in your <code>.Rprofile</code>) if
 you have a favorite mirror.</p></dd>
 
@@ -170,15 +175,24 @@ you have a favorite mirror.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    "http://duffel.rail.bio/recount3/human/data_sources/sra/metadata/15/SRP009615/sra.recount_pred.SRP009615.MD.gz" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example for metadata files from a project that is part of a collection</span></span></span>
-<span class="r-in"><span><span class="co">## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not</span></span></span>
-<span class="r-in"><span><span class="co">## available at the moment, so this example is not run.</span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="fu">locate_url</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="st">"ERP110066"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"collections/geuvadis_smartseq"</span>,</span></span>
 <span class="r-in"><span>    recount3_url <span class="op">=</span> <span class="st">"http://snaptron.cs.jhu.edu/data/temp/recount3"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:48 caching file geuvadis_smartseq.recount_project.gz.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                          sra.sra.ERP110066.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>             "http://snaptron.cs.jhu.edu/data/temp/recount3/human/data_sources/sra/metadata/66/ERP110066/sra.sra.ERP110066.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                              sra.recount_project.ERP110066.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "http://snaptron.cs.jhu.edu/data/temp/recount3/human/data_sources/sra/metadata/66/ERP110066/sra.recount_project.ERP110066.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                   sra.recount_qc.ERP110066.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      "http://snaptron.cs.jhu.edu/data/temp/recount3/human/data_sources/sra/metadata/66/ERP110066/sra.recount_qc.ERP110066.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                               sra.recount_seq_qc.ERP110066.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  "http://snaptron.cs.jhu.edu/data/temp/recount3/human/data_sources/sra/metadata/66/ERP110066/sra.recount_seq_qc.ERP110066.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                 sra.recount_pred.ERP110066.MD.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    "http://snaptron.cs.jhu.edu/data/temp/recount3/human/data_sources/sra/metadata/66/ERP110066/sra.recount_pred.ERP110066.MD.gz" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                      geuvadis_smartseq.custom.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         "http://snaptron.cs.jhu.edu/data/temp/recount3/human/collections/geuvadis_smartseq/metadata/geuvadis_smartseq.custom.gz" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example for a BigWig file</span></span></span>
 <span class="r-in"><span><span class="fu">locate_url</span><span class="op">(</span></span></span>
@@ -254,16 +268,15 @@ you have a favorite mirror.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> "http://duffel.rail.bio/recount3/human/data_sources/sra/gene_sums/15/SRP009615/sra.gene_sums.SRP009615.R109.gz" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Example for a gene count file from a project that is part of a collection</span></span></span>
-<span class="r-in"><span><span class="co">## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not</span></span></span>
-<span class="r-in"><span><span class="co">## available at the moment, so this example is not run.</span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="fu">locate_url</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="st">"ERP110066"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"collections/geuvadis_smartseq"</span>,</span></span>
 <span class="r-in"><span>    <span class="st">"gene"</span>,</span></span>
 <span class="r-in"><span>    recount3_url <span class="op">=</span> <span class="st">"http://snaptron.cs.jhu.edu/data/temp/recount3"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:50 caching file geuvadis_smartseq.recount_project.gz.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                               sra.gene_sums.ERP110066.G026.gz </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> "http://snaptron.cs.jhu.edu/data/temp/recount3/human/data_sources/sra/gene_sums/66/ERP110066/sra.gene_sums.ERP110066.G026.gz" </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Locate example junction files</span></span></span>
 <span class="r-in"><span><span class="fu">locate_url</span><span class="op">(</span></span></span>

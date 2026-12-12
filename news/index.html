@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
       </span>
     </div>
 
@@ -57,6 +57,53 @@
       <small>Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.15" id="recount3-12515">recount3 1.25.15<a class="anchor" aria-label="anchor" href="#recount3-12515"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>With your own <code>recount3_url</code>, such as a local directory with the output of Monorail, <code>recount3</code> now works with organisms and annotations that it doesn’t provide, like zebrafish. The organism is the name of its directory at <code>recount3_url</code>. The annotations are listed in a new <code>&lt;organism&gt;/annotation_index</code> tab-delimited file with the columns <code>annotation</code> and <code>annotation_ext</code> (and optionally <code>source</code>, <code>version</code>, <code>genome</code>, and <code>documentation</code>), or for a local directory, found from the gene annotation GTF files. See the <em>Custom organisms and annotations</em> section of <code><a href="../reference/annotation_options.html">?annotation_options</a></code> for the details. For the <code>recount3</code> servers, the errors still list the organisms and annotations that are available, now with <code>cli</code> messages instead of <code><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg()</a></code> errors. Resolves <a href="https://github.com/LieberInstitute/recount3/issues/16" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/16</a>.</li>
+<li>
+<code><a href="../reference/annotation_options.html">annotation_options()</a></code> and <code><a href="../reference/annotation_ext.html">annotation_ext()</a></code> have a new <code>recount3_url</code> argument, which is the last argument so it doesn’t change existing code.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.14" id="recount3-12514">recount3 1.25.14<a class="anchor" aria-label="anchor" href="#recount3-12514"></a></h2>
+<p>SIGNIFICANT USER-VISIBLE CHANGES</p>
+<ul><li>When a <code>recount3</code> server is not available, the error now describes the <code>recount3</code> servers accurately. Since January 2023, the default <code>recount3_url</code> <a href="http://duffel.rail.bio/recount3" class="external-link uri">http://duffel.rail.bio/recount3</a> redirects all the <code>recount3</code> files to AWS (<a href="https://github.com/nellore/digitalocean-duffel/commit/6004428e" class="external-link uri">https://github.com/nellore/digitalocean-duffel/commit/6004428e</a>), so when duffel is not available, the error suggests using AWS directly or the IDIES mirror at <a href="https://data.idies.jhu.edu/recount3/data" class="external-link uri">https://data.idies.jhu.edu/recount3/data</a>, which only has the data from the original <code>recount3</code> release for human and mouse. When AWS is not available, it suggests IDIES instead of duffel.</li>
+<li>duffel returns a 404 error when a file is not available on AWS. So <code><a href="../reference/project_homes.html">project_homes()</a></code> now treats a missing <code>homes_index</code> file at duffel or AWS, which always have these files, as a server that is not available instead of an invalid <code>recount3_url</code>. Related to <a href="https://github.com/LieberInstitute/recount3/issues/59" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/59</a>.</li>
+</ul><p>DOCUMENTATION</p>
+<ul><li>The documentation of <code>recount3_url</code>, the vignette, and the README now explain that duffel redirects to AWS, instead of describing duffel as a load balancer between AWS and IDIES.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.13" id="recount3-12513">recount3 1.25.13<a class="anchor" aria-label="anchor" href="#recount3-12513"></a></h2>
+<p>SIGNIFICANT USER-VISIBLE CHANGES</p>
+<ul><li>When a <code>recount3</code> server is not available, such as when it returns a 503 error, <code><a href="../reference/project_homes.html">project_homes()</a></code> (and thus <code><a href="../reference/available_projects.html">available_projects()</a></code>, <code><a href="../reference/create_rse.html">create_rse()</a></code>, and other functions) and <code><a href="../reference/file_retrieve.html">file_retrieve()</a></code> now say so, instead of saying that <code>recount3_url</code> is not valid or that a file does not exist. The error suggests trying again later or using another <code>recount3</code> server with <code>options(recount3_url = ...)</code>. Missing files and invalid URLs give the same messages as before. Related to <a href="https://github.com/LieberInstitute/recount3/issues/59" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/59</a>.</li>
+<li>When a <code>recount3</code> server is not available, <code><a href="../reference/file_retrieve.html">file_retrieve()</a></code> now uses the cached copy of a file if you downloaded it before, so you can keep working with the files you already have.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.12" id="recount3-12512">recount3 1.25.12<a class="anchor" aria-label="anchor" href="#recount3-12512"></a></h2>
+<p>BUG FIXES</p>
+<ul><li>
+<code><a href="../reference/create_rse.html">create_rse()</a></code> and <code><a href="../reference/create_rse_manual.html">create_rse_manual()</a></code> with <code>type = "jxn"</code> no longer fail with the error <code>'NA' indices are not (yet?) supported for sparse Matrices</code> for projects where some samples have no exon-exon junction reads, such as SRP187599. These samples are not in the exon-exon junction files, so they now get counts of 0, and a message lists them. Resolves <a href="https://github.com/LieberInstitute/recount3/issues/34" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/34</a>.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.11" id="recount3-12511">recount3 1.25.11<a class="anchor" aria-label="anchor" href="#recount3-12511"></a></h2>
+<p>DOCUMENTATION</p>
+<ul><li>The vignette now explains that <code><a href="https://rdrr.io/pkg/recount/man/getRPKM.html" class="external-link">recount::getRPKM()</a></code> and <code><a href="https://rdrr.io/pkg/recount/man/getTPM.html" class="external-link">recount::getTPM()</a></code> need the <code>counts</code> assay from <code><a href="../reference/transform_counts.html">transform_counts()</a></code> and the <code>bp_length</code> column of <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData()</a></code>, which older <code>recount3</code> versions (before 1.3.3) named <code>score</code>. It also shows how to compute TPMs. Related to <a href="https://github.com/LieberInstitute/recount3/issues/30" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/30</a>.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.10" id="recount3-12510">recount3 1.25.10<a class="anchor" aria-label="anchor" href="#recount3-12510"></a></h2>
+<p>SIGNIFICANT USER-VISIBLE CHANGES</p>
+<ul><li>The recount3 test files at <a href="http://snaptron.cs.jhu.edu/data/temp/recount3" class="external-link uri">http://snaptron.cs.jhu.edu/data/temp/recount3</a> are available again, so the examples and tests that use them run again. These include the examples for the <code>collections/geuvadis_smartseq</code> collection in <code><a href="../reference/create_rse_manual.html">create_rse_manual()</a></code>, <code><a href="../reference/locate_url.html">locate_url()</a></code>, and <code><a href="../reference/read_metadata.html">read_metadata()</a></code>, as well as the examples with a custom <code>recount3_url</code> in <code><a href="../reference/available_projects.html">available_projects()</a></code>. The tests are still skipped when this server is not available.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.9" id="recount3-1259">recount3 1.25.9<a class="anchor" aria-label="anchor" href="#recount3-1259"></a></h2>
+<p>SIGNIFICANT USER-VISIBLE CHANGES</p>
+<ul><li>The checks of the inputs of <code><a href="../reference/transform_counts.html">transform_counts()</a></code>, <code><a href="../reference/compute_scale_factors.html">compute_scale_factors()</a></code>, <code><a href="../reference/is_paired_end.html">is_paired_end()</a></code>, <code><a href="../reference/compute_read_counts.html">compute_read_counts()</a></code>, <code><a href="../reference/create_rse.html">create_rse()</a></code>, <code><a href="../reference/read_metadata.html">read_metadata()</a></code>, and <code><a href="../reference/create_hub.html">create_hub()</a></code> now use <code>cli</code> instead of <code><a href="https://rdrr.io/r/base/stopifnot.html" class="external-link">stopifnot()</a></code>. The errors now explain what was expected and what you supplied, such as which columns are missing. This finishes the switch to <code>cli</code> and <code>rlang</code> from recount3 1.25.2. Resolves <a href="https://github.com/LieberInstitute/recount3/issues/51" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/51</a>.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.8" id="recount3-1258">recount3 1.25.8<a class="anchor" aria-label="anchor" href="#recount3-1258"></a></h2>
+<p>DOCUMENTATION</p>
+<ul><li>The vignette now explains how the 3 exon-exon junction raw files (<code>MM</code>, <code>RR</code>, and <code>ID</code>) fit together, and links to an example in the documentation website. Related to <a href="https://github.com/LieberInstitute/recount3/issues/60" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/60</a>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.7" id="recount3-1257">recount3 1.25.7<a class="anchor" aria-label="anchor" href="#recount3-1257"></a></h2>
 <p>NEW FEATURES</p>

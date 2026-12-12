@@ -18,7 +18,7 @@ corresponding file extension used in the recount3 files."><meta property="og:ima
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
       </span>
     </div>
 
@@ -67,7 +67,8 @@ corresponding file extension used in the <code>recount3</code> files.</p>
     <div id="ref-usage">
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">annotation_ext</span><span class="op">(</span></span>
 <span>  organism <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"human"</span>, <span class="st">"mouse"</span>, <span class="st">"rat"</span>, <span class="st">"pig"</span>, <span class="st">"rabbit"</span><span class="op">)</span>,</span>
-<span>  annotation <span class="op">=</span> <span class="fu"><a href="annotation_options.html">annotation_options</a></span><span class="op">(</span><span class="va">organism</span><span class="op">)</span></span>
+<span>  annotation <span class="op">=</span> <span class="fu"><a href="annotation_options.html">annotation_options</a></span><span class="op">(</span><span class="va">organism</span>, <span class="va">recount3_url</span><span class="op">)</span>,</span>
+<span>  recount3_url <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"recount3_url"</span>, <span class="st">"http://duffel.rail.bio/recount3"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -78,12 +79,28 @@ corresponding file extension used in the <code>recount3</code> files.</p>
 <dl><dt id="arg-organism">organism<a class="anchor" aria-label="anchor" href="#arg-organism"></a></dt>
 <dd><p>A <code>character(1)</code> specifying which organism you want to
 download data from. Supported options are <code>"human"</code>, <code>"mouse"</code>, <code>"rat"</code>,
-<code>"pig"</code>, or <code>"rabbit"</code>.</p></dd>
+<code>"pig"</code>, or <code>"rabbit"</code>. Other organisms work with your own
+<code>recount3_url</code>, as explained in <code><a href="annotation_options.html">annotation_options()</a></code>.</p></dd>
 
 
 <dt id="arg-annotation">annotation<a class="anchor" aria-label="anchor" href="#arg-annotation"></a></dt>
 <dd><p>A <code>character(1)</code> specifying which annotation you want to
 use.</p></dd>
+
+
+<dt id="arg-recount-url">recount3_url<a class="anchor" aria-label="anchor" href="#arg-recount-url"></a></dt>
+<dd><p>A <code>character(1)</code> specifying the home URL for <code>recount3</code>
+or a local directory where you have mirrored <code>recount3</code>. Defaults to
+<a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
+<a href="https://recount-opendata.s3.amazonaws.com/recount3/release" class="external-link">https://recount-opendata.s3.amazonaws.com/recount3/release</a> from
+<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> (the same files that duffel
+redirects to) or from IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a>
+(which redirects to <a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>), which only
+has the data from the original <code>recount3</code> release for human and mouse. You
+can
+set the R option <code>recount3_url</code> (for example in your <code>.Rprofile</code>) if
+you have a favorite mirror.</p></dd>
 
 </dl></div>
     <div id="value">

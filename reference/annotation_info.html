@@ -22,7 +22,7 @@ documentation of GENCODE explains what the tag column is."><meta property="og:im
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
       </span>
     </div>
 
@@ -90,12 +90,15 @@ it describes all of them.</p></dd>
 
 <dt id="arg-recount-url">recount3_url<a class="anchor" aria-label="anchor" href="#arg-recount-url"></a></dt>
 <dd><p>A <code>character(1)</code> specifying the home URL for <code>recount3</code>
-or a local directory where you have mirrored <code>recount3</code>. Defaults to the
-load balancer <a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, but can also be
+or a local directory where you have mirrored <code>recount3</code>. Defaults to
+<a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
 <a href="https://recount-opendata.s3.amazonaws.com/recount3/release" class="external-link">https://recount-opendata.s3.amazonaws.com/recount3/release</a> from
-<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> or from
-IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a> (which redirects to
-<a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>). You can
+<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> (the same files that duffel
+redirects to) or from IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a>
+(which redirects to <a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>), which only
+has the data from the original <code>recount3</code> release for human and mouse. You
+can
 set the R option <code>recount3_url</code> (for example in your <code>.Rprofile</code>) if
 you have a favorite mirror.</p></dd>
 

@@ -18,7 +18,7 @@ organism."><meta property="og:image" content="https://research.libd.org/recount3
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
       </span>
     </div>
 
@@ -65,7 +65,10 @@ organism."><meta property="og:image" content="https://research.libd.org/recount3
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">annotation_options</span><span class="op">(</span>organism <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"human"</span>, <span class="st">"mouse"</span>, <span class="st">"rat"</span>, <span class="st">"pig"</span>, <span class="st">"rabbit"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">annotation_options</span><span class="op">(</span></span>
+<span>  organism <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"human"</span>, <span class="st">"mouse"</span>, <span class="st">"rat"</span>, <span class="st">"pig"</span>, <span class="st">"rabbit"</span><span class="op">)</span>,</span>
+<span>  recount3_url <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">getOption</a></span><span class="op">(</span><span class="st">"recount3_url"</span>, <span class="st">"http://duffel.rail.bio/recount3"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -75,7 +78,23 @@ organism."><meta property="og:image" content="https://research.libd.org/recount3
 <dl><dt id="arg-organism">organism<a class="anchor" aria-label="anchor" href="#arg-organism"></a></dt>
 <dd><p>A <code>character(1)</code> specifying which organism you want to
 download data from. Supported options are <code>"human"</code>, <code>"mouse"</code>, <code>"rat"</code>,
-<code>"pig"</code>, or <code>"rabbit"</code>.</p></dd>
+<code>"pig"</code>, or <code>"rabbit"</code>. Other organisms work with your own
+<code>recount3_url</code>, as explained in <code>annotation_options()</code>.</p></dd>
+
+
+<dt id="arg-recount-url">recount3_url<a class="anchor" aria-label="anchor" href="#arg-recount-url"></a></dt>
+<dd><p>A <code>character(1)</code> specifying the home URL for <code>recount3</code>
+or a local directory where you have mirrored <code>recount3</code>. Defaults to
+<a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
+<a href="https://recount-opendata.s3.amazonaws.com/recount3/release" class="external-link">https://recount-opendata.s3.amazonaws.com/recount3/release</a> from
+<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> (the same files that duffel
+redirects to) or from IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a>
+(which redirects to <a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>), which only
+has the data from the original <code>recount3</code> release for human and mouse. You
+can
+set the R option <code>recount3_url</code> (for example in your <code>.Rprofile</code>) if
+you have a favorite mirror.</p></dd>
 
 </dl></div>
     <div id="value">
@@ -92,6 +111,33 @@ the main annotation is <code>"ensembl"</code>, which corresponds to:</p><ul><li>
 <li><p>rabbit: Ensembl for the OryCun2.0 genome assembly (gene build from May
 2019, which is the same across Ensembl releases 105 to 111).</p></li>
 </ul></div>
+    <div id="custom-organisms-and-annotations">
+    <h2>Custom organisms and annotations</h2>
+
+
+<p>With your own <code>recount3_url</code>, such as a local directory with the output of
+<a href="https://github.com/langmead-lab/monorail-external" class="external-link">Monorail</a> in the
+<code>recount3</code> directory structure, you can use other organisms and
+annotations. The organism is the name of its directory at <code>recount3_url</code>,
+and can only have letters, numbers, <code>_</code>, or <code>-</code>. The annotations are listed
+in the <code>&lt;recount3_url&gt;/&lt;organism&gt;/annotation_index</code> tab-delimited file,
+with the columns <code>annotation</code> (the name you use in <code><a href="create_rse.html">create_rse()</a></code>) and
+<code>annotation_ext</code> (the code in the file names, see <code><a href="annotation_ext.html">annotation_ext()</a></code>), and
+optionally the columns <code>source</code>, <code>version</code>, <code>genome</code>, and <code>documentation</code>
+used by <code><a href="annotation_info.html">annotation_info()</a></code>. For example:</p>
+<p></p><div class="sourceCode"><pre><code><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>annotation  annotation_ext  source  version genome</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>ensembl Z111    Ensembl <span class="dv">111</span> danRer11</span></code></pre><p></p></div>
+<p>If there is no <code>annotation_index</code> file in a local <code>recount3_url</code>, the
+annotations are the ones with a
+<code>&lt;organism&gt;/annotations/gene_sums/&lt;organism&gt;.gene_sums.&lt;annotation_ext&gt;.gtf.gz</code>
+file, and they are named after their <code>annotation_ext</code>. For <code>"human"</code>,
+<code>"mouse"</code>, <code>"rat"</code>, <code>"pig"</code>, and <code>"rabbit"</code>, the custom annotations are
+added to the ones listed above. Custom organisms don't have the sequence
+lengths in the <code>seqinfo()</code> of the objects made by <code><a href="create_rse.html">create_rse()</a></code>, and
+<code><a href="create_hub.html">create_hub()</a></code> doesn't support them.</p>
+<p>For the <code>recount3</code> servers, only the organisms and annotations listed above
+are available.</p>
+    </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>

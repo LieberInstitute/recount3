@@ -21,7 +21,7 @@ https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html."><meta property="og
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
       </span>
     </div>
 
@@ -128,12 +128,15 @@ that will describe the UCSC track hub to users.</p></dd>
 
 <dt id="arg-recount-url">recount3_url<a class="anchor" aria-label="anchor" href="#arg-recount-url"></a></dt>
 <dd><p>A <code>character(1)</code> specifying the home URL for <code>recount3</code>
-or a local directory where you have mirrored <code>recount3</code>. Defaults to the
-load balancer <a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, but can also be
+or a local directory where you have mirrored <code>recount3</code>. Defaults to
+<a href="http://duffel.rail.bio/recount3" class="external-link">http://duffel.rail.bio/recount3</a>, whose permalinks redirect to the files
+on AWS since January 2023. It can also be
 <a href="https://recount-opendata.s3.amazonaws.com/recount3/release" class="external-link">https://recount-opendata.s3.amazonaws.com/recount3/release</a> from
-<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> or from
-IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a> (which redirects to
-<a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>). You can
+<a href="https://registry.opendata.aws/recount/" class="external-link">https://registry.opendata.aws/recount/</a> (the same files that duffel
+redirects to) or from IDIES at JHU <a href="https://idies.jhu.edu/recount3/data" class="external-link">https://idies.jhu.edu/recount3/data</a>
+(which redirects to <a href="https://data.idies.jhu.edu/recount3/data/" class="external-link">https://data.idies.jhu.edu/recount3/data/</a>), which only
+has the data from the original <code>recount3</code> release for human and mouse. You
+can
 set the R option <code>recount3_url</code> (for example in your <code>.Rprofile</code>) if
 you have a favorite mirror.</p></dd>
 
@@ -155,7 +158,7 @@ for an example of how this function was used.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Find all the mouse samples available from recount3</span></span></span>
 <span class="r-in"><span><span class="va">mouse_samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="available_samples.html">available_samples</a></span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:42:22 caching file sra.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:48:08 caching file sra.recount_project.MD.gz.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Subset to project DRP001299</span></span></span>
 <span class="r-in"><span><span class="va">info_DRP001299</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">mouse_samples</span>, <span class="va">project</span> <span class="op">==</span> <span class="st">"DRP001299"</span><span class="op">)</span></span></span>
@@ -165,9 +168,9 @@ for an example of how this function was used.</p>
 <span class="r-in"><span><span class="co">## List the files created by create_hub()</span></span></span>
 <span class="r-in"><span><span class="va">hub_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">hub_dir</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">hub_files</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/Rtmpv04LfQ/DRP001299/genomes.txt"     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "/tmp/Rtmpv04LfQ/DRP001299/hub.txt"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "/tmp/Rtmpv04LfQ/DRP001299/mm10/trackDb.txt"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpALkqrh/DRP001299/genomes.txt"     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "/tmp/RtmpALkqrh/DRP001299/hub.txt"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "/tmp/RtmpALkqrh/DRP001299/mm10/trackDb.txt"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Check the files contents</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">hub_files</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span></span>
@@ -260,13 +263,13 @@ for an example of how this function was used.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> type bigWig</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> visibility hide</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> autoScale on</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/Rtmpv04LfQ/DRP001299/genomes.txt`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpALkqrh/DRP001299/genomes.txt`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/Rtmpv04LfQ/DRP001299/hub.txt`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpALkqrh/DRP001299/hub.txt`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/Rtmpv04LfQ/DRP001299/mm10/trackDb.txt`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpALkqrh/DRP001299/mm10/trackDb.txt`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>

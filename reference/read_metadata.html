@@ -19,7 +19,7 @@ using file_retrieve()."><meta property="og:image" content="https://research.libd
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.7</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
       </span>
     </div>
 
@@ -108,11 +108,11 @@ metadata.</p>
 <span class="r-in"><span><span class="va">local_ERP110066_meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="file_retrieve.html">file_retrieve</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    url <span class="op">=</span> <span class="va">url_ERP110066_meta</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:24 caching file sra.sra.ERP110066.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:24 caching file sra.recount_project.ERP110066.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:25 caching file sra.recount_qc.ERP110066.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:25 caching file sra.recount_seq_qc.ERP110066.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:25 caching file sra.recount_pred.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:56 caching file sra.sra.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:57 caching file sra.recount_project.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:57 caching file sra.recount_qc.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:57 caching file sra.recount_seq_qc.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:58 caching file sra.recount_pred.ERP110066.MD.gz.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Read the metadata</span></span></span>
 <span class="r-in"><span><span class="va">ERP110066_meta</span> <span class="op">&lt;-</span> <span class="fu">read_metadata</span><span class="op">(</span><span class="va">local_ERP110066_meta</span><span class="op">)</span></span></span>
@@ -297,9 +297,6 @@ metadata.</p>
 <span class="r-in"><span><span class="co">## Read the metadata files for a project in a collection</span></span></span>
 <span class="r-in"><span><span class="co">## Note: using the test files since I can't access collections right now</span></span></span>
 <span class="r-in"><span><span class="co">## for this collection</span></span></span>
-<span class="r-in"><span><span class="co">## NOTE: the recount3 test files at http://snaptron.cs.jhu.edu are not</span></span></span>
-<span class="r-in"><span><span class="co">## available at the moment, so this example is not run.</span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="va">ERP110066_collection_meta</span> <span class="op">&lt;-</span> <span class="fu">read_metadata</span><span class="op">(</span></span></span>
 <span class="r-in"><span>    metadata_files <span class="op">=</span> <span class="fu"><a href="file_retrieve.html">file_retrieve</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>        <span class="fu"><a href="locate_url.html">locate_url</a></span><span class="op">(</span></span></span>
@@ -309,10 +306,17 @@ metadata.</p>
 <span class="r-in"><span>        <span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:59 caching file geuvadis_smartseq.recount_project.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:59 caching file sra.sra.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:59 caching file sra.recount_project.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:59 caching file sra.recount_qc.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:59 caching file sra.recount_pred.ERP110066.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:49:59 caching file geuvadis_smartseq.custom.gz.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">ERP110066_collection_meta</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1]   1 161</span>
 <span class="r-in"><span><span class="co">## New columns for this collection</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">ERP110066_collection_meta</span><span class="op">)</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">ERP110066_collection_meta</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">ERP110066_meta</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "custom.sequencing_type"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Read the metadata for a mouse project</span></span></span>
 <span class="r-in"><span><span class="va">DRP002367_meta</span> <span class="op">&lt;-</span> <span class="fu">read_metadata</span><span class="op">(</span></span></span>
@@ -320,11 +324,11 @@ metadata.</p>
 <span class="r-in"><span>        <span class="fu"><a href="locate_url.html">locate_url</a></span><span class="op">(</span><span class="st">"DRP002367"</span>, <span class="st">"data_sources/sra"</span>, organism <span class="op">=</span> <span class="st">"mouse"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:26 caching file sra.sra.DRP002367.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:27 caching file sra.recount_project.DRP002367.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:27 caching file sra.recount_qc.DRP002367.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:27 caching file sra.recount_seq_qc.DRP002367.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:28 caching file sra.recount_pred.DRP002367.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:00 caching file sra.sra.DRP002367.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:00 caching file sra.recount_project.DRP002367.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:01 caching file sra.recount_qc.DRP002367.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:01 caching file sra.recount_seq_qc.DRP002367.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:01 caching file sra.recount_pred.DRP002367.MD.gz.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">DRP002367_meta</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]   4 176</span>
 <span class="r-in"><span></span></span>
@@ -334,10 +338,10 @@ metadata.</p>
 <span class="r-in"><span>        <span class="fu"><a href="locate_url.html">locate_url</a></span><span class="op">(</span><span class="st">"BLADDER"</span>, <span class="st">"data_sources/gtex"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:28 caching file gtex.gtex.BLADDER.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:29 caching file gtex.recount_project.BLADDER.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:29 caching file gtex.recount_qc.BLADDER.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 19:44:29 caching file gtex.recount_seq_qc.BLADDER.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:02 caching file gtex.gtex.BLADDER.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:02 caching file gtex.recount_project.BLADDER.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:02 caching file gtex.recount_qc.BLADDER.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-12 22:50:03 caching file gtex.recount_seq_qc.BLADDER.MD.gz.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">gtex_bladder_meta</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1]  21 197</span>
