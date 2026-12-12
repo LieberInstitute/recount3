@@ -12,7 +12,12 @@
 #'
 #' @return A
 #'  [RangedSummarizedExperiment-class][SummarizedExperiment::RangedSummarizedExperiment-class]
-#'  object.
+#'  object. Its `seqinfo()` has the length of each sequence, which ones are
+#'  circular (like `chrM`), and the UCSC name of the reference genome (like
+#'  `hg38`), which is `NA` for the ERCC and SIRV spike-in controls. For `gene`
+#'  and `exon` objects, `metadata()$annotation_info` describes the annotation
+#'  that was used, including a link to its documentation; see
+#'  `annotation_info()`.
 #' @export
 #' @importFrom SummarizedExperiment SummarizedExperiment "assayNames<-"
 #' "metadata<-"
@@ -313,6 +318,13 @@ create_rse_manual <- function(project,
     ## Related to https://github.com/LieberInstitute/recount3/issues/4
     colnames(mcols(feature_info))[colnames(mcols(feature_info)) == "score"] <- "bp_length"
 
+    ## Add the sequence lengths, which sequences are circular, and the genome
+    ## Related to https://github.com/LieberInstitute/recount3/issues/1
+    Seqinfo::seqinfo(feature_info) <- .recount3_seqinfo(
+        Seqinfo::seqlevels(feature_info),
+        organism
+    )
+
     rse <- SummarizedExperiment::SummarizedExperiment(
         assays = list(counts = counts),
         colData = S4Vectors::DataFrame(metadata, check.names = FALSE),
@@ -330,6 +342,11 @@ create_rse_manual <- function(project,
         )
     )
     if (type %in% c("gene", "exon")) {
+        ## Describe the annotation that was used
+        ann_info <- annotation_info(organism, recount3_url = recount3_url)
+        S4Vectors::metadata(rse)$annotation_info <-
+            ann_info[ann_info$annotation == annotation, ]
+
         ## Change the name for gene and exons, just to highlight that these
         ## are not read counts
         assayNames(rse) <- "raw_counts"
@@ -338,4 +355,17 @@ create_rse_manual <- function(project,
         S4Vectors::metadata(rse)$jxn_format <- NULL
     }
     return(rse)
+}
+
+## Build the Seqinfo for a set of sequences using the table made by
+## data-raw/seqinfo.R. Sequences that are not in this table get NA values.
+.recount3_seqinfo <- function(seqlevels, organism) {
+    x <- seqinfo_table[seqinfo_table$organism == organism, ]
+    m <- match(seqlevels, x$seqname)
+    Seqinfo::Seqinfo(
+        seqnames = seqlevels,
+        seqlengths = x$seqlength[m],
+        isCircular = x$is_circular[m],
+        genome = x$genome[m]
+    )
 }

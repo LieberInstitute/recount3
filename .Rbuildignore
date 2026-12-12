@@ -9,3 +9,4 @@
 ^codecov\.yml$
 ^dev$
 ^LICENSE$
+^data-raw$
