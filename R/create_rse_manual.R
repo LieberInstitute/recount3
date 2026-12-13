@@ -222,6 +222,12 @@ create_rse_manual <- function(project,
         feature_info <- GenomicRanges::GRanges(feature_info)
     }
 
+    ## Warn about the projects whose gene and exon counts are wrong
+    ## See https://github.com/LieberInstitute/recount3/issues/62
+    if (type %in% c("gene", "exon")) {
+        .warn_wrong_counts(project, project_home, organism, type)
+    }
+
     if (verbose) {
         cli::cli_inform(c(
             "i" = "{format(Sys.time())} downloading and reading the counts:
