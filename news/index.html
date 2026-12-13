@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.15</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.16</span>
       </span>
     </div>
 
@@ -58,8 +58,11 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="1.25.15" id="recount3-12515">recount3 1.25.15<a class="anchor" aria-label="anchor" href="#recount3-12515"></a></h2>
-<p>NEW FEATURES</p>
+<h2 class="page-header" data-toc-text="1.25.16" id="recount3-12516">recount3 1.25.16<a class="anchor" aria-label="anchor" href="#recount3-12516"></a></h2>
+<p>SIGNIFICANT USER-VISIBLE CHANGES</p>
+<ul><li>
+<code><a href="../reference/create_rse.html">create_rse()</a></code> and <code><a href="../reference/create_rse_manual.html">create_rse_manual()</a></code> now warn when the gene or exon counts of a project are known to be wrong. The gene and exon count files of 1,843 mouse SRA projects from the original <code>recount3</code> release have wrong values for many genes, while their BigWig files and the <code>recount_qc</code> sample metadata are correct. For each sample, the counts are correct for the first chromosomes in alphabetical order (like <code>chr1</code> and <code>chr10</code> to <code>chr14</code>), but starting at some point, many counts don’t match the BigWig files, which can make the counts several times larger than the sample’s coverage. All the affected projects have IDs ending in 3 or 5, such as <code>SRP170963</code>. We checked the human and mouse projects by comparing the chrM gene counts of their first and last samples to their BigWig files, and no human projects were affected. The list of affected projects is in <code>system.file("extdata", "wrong_counts_projects.csv", package = "recount3")</code> and was made with the scripts in the <code>data-raw/wrong_counts_projects</code> directory of the <code>recount3</code> GitHub repository, which also has the results of the check for every project. Reported by <a href="https://github.com/matthewhirschey" class="external-link">@matthewhirschey</a> at <a href="https://github.com/LieberInstitute/recount3/issues/62" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/62</a>. # recount3 1.25.15</li>
+</ul><p>NEW FEATURES</p>
 <ul><li>With your own <code>recount3_url</code>, such as a local directory with the output of Monorail, <code>recount3</code> now works with organisms and annotations that it doesn’t provide, like zebrafish. The organism is the name of its directory at <code>recount3_url</code>. The annotations are listed in a new <code>&lt;organism&gt;/annotation_index</code> tab-delimited file with the columns <code>annotation</code> and <code>annotation_ext</code> (and optionally <code>source</code>, <code>version</code>, <code>genome</code>, and <code>documentation</code>), or for a local directory, found from the gene annotation GTF files. See the <em>Custom organisms and annotations</em> section of <code><a href="../reference/annotation_options.html">?annotation_options</a></code> for the details. For the <code>recount3</code> servers, the errors still list the organisms and annotations that are available, now with <code>cli</code> messages instead of <code><a href="https://rdrr.io/r/base/match.arg.html" class="external-link">match.arg()</a></code> errors. Resolves <a href="https://github.com/LieberInstitute/recount3/issues/16" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/16</a>.</li>
 <li>
 <code><a href="../reference/annotation_options.html">annotation_options()</a></code> and <code><a href="../reference/annotation_ext.html">annotation_ext()</a></code> have a new <code>recount3_url</code> argument, which is the last argument so it doesn’t change existing code.</li>
