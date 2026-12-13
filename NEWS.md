@@ -1,3 +1,26 @@
+# recount3 1.24.13
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `create_rse()` and `create_rse_manual()` now warn when the gene or exon
+counts of a project are known to be wrong. The gene and exon count files of
+1,843 mouse SRA projects from the original `recount3` release have wrong
+values for many genes, while their BigWig files and the `recount_qc` sample
+metadata are correct. For each sample, the counts are correct for the first
+chromosomes in alphabetical order (like `chr1` and `chr10` to `chr14`), but
+starting at some point, many counts don't match the BigWig files, which can
+make the counts several times larger than the sample's coverage. All the
+affected projects have IDs ending in 3 or 5, such as `SRP170963`. We checked
+the human and mouse projects by comparing the chrM gene counts of their first
+and last samples to their BigWig files, and no human projects were affected.
+The list of affected projects is in
+`system.file("extdata", "wrong_counts_projects.csv", package = "recount3")`
+and was made with the scripts in the `data-raw/wrong_counts_projects`
+directory of the `recount3` GitHub repository, which also has the results of
+the check for every project. Reported by @matthewhirschey at
+<https://github.com/LieberInstitute/recount3/issues/62>.
+* This version has the same code and documentation as recount3 1.25.16.
+
 # recount3 1.24.12
 
 NEW FEATURES
