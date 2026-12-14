@@ -186,4 +186,8 @@ The `ReCount` family involves the following teams:
 |----|----|----|----|
 | <a href="https://www.langmead-lab.org/"><img src="https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/logos/hopkins.png" width="250px"></a> | <a href="https://www.libd.org/"><img src="http://lcolladotor.github.io/img/LIBD_logo.jpg" width="250px"></a> | <a href="https://www.sciserver.org/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="250px"></a> | <a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a> |
 
-<script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=300&t=n&d=4xd7F6p1BfdRypx-yEodrXiKhC0xvF0bJJywqR8rMKQ'></script>
+## Where our visitors come from
+
+The number of visitors to the `recount3` websites ([rna.recount.bio](https://rna.recount.bio/), its documentation, the [study explorer](https://jhubiostatistics.shinyapps.io/recount3-study-explorer/), and this website) by country, from Google Analytics. We started collecting this information in December 2026. You can also open the [full report](https://datastudio.google.com/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d).
+
+<iframe src="https://datastudio.google.com/embed/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d/page/oJUFG" title="Visitors to the recount3 websites by country" loading="lazy" style="width: 100%; aspect-ratio: 1000 / 450; border: 0;" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
