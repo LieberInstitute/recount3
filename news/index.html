@@ -27,7 +27,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.18</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.19</span>
       </span>
     </div>
 
@@ -67,6 +67,12 @@
       <small>Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.19" id="recount3-12519">recount3 1.25.19<a class="anchor" aria-label="anchor" href="#recount3-12519"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>
+<code><a href="../reference/create_rse.html">create_rse()</a></code> and <code><a href="../reference/create_rse_manual.html">create_rse_manual()</a></code> have a new <code>samples</code> argument for making an RSE object with only some of the samples of a project. Give it the <code>external_id</code> of the samples you want, which you can find with <code><a href="../reference/available_samples.html">available_samples()</a></code>. Only those samples are read from the counts files, in the order you give them, which uses less memory and time for projects with thousands of samples. The full counts files of the project are still downloaded and cached. The samples are listed in <code>metadata(rse)$samples</code>. Requested by <a href="https://github.com/schelhorn" class="external-link">@schelhorn</a> at <a href="https://github.com/LieberInstitute/recount3/issues/11" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/11</a>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.18" id="recount3-12518">recount3 1.25.18<a class="anchor" aria-label="anchor" href="#recount3-12518"></a></h2>
 <p>BUG FIXES</p>

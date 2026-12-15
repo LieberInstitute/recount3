@@ -3,7 +3,7 @@ pkgdown: 2.2.1.9000
 pkgdown_sha: f69b62a7e74b58b42170284b6f3f56c674e7a3f8
 articles:
   recount3-quickstart: recount3-quickstart.html
-last_built: 2026-12-15T18:44Z
+last_built: 2026-12-15T19:36Z
 urls:
   reference: https://research.libd.org/recount3/reference
   article: https://research.libd.org/recount3/articles
