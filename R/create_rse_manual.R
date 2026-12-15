@@ -20,7 +20,7 @@
 #'  `annotation_info()`.
 #' @export
 #' @importFrom SummarizedExperiment SummarizedExperiment "assayNames<-"
-#' "metadata<-"
+#' @importFrom SummarizedExperiment "metadata<-"
 #' @importFrom S4Vectors DataFrame
 #' @importFrom rtracklayer import.gff
 #' @importFrom Matrix readMM
