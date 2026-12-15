@@ -1,3 +1,16 @@
 url: https://research.libd.org/recount3/
 
 destination: docs
+
+articles:
+- title: Get started
+  contents:
+  - recount3-quickstart
+  - recount3-counts
+- title: Data sources
+  contents:
+  - recount3-gtex
+  - recount3-tcga
+- title: Advanced
+  contents:
+  - recount3-advanced

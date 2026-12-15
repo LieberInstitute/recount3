@@ -97,7 +97,12 @@ The `r Biocpkg('recount3')` R/Bioconductor package is an interface to the recoun
 
 The **main documentation website** for all the `recount3`-related projects is available at [**recount.bio**](https://LieberInstitute.github.io/recount3-docs). Please check that website for more information about how this R/Bioconductor package and other tools are related to each other.
 
-For the GTEx and TCGA data in `r Biocpkg('recount3')`, which have their own metadata, check the [GTEx guide](recount3-gtex.html) and the [TCGA guide](recount3-tcga.html).
+The `r Biocpkg('recount3')` documentation is split into several guides (vignettes):
+
+* the [quick start guide](recount3-quickstart.html), which you are reading, explains how to find a project, create a `RangedSummarizedExperiment` (RSE) object with its data, and explore its sample metadata,
+* the [counts guide](recount3-counts.html) explains what the `raw_counts` are and how to transform them into read counts, scaled counts, RPKM, or TPM values before you use them in a downstream analysis,
+* the [GTEx guide](recount3-gtex.html) and the [TCGA guide](recount3-tcga.html) explain the GTEx and TCGA data, which have their own metadata, and
+* the [advanced guide](recount3-advanced.html) explains the other annotations, the exon and exon-exon junction counts, the BigWig coverage files, the local cache, and how to use your own mirror of the `recount3` data.
 
 # Basics
 
@@ -176,20 +181,20 @@ rse_gene_SRP009615 <- create_rse(proj_info)
 rse_gene_SRP009615
 ```
 
-Once you have a RSE file, you can use `transform_counts()` to transform the raw coverage counts.
+The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts, stored in the `raw_counts` assay. Before you use them in a downstream analysis, transform them, for example with `transform_counts()`. Check the [counts guide](recount3-counts.html) for the details and other options.
 
 
 ```{r "tranform_counts"}
 ## Once you have your RSE object, you can transform the raw coverage
 ## base-pair coverage counts using transform_counts().
-## For RPKM, TPM or read outputs, check the details in transform_counts().
+## For RPKM, TPM or read outputs, check the counts guide.
 assay(rse_gene_SRP009615, "counts") <- transform_counts(rse_gene_SRP009615)
 ```
 
 Now you are ready to continue with downstream analysis software.
 
 
-`r Biocpkg('recount3')` also supports accessing the BigWig raw coverage files as well as specific study or collection sample **metadata**. Please continue to the users guide for more detailed information.
+`r Biocpkg('recount3')` also supports accessing the BigWig raw coverage files as well as specific study or collection sample **metadata**. Please continue to the users guide below for more detailed information.
 
 
 # Users guide
@@ -227,7 +232,7 @@ knitr::include_graphics("https://raw.githubusercontent.com/LieberInstitute/recou
 
 `r Biocpkg('recount3')` enables accessing data from multiple reference organisms from public projects. To identify these projects, the key terms we use are:
 
-* **project**: the project ID, which is typically the same ID that is used externally to identify that project in databases like the [Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra) ^[GTEx and TCGA are broken up by tissue as described later in this vignette.]
+* **project**: the project ID, which is typically the same ID that is used externally to identify that project in databases like the [Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra) ^[GTEx and TCGA are broken up by tissue as described in the [GTEx guide](recount3-gtex.html) and the [TCGA guide](recount3-tcga.html).]
 * **project_home**: the location for where the project is located at in the main `recount3` data host: IDIES SciServer. We have two types of project homes:
   * **data_source**: this identifies where the raw data was downloaded from for creating `recount3`.
   * **collection**: this identifies a human-curated set of projects or samples. The main difference compared to a *data_source* is that a *collection* has collection-specific metadata. For example, someone might have created a table of information about samples in several projects by reading the papers describing these studies as in `recount-brain` `r citep(bib[["recountbrain"]])`.
@@ -266,13 +271,7 @@ project_info <- subset(
 project_info
 ```
 
-Let's say that you are interested in the GTEx projects, you could then filter by `file_source`. We'll focus only on those entries that from a data source, and not from a collection for now.
-
-```{r "gtex_projects"}
-subset(human_projects, file_source == "gtex" & project_type == "data_sources")
-```
-
-Note that one of the projects for GTEx is `STUDY_NA`, that's because in `r Biocpkg('recount3')` we processed all GTEx samples, including some that had no tissue assigned and were not used by the GTEx consortium. 
+The GTEx and TCGA projects are split by tissue, as described in the [GTEx guide](recount3-gtex.html) and the [TCGA guide](recount3-tcga.html).
 
 Ultimately, we need three pieces of information in order to download a specific dataset from `r Biocpkg('recount3')`. Those are:
 
@@ -284,36 +283,9 @@ Ultimately, we need three pieces of information in order to download a specific 
 project_info[, c("project", "organism", "project_home")]
 ```
 
-## Available annotations
-
-Now that we have identified our project of interest, the next step is to choose an annotation that we want to work with. The annotation files available depend on the organism. To facilitate finding the specific names we use in `r Biocpkg('recount3')`, we have provided the function `annotation_options()`.
-
-```{r "annotations"}
-annotation_options("human")
-annotation_options("mouse")
-annotation_options("rat")
-```
-
-The main sources are:
-
-* [GENCODE](https://www.gencodegenes.org/) project
-* [RefSeq](https://www.ncbi.nlm.nih.gov/refseq/): NCBI Reference Sequence Database
-* FANTOM6_CAT which was first used with `recount2` `r citep(bib[["recount2fantom"]])`
-* [Ensembl](https://www.ensembl.org/): used for rat (release 105 for mRatBN7.2), pig (release 111 for Sscrofa11.1), and rabbit (the OryCun2.0 gene build from May 2019, which is the same across releases 105 to 111)
-
-You can find more details about each annotation, such as its version, reference genome, and a link to its documentation, with `annotation_info()`. The documentation explains the columns of the `rowRanges()` of the objects made by `create_rse()`, like the `tag` column from GENCODE.
-
-```{r "annotation_info"}
-annotation_info("human")[, c("annotation", "source", "version", "genome")]
-```
-* [ERCC](https://www.nist.gov/programs-projects/external-rna-controls-consortium): External RNA Controls Consortium ^[These are 92 control spike-in sequences that are commonly used in bulk RNA-seq projects.], commercially available from [ThermoFisher Scientific](https://www.thermofisher.com/order/catalog/product/4456740#/4456740)
-* [SIRV](https://www.biorxiv.org/content/10.1101/080747v1) ^[69 controls sequences.], commercially available from [Lexogen](https://www.lexogen.com/sirvs/)
-
-In `r Biocpkg('recount3')` we have provided multiple annotations, which is different from `r Biocpkg('recount')` (`recount2` R/Bioconductor package) where all files were computed using GENCODE version 25. However, in both, you might be interested in quantifying your annotation of interest, as described further below in the BigWig files section.
-
 ## Build a RSE
 
-Once you have chosen an annotation and a project, you can now build a `RangedSummarizedExperiment` object `r citep(list(bib[["bioconductor2015"]], bib[["SummarizedExperiment"]]))`. To do so, we recommend using the `create_rse()` function as shown below for GENCODE v26 (the default annotation for human files). `create_rse()` internally uses several other `r Biocpkg('recount3')` functions for locating the necessary raw files, downloading them, reading them, and building the `RangedSummarizedExperiment` (RSE) object. `create_rse()` shows several status message updates that you can silence with `suppressMessages(create_rse())` if you want to.
+Once you have chosen a project, you can now build a `RangedSummarizedExperiment` object `r citep(list(bib[["bioconductor2015"]], bib[["SummarizedExperiment"]]))`. To do so, we recommend using the `create_rse()` function as shown below for GENCODE v26 (the default annotation for human files). Check the [advanced guide](recount3-advanced.html) for the other annotations that are available, and how to choose them with `annotation_options()`. `create_rse()` internally uses several other `r Biocpkg('recount3')` functions for locating the necessary raw files, downloading them, reading them, and building the `RangedSummarizedExperiment` (RSE) object. `create_rse()` shows several status message updates that you can silence with `suppressMessages(create_rse())` if you want to.
 
 ```{r "rse_gencode_v26"}
 ## Create a RSE object at the gene level
@@ -403,194 +375,23 @@ For studies from SRA, we can further extract the SRA attributes using `expand_sr
 ```{r "expand attributes"}
 rse_gene_SRP009615_expanded <-
     expand_sra_attributes(rse_gene_SRP009615)
-colData(rse_gene_SRP009615_expanded)[, ncol(colData(rse_gene_SRP009615)):ncol(colData(rse_gene_SRP009615_expanded))]
-```
-
-### Current GDC data for TCGA samples
-
-The TCGA data in `r Biocpkg('recount3')` was processed from the files that were available at the NCI [Genomic Data Commons](https://gdc.cancer.gov/) (GDC) in 2019, and its `tcga.*` metadata columns are from that time. Since then, the GDC has re-processed the TCGA RNA-seq data, so the file identifiers (UUIDs) that `r Biocpkg('recount3')` uses as `external_id` for TCGA samples no longer exist at the GDC, and some GDC fields have been renamed, such as `demographic.gender`, which is now `demographic.sex_at_birth`. As a result, you can't match the `r Biocpkg('recount3')` TCGA samples to the current GDC data, such as its clinical data, by their UUIDs.
-
-The TCGA barcodes don't change, so `expand_tcga_gdc()` uses them with the [GDC API](https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/) to add the current GDC file and case identifiers to the `colData()` of a TCGA RSE object, as well as case information such as clinical data. Below we use the TCGA cholangiocarcinoma (CHOL) project, which has 45 samples. Check `?expand_tcga_gdc` for the details, such as how to choose the GDC `fields` to add, and the [TCGA guide](recount3-tcga.html) for more about the TCGA data in `r Biocpkg('recount3')`.
-
-```{r "expand_tcga_gdc"}
-## Create a RSE object for the TCGA CHOL project
-proj_info_CHOL <- subset(
-    human_projects,
-    project == "CHOL" & file_source == "tcga" & project_type == "data_sources"
+## The new columns start with sra_attribute
+new_cols <- setdiff(
+    colnames(colData(rse_gene_SRP009615_expanded)),
+    colnames(colData(rse_gene_SRP009615))
 )
-rse_gene_CHOL <- create_rse(proj_info_CHOL)
-
-## Add the current GDC information, matched by TCGA barcode
-rse_gene_CHOL <- expand_tcga_gdc(rse_gene_CHOL)
-
-## The new columns start with gdc_current
-gdc_cols <- grep("^gdc_current", colnames(colData(rse_gene_CHOL)), value = TRUE)
-head(colData(rse_gene_CHOL)[, c("tcga.tcga_barcode", gdc_cols)])
-
-## The GDC data release that was used
-metadata(rse_gene_CHOL)$gdc_current$data_release
+colData(rse_gene_SRP009615_expanded)[, new_cols]
 ```
 
+For TCGA studies, `expand_tcga_gdc()` adds the current information from the NCI Genomic Data Commons (GDC), such as clinical data, matched by the TCGA barcodes. Check the [TCGA guide](recount3-tcga.html) for the details, and the [GTEx guide](recount3-gtex.html) for the GTEx metadata.
 
+## Next steps
 
-## Counts
+Now that you have an RSE object, check the other guides:
 
-The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts, similar to those in `r Biocpkg('recount')`. To further understand them, check the `r Biocpkg('recountWorkflow')` DOI [10.12688/f1000research.12223.1](https://doi.org/10.12688/f1000research.12223.1). To highlight that these are raw base-pair coverage counts, they are stored in the "raw_counts" assay
-
-```{r "raw_counts"}
-assayNames(rse_gene_SRP009615)
-```
-
-Using `transform_counts()` you can scale the counts and assign them to the "counts" assays slot to use them in downstream packages such as `r Biocpkg('DESeq2')` and `r Biocpkg('limma')`.
-
-```{r "scaling_counts"}
-## Once you have your RSE object, you can transform the raw coverage
-## base-pair coverage counts using transform_counts().
-## For RPKM, TPM or read outputs, check the details in transform_counts().
-assay(rse_gene_SRP009615, "counts") <- transform_counts(rse_gene_SRP009615)
-```
-
-Just like with `r Biocpkg('recount')` for `recount2`, you can transform the raw base-pair coverage counts `r citep(bib[["recount2workflow"]])` to read counts with `compute_read_counts()`, RPKM with `recount::getRPKM()` or TPM values with `recount::getTPM()`. Check `transform_counts()` from `r Biocpkg('recount3')` for more details.
-
-Note that `recount::getRPKM()` and `recount::getTPM()` need two things from your RSE object: the `counts` assay, which you can compute with `transform_counts()` as shown above, and the gene or exon lengths in the `bp_length` column of `rowData()`. The `bp_length` column is available since `r Biocpkg('recount3')` version 1.3.3 (Bioconductor 3.14). Older versions named it `score`, which made `recount::getTPM()` fail with the error `subscript contains invalid names` ([#30](https://github.com/LieberInstitute/recount3/issues/30)).
-
-```{r "tpm"}
-## Compute TPMs using the counts assay and rowData(rse)$bp_length
-assay(rse_gene_SRP009615, "TPM") <- recount::getTPM(rse_gene_SRP009615)
-
-## The TPMs add up to 1 million for each sample
-colSums(assay(rse_gene_SRP009615, "TPM")) / 1e6
-```
-
-
-
-## Exon
-
-`r Biocpkg('recount3')` provides an interface to [raw files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html) that go beyond gene counts, as well as other features you might be interested in. For instance, you might want to study expression at the **exon** expression level instead of **gene**. To do so, use the `type` argument in `create_rse()` as shown below.
-
-```{r "rse_exon"}
-## Create a RSE object at the exon level
-rse_exon_SRP009615 <- create_rse(
-    proj_info,
-    type = "exon"
-)
-
-## Explore the resulting RSE exon object
-rse_exon_SRP009615
-
-## Explore the object
-dim(rse_exon_SRP009615)
-```
-
-Each exon is shown in this output, so, you might have to filter the exons of interest. Unlike in `recount2`, these are actual exons and not disjoint exons ^[Check the BigWig files section further below.]. 
-
-```{r "exon_ranges"}
-## Exon annotation information
-rowRanges(rse_exon_SRP009615)
-
-## Exon ids are repeated because a given exon can be part of
-## more than one transcript
-length(unique(rowRanges(rse_exon_SRP009615)$exon_id))
-```
-
-Because there are many more exons than genes, this type of analysis uses more computational resources. Thus, for some large projects you might need to use a high performance computing environment. To help you proceed with caution, `create_rse()` shows how many features and samples it's trying to access. So if you get an out of memory error, you'll know why that happened.
-
-```{r "exon_memory"}
-## Check how much memory the gene and exon RSE objects use
-lobstr::obj_size(rse_gene_SRP009615)
-lobstr::obj_size(rse_exon_SRP009615)
-```
-
-## Exon-exon junctions
-
-In `r Biocpkg('recount3')` we have also provided the option to create RSE files for exon-exon junctions. Unlike the gene/exon RSE files, only the junctions present in a given project are included in the files, so you'll have to be more careful when merging exon-exon junction RSE files. Furthermore, these are actual read counts and not raw base-pair counts. Given the sparsity of the data, the counts are provided using a sparse matrix object from `r CRANpkg("Matrix")`. Thus exon-exon junction files can be less memory demanding than the exon RSE files.
-
-```{r "rse_jxn"}
-## Create a RSE object at the exon-exon junction level
-rse_jxn_SRP009615 <- create_rse(
-    proj_info,
-    type = "jxn"
-)
-
-## Explore the resulting RSE exon-exon junctions object
-rse_jxn_SRP009615
-dim(rse_jxn_SRP009615)
-
-## Exon-exon junction information
-rowRanges(rse_jxn_SRP009615)
-
-## Memory used
-lobstr::obj_size(rse_jxn_SRP009615)
-```
-
-If you want to work with the exon-exon junction raw files directly, note that they come in 3 files: a sparse count matrix in Matrix Market format (`MM`), the junction coordinates (`RR`), and the sample `rail_id`s (`ID`). Row `i` of the `MM` file is the `i`-th junction in the `RR` file, and column `j` is the `j`-th sample in the `ID` file, not counting the header lines. The `ID` file is sorted by `rail_id`, which is not necessarily the order of the samples in the metadata, so you need to match them by `rail_id` as `create_rse()` does. Samples without any exon-exon junction reads are not included in these files, and `create_rse()` gives them counts of 0. Check the [exon-exon junction files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html#junction-files) documentation for an example.
-
-## BigWig files
-
-Internally we used `GenomicFeatures::exonicParts()` when processing all annotations in `r Biocpkg('recount3')` instead of `GenomicRanges::disjoin()` that was used in `recount2`. We then re-assembled the counts for each exon/gene to create the count files provided in `r Biocpkg('recount3')`. However, you might want to exclude the overlapping exonic parts from the counts. If that's the case or if you are interested in specific regions of the `hg38`/`mm10` genomes, you might want to access the coverage BigWig files. 
-
-```{r "BigWigURLs"}
-## BigWig file names
-## The full URL is stored in BigWigUrl
-basename(head(rse_gene_SRP009615$BigWigURL))
-```
-
-These BigWig files can be accessed using `rtracklayer::import.bw()` from R, or other tools such as [bwtool](https://github.com/CRG-Barcelona/bwtool/wiki) that we've used in the past ^[For example in *[recount.bwtool](https://github.com/LieberInstitute/recount.bwtool)* .]. Using them, you can compute a coverage matrix for a given set of regions.
-
-One new software we developed is `r Biocpkg("megadepth")` for which we have provided an R/Bioconductor package interface. `r Biocpkg("megadepth")` is faster at accessing BigWig files and is the software we used internally for generating the `recount3` data. `r Biocpkg("megadepth")` provides convenient to use functions for quantifying a set of regions, which might be of interest for co-expression analyses where double counting exonic parts can be problematic.
-
-You can also use `r Biocpkg("derfinder")` and `r Biocpkg("derfinderPlot")` if you are interested in visualizing the base-pair coverage data for a specific region using these BigWig coverage files. 
-
-## Local files
-
-`r Biocpkg('recount3')` depends on `r Biocpkg('BiocFileCache')` `r citep(bib[['BiocFileCache']])` for organizing the raw files and caching them, such that if you use the same file more than once, you only have to download it once. `r Biocpkg('BiocFileCache')` will automatically update the file if it detects that the file has changed in the source
-
-If you want to inspect which files you have downloaded or even delete them, them you'll want to use `recount3_cache_files()` and `recount3_cache_rm()` as illustrated below.
-
-```{r "BiocFileCache"}
-## List the URLs of the recount3 data that you have downloaded
-recount3_cache_files()
-```
-
-```{r "remove_files", eval = FALSE}
-## Delete the recount3 files from your cache
-recount3_cache_rm()
-
-## Check that no files are listed
-recount3_cache_files()
-```
-
-
-## Your own mirror
-
-`r Biocpkg('recount3')` functions such as `create_rse()` have a `recount3_url` argument that can be changed to point to a mirror or to a path in your computing system. This argument enables using `r Biocpkg('recount3')` with data stored in other locations, or even generated using the same processing pipeline that was used for `r Biocpkg('recount3')` but for your own/private data.
-
-The main documentation website documents how the raw files should be organized in your mirror or for your own data. You can inspect the structure of the data by checking the internals of `locate_url()` and `locate_url_ann()`. Both functions can be used to get the full list of URLs. In addition, for a given mirror, `available_projects()` will show the local data sources and collections. Finally, `file_retrieve()` won't cache the data if it detects that the data already exists in the local disk.
-
-With your own `recount3_url`, you can also use organisms and annotations that `r Biocpkg('recount3')` doesn't provide, such as the output of [Monorail](https://github.com/langmead-lab/monorail-external) for zebrafish. The `organism` is then the name of its directory at `recount3_url`. The annotations are listed in a `<organism>/annotation_index` tab-delimited file with the columns `annotation` and `annotation_ext`, or for a local directory, found from the `<organism>/annotations/gene_sums/<organism>.gene_sums.<annotation_ext>.gtf.gz` files. Check the _Custom organisms and annotations_ section of `?annotation_options` for the details.
-
-```{r "custom_organism", eval = FALSE}
-## For example, with the output of Monorail for zebrafish at
-## /path/to/recount3/zebrafish and the gene annotation file at
-## /path/to/recount3/zebrafish/annotations/gene_sums/zebrafish.gene_sums.Z111.gtf.gz
-annotation_options("zebrafish", recount3_url = "/path/to/recount3")
-proj_info_zebrafish <- available_projects(
-    "zebrafish",
-    recount3_url = "/path/to/recount3"
-)
-rse_zebrafish <- create_rse(
-    proj_info_zebrafish[1, ],
-    annotation = "Z111",
-    recount3_url = "/path/to/recount3"
-)
-```
-
-In particular, this functionality can be useful if you want to access the data through [Registry of Open Data on AWS](https://registry.opendata.aws/recount/) or at [IDIES](https://idies.jhu.edu/) using [SciServer Compute](https://apps.sciserver.org/compute/), which are the two official mirrors for `recount3` data.
-
-<a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a>
-
-<a href="https://apps.sciserver.org/compute/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="400px"></a>
-
+* the [counts guide](recount3-counts.html) explains what the `raw_counts` are and how to transform them into read counts, scaled counts, RPKM, or TPM values before you use them in a downstream analysis,
+* the [GTEx guide](recount3-gtex.html) and the [TCGA guide](recount3-tcga.html) explain the GTEx and TCGA data, which have their own metadata, and
+* the [advanced guide](recount3-advanced.html) explains the other annotations, the exon and exon-exon junction counts, the BigWig coverage files, the local cache, and how to use your own mirror of the `recount3` data.
 
 ## Teams involved
 

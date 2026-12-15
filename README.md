@@ -53,12 +53,20 @@ Bioconductor](http://bioconductor.org/packages/recount3) or at the
 vignettes are:
 
 - [quick start
-  guide](https://research.libd.org/recount3/articles/recount3-quickstart.html),
+  guide](https://research.libd.org/recount3/articles/recount3-quickstart.html):
+  how to find a project and create a RSE object with its data,
+- [recount3
+  counts](https://research.libd.org/recount3/articles/recount3-counts.html):
+  what the `raw_counts` are and how to transform them,
 - [recount3 for GTEx
   data](https://research.libd.org/recount3/articles/recount3-gtex.html),
-  and
 - [recount3 for TCGA
-  data](https://research.libd.org/recount3/articles/recount3-tcga.html).
+  data](https://research.libd.org/recount3/articles/recount3-tcga.html),
+  and
+- [recount3 advanced
+  guide](https://research.libd.org/recount3/articles/recount3-advanced.html):
+  other annotations, exon and exon-exon junction counts, BigWig files,
+  the cache, and your own mirror.
 
 ## Installation instructions
 
