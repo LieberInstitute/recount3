@@ -149,9 +149,9 @@ Internally we used `GenomicFeatures::exonicParts()` when processing all annotati
 basename(head(rse_gene$BigWigURL))
 ```
 
-These BigWig files can be read from R with `rtracklayer::import.bw()`, which can read only the regions that you are interested in without downloading the whole file. For example, below we read the coverage of the first sample in the GAPDH gene.
+These BigWig files can be read from R with `rtracklayer::import.bw()`, which can read only the regions that you are interested in without downloading the whole file. For example, below we read the coverage of the first sample in the GAPDH gene. Note that `r Biocpkg('rtracklayer')` doesn't support BigWig files on Windows, so this code is not run when this vignette is built on Windows. On Windows, you can use the BigWig files through the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/) or a [Bioconductor Docker container](https://www.bioconductor.org/help/docker/).
 
-```{r "import_bw"}
+```{r "import_bw", eval = .Platform$OS.type != "windows"}
 ## The GAPDH gene
 gapdh <- rowRanges(rse_gene)[rowRanges(rse_gene)$gene_name == "GAPDH"]
 gapdh

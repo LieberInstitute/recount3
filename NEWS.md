@@ -1,3 +1,13 @@
+# recount3 1.25.24
+
+BUG FIXES
+
+* The "recount3 advanced guide" vignette no longer reads a BigWig file with
+`rtracklayer::import.bw()` when it's built on Windows, where `rtracklayer`
+doesn't support BigWig files and failed with "UCSC library operation
+failed". This is how the `derfinder` vignettes handle it. The vignette
+explains this, and how to use the BigWig files on Windows.
+
 # recount3 1.25.23
 
 DOCUMENTATION
