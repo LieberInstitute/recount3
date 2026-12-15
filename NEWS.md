@@ -1,3 +1,10 @@
+# recount3 1.24.14
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* Added Nicholas J. Eagles (@Nick-Eagles) as a contributor (`ctb`). Nick
+helps maintain `recount3`.
+
 # recount3 1.24.13
 
 SIGNIFICANT USER-VISIBLE CHANGES
