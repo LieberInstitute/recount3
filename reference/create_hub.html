@@ -31,7 +31,7 @@ https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html."><meta property="og
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.20</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.24</span>
       </span>
     </div>
 
@@ -39,16 +39,9 @@ https://genome.ucsc.edu/goldenpath/help/hgTrackHubHelp.html."><meta property="og
       <ul class="nav navbar-nav"><li>
   <a href="../reference/index.html">Reference</a>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Articles
-
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu"><li>
-      <a href="../articles/recount3-quickstart.html">recount3 quick start guide</a>
-    </li>
-  </ul></li>
+<li>
+  <a href="../articles/index.html">Articles</a>
+</li>
 <li>
   <a href="../news/index.html">Changelog</a>
 </li>
@@ -168,7 +161,7 @@ for an example of how this function was used.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Find all the mouse samples available from recount3</span></span></span>
 <span class="r-in"><span><span class="va">mouse_samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="available_samples.html">available_samples</a></span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:43 caching file sra.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:57 caching file sra.recount_project.MD.gz.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Subset to project DRP001299</span></span></span>
 <span class="r-in"><span><span class="va">info_DRP001299</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">mouse_samples</span>, <span class="va">project</span> <span class="op">==</span> <span class="st">"DRP001299"</span><span class="op">)</span></span></span>
@@ -178,9 +171,9 @@ for an example of how this function was used.</p>
 <span class="r-in"><span><span class="co">## List the files created by create_hub()</span></span></span>
 <span class="r-in"><span><span class="va">hub_files</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.files.html" class="external-link">list.files</a></span><span class="op">(</span><span class="va">hub_dir</span>, full.names <span class="op">=</span> <span class="cn">TRUE</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">hub_files</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpJ2y5Eo/DRP001299/genomes.txt"     </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "/tmp/RtmpJ2y5Eo/DRP001299/hub.txt"         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "/tmp/RtmpJ2y5Eo/DRP001299/mm10/trackDb.txt"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "/tmp/RtmpkVzVTI/DRP001299/genomes.txt"     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "/tmp/RtmpkVzVTI/DRP001299/hub.txt"         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "/tmp/RtmpkVzVTI/DRP001299/mm10/trackDb.txt"</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Check the files contents</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">hub_files</span>, <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span></span>
@@ -273,13 +266,13 @@ for an example of how this function was used.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> type bigWig</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> visibility hide</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> autoScale on</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpJ2y5Eo/DRP001299/genomes.txt`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpkVzVTI/DRP001299/genomes.txt`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpJ2y5Eo/DRP001299/hub.txt`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpkVzVTI/DRP001299/hub.txt`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpJ2y5Eo/DRP001299/mm10/trackDb.txt`</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $`/tmp/RtmpkVzVTI/DRP001299/mm10/trackDb.txt`</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> NULL</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>

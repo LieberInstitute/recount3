@@ -29,7 +29,7 @@ given data_source and none or many collections."><meta property="og:image" conte
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.20</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.24</span>
       </span>
     </div>
 
@@ -37,16 +37,9 @@ given data_source and none or many collections."><meta property="og:image" conte
       <ul class="nav navbar-nav"><li>
   <a href="../reference/index.html">Reference</a>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Articles
-
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu"><li>
-      <a href="../articles/recount3-quickstart.html">recount3 quick start guide</a>
-    </li>
-  </ul></li>
+<li>
+  <a href="../articles/index.html">Articles</a>
+</li>
 <li>
   <a href="../news/index.html">Changelog</a>
 </li>
@@ -145,13 +138,13 @@ the <code>recount3</code> project home location (<code>project_home</code>), and
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Find all the human samples available from recount3</span></span></span>
 <span class="r-in"><span><span class="va">human_samples</span> <span class="op">&lt;-</span> <span class="fu">available_samples</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:18 caching file sra.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:18 caching file gtex.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:19 caching file tcga.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:19 caching file ANSWER_ALS.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:19 caching file TARGET_ALS.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:20 caching file ega.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:20 caching file LIBD.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:33 caching file sra.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:33 caching file gtex.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:33 caching file tcga.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:33 caching file ANSWER_ALS.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:34 caching file TARGET_ALS.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:34 caching file ega.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:34 caching file LIBD.recount_project.MD.gz.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">human_samples</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 372750      7</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">human_samples</span><span class="op">)</span></span></span>
@@ -186,7 +179,7 @@ the <code>recount3</code> project home location (<code>project_home</code>), and
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Find all the mouse samples available from recount3</span></span></span>
 <span class="r-in"><span><span class="va">mouse_samples</span> <span class="op">&lt;-</span> <span class="fu">available_samples</span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:23 caching file sra.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:37 caching file sra.recount_project.MD.gz.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">mouse_samples</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 417966      7</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">mouse_samples</span><span class="op">)</span></span></span>
@@ -215,7 +208,7 @@ the <code>recount3</code> project home location (<code>project_home</code>), and
 <span class="r-in"><span><span class="va">rat_samples</span> <span class="op">&lt;-</span> <span class="fu">available_samples</span><span class="op">(</span><span class="st">"rat"</span><span class="op">)</span></span></span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>This `url` does not exist or is not available:</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-style: italic;">&lt;http://duffel.rail.bio/recount3/rat/data_sources/NEUMORA/metadata/NEUMORA.recount_project.MD.gz&gt;</span>.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 20:24:26 caching file sra.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:31:41 caching file sra.recount_project.MD.gz.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Dropping 1 project home for <span style="color: #0000BB;">"rat"</span> that doesn't have a metadata file:</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB;">"data_sources/NEUMORA"</span>.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> The data from this project home might not be available yet at</span>

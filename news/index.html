@@ -27,7 +27,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.20</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.24</span>
       </span>
     </div>
 
@@ -35,16 +35,9 @@
       <ul class="nav navbar-nav"><li>
   <a href="../reference/index.html">Reference</a>
 </li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Articles
-
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu"><li>
-      <a href="../articles/recount3-quickstart.html">recount3 quick start guide</a>
-    </li>
-  </ul></li>
+<li>
+  <a href="../articles/index.html">Articles</a>
+</li>
 <li>
   <a href="../news/index.html">Changelog</a>
 </li>
@@ -67,6 +60,30 @@
       <small>Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.24" id="recount3-12524">recount3 1.25.24<a class="anchor" aria-label="anchor" href="#recount3-12524"></a></h2>
+<p>BUG FIXES</p>
+<ul><li>The “recount3 advanced guide” vignette no longer reads a BigWig file with <code><a href="https://rdrr.io/pkg/rtracklayer/man/BigWigFile.html" class="external-link">rtracklayer::import.bw()</a></code> when it’s built on Windows, where <code>rtracklayer</code> doesn’t support BigWig files and failed with “UCSC library operation failed”. This is how the <code>derfinder</code> vignettes handle it. The vignette explains this, and how to use the BigWig files on Windows.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.23" id="recount3-12523">recount3 1.25.23<a class="anchor" aria-label="anchor" href="#recount3-12523"></a></h2>
+<p>DOCUMENTATION</p>
+<ul><li>All the vignettes now load the recount3 Google tag (GTM-KKHG2J3Q, which sends the data to the recount3 GA4 property), like the pkgdown website already did, so the visits to the vignettes at the Bioconductor website are also counted. The tag is in <code>vignettes/google-analytics.html</code>, and it’s not loaded when you open a vignette from your computer. The pkgdown website keeps using the tag from <code>_pkgdown.yml</code>, so its pages load it only once.</li>
+<li>The quick start guide now shows the map of the visitors to the recount3 websites by country, like the README.</li>
+<li>Replaced the figure cross-references in the quick start and counts guides, which the pkgdown website showed as <code>@ref(fig:...)</code> text.</li>
+<li>Updated the version in the README citation, which was 1.25.15.</li>
+<li>The quick start guide now uses the same pandoc citations as the other vignettes, with the R package citations from <code><a href="https://rdrr.io/pkg/knitr/man/write_bib.html" class="external-link">knitr::write_bib()</a></code>, instead of <code>knitcitations</code>. The Windows GitHub Actions build failed with “reached elapsed time limit” while <code><a href="https://rdrr.io/pkg/knitcitations/man/bibliography.html" class="external-link">knitcitations::bibliography()</a></code> printed the references, because <code>RefManageR:::cleanupLatex()</code> sets a 0.5 second elapsed time limit that can still be active after the call that needed it. <code>knitcitations</code> and <code>RefManageR</code> are no longer suggested.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.22" id="recount3-12522">recount3 1.25.22<a class="anchor" aria-label="anchor" href="#recount3-12522"></a></h2>
+<p>DOCUMENTATION</p>
+<ul><li>Split the quick start guide into shorter guides, as discussed at <a href="https://github.com/LieberInstitute/recount3/issues/45" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/45</a>. The quick start guide now focuses on finding a project, creating a RSE object, and exploring its sample metadata, and it lists all the guides. The new “recount3 counts” vignette explains what the <code>raw_counts</code> are, and how to transform them into read counts with <code><a href="../reference/compute_read_counts.html">compute_read_counts()</a></code>, scaled counts with <code><a href="../reference/transform_counts.html">transform_counts()</a></code>, and RPKM or TPM values, which users frequently ask about. The new “recount3 advanced guide” vignette has the sections on the annotations, the exon and exon-exon junction counts, the BigWig files, the local cache, and using your own mirror from the quick start guide, plus how to read a region of a BigWig file with <code><a href="https://rdrr.io/pkg/rtracklayer/man/BigWigFile.html" class="external-link">rtracklayer::import.bw()</a></code> and how <code><a href="../reference/create_rse.html">create_rse()</a></code> works step by step. The website lists the guides in that order, and the README links to all of them.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.21" id="recount3-12521">recount3 1.25.21<a class="anchor" aria-label="anchor" href="#recount3-12521"></a></h2>
+<p>DOCUMENTATION</p>
+<ul><li>Added two vignettes: “recount3 for GTEx data” and “recount3 for TCGA data”. They explain how the GTEx and TCGA projects are organized in <code>recount3</code>, which metadata they have, and how to choose samples with the <code>samples</code> argument of <code><a href="../reference/create_rse.html">create_rse()</a></code>. The GTEx guide shows how to choose samples in the GTEx analysis freeze and how to combine GTEx and TCGA samples. The TCGA guide explains the TCGA barcodes and how to match the samples to the current GDC data with <code><a href="../reference/expand_tcga_gdc.html">expand_tcga_gdc()</a></code>. Both use small projects (GTEx <code>KIDNEY</code>, TCGA <code>KICH</code> and <code>CHOL</code>) so that they are quick to build. The quick start guide and the README link to them. See <a href="https://github.com/LieberInstitute/recount3/issues/46" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/46</a>. They are also a first step towards splitting the documentation into shorter guides, as discussed at <a href="https://github.com/LieberInstitute/recount3/issues/45" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/45</a>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.20" id="recount3-12520">recount3 1.25.20<a class="anchor" aria-label="anchor" href="#recount3-12520"></a></h2>
 <p>NEW FEATURES</p>
@@ -121,7 +138,7 @@
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.11" id="recount3-12511">recount3 1.25.11<a class="anchor" aria-label="anchor" href="#recount3-12511"></a></h2>
 <p>DOCUMENTATION</p>
-<ul><li>The vignette now explains that <code><a href="https://rdrr.io/pkg/recount/man/getRPKM.html" class="external-link">recount::getRPKM()</a></code> and <code><a href="https://rdrr.io/pkg/recount/man/getTPM.html" class="external-link">recount::getTPM()</a></code> need the <code>counts</code> assay from <code><a href="../reference/transform_counts.html">transform_counts()</a></code> and the <code>bp_length</code> column of <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData()</a></code>, which older <code>recount3</code> versions (before 1.3.3) named <code>score</code>. It also shows how to compute TPMs. Related to <a href="https://github.com/LieberInstitute/recount3/issues/30" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/30</a>.</li>
+<ul><li>The vignette now explains that <code><a href="https://leekgroup.github.io/recount/reference/getRPKM.html" class="external-link">recount::getRPKM()</a></code> and <code><a href="https://leekgroup.github.io/recount/reference/getTPM.html" class="external-link">recount::getTPM()</a></code> need the <code>counts</code> assay from <code><a href="../reference/transform_counts.html">transform_counts()</a></code> and the <code>bp_length</code> column of <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">rowData()</a></code>, which older <code>recount3</code> versions (before 1.3.3) named <code>score</code>. It also shows how to compute TPMs. Related to <a href="https://github.com/LieberInstitute/recount3/issues/30" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/30</a>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.10" id="recount3-12510">recount3 1.25.10<a class="anchor" aria-label="anchor" href="#recount3-12510"></a></h2>
@@ -242,7 +259,7 @@
 <h2 class="page-header" data-toc-text="1.3.2" id="recount3-132">recount3 1.3.2<a class="anchor" aria-label="anchor" href="#recount3-132"></a></h2>
 <p>SIGNIFICANT USER-VISIBLE CHANGES</p>
 <ul><li>
-<code>rowRanges(rse_gene)$score</code> is now <code>rowRanges(rse_gene)$bp_length</code> to make it easier to use <code><a href="https://rdrr.io/pkg/recount/man/getTPM.html" class="external-link">recount::getTPM()</a></code> and <code><a href="https://rdrr.io/pkg/recount/man/getRPKM.html" class="external-link">recount::getRPKM()</a></code> with recount3 objects. Resolves <a href="https://github.com/LieberInstitute/recount3/issues/4" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/4</a>.</li>
+<code>rowRanges(rse_gene)$score</code> is now <code>rowRanges(rse_gene)$bp_length</code> to make it easier to use <code><a href="https://leekgroup.github.io/recount/reference/getTPM.html" class="external-link">recount::getTPM()</a></code> and <code><a href="https://leekgroup.github.io/recount/reference/getRPKM.html" class="external-link">recount::getRPKM()</a></code> with recount3 objects. Resolves <a href="https://github.com/LieberInstitute/recount3/issues/4" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/4</a>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.3.2" id="recount3-132-1">recount3 1.3.2<a class="anchor" aria-label="anchor" href="#recount3-132-1"></a></h2>
