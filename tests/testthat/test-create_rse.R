@@ -70,4 +70,23 @@ test_that("Samples without exon-exon junctions get counts of 0", {
     jxn_reads <- Matrix::colSums(assay(rse_jxn_SRP187599, "counts"))
     expect_true(all(jxn_reads[no_jxn] == 0))
     expect_true(all(jxn_reads[!names(jxn_reads) %in% no_jxn] > 0))
+
+    ## Keep only some samples, including one without exon-exon junction reads
+    ## See https://github.com/LieberInstitute/recount3/issues/11
+    some <- c(colnames(rse_jxn_SRP187599)[c(10, 2)], no_jxn[1])
+    expect_message(
+        rse_jxn_SRP187599_some <- create_rse_manual(
+            "SRP187599",
+            "data_sources/sra",
+            type = "jxn",
+            verbose = FALSE,
+            samples = some
+        ),
+        "1 sample has no exon-exon junction reads"
+    )
+    expect_equal(colnames(rse_jxn_SRP187599_some), some)
+    expect_equal(
+        as.matrix(assay(rse_jxn_SRP187599_some, "counts")),
+        as.matrix(assay(rse_jxn_SRP187599, "counts")[, some])
+    )
 })

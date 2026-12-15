@@ -77,3 +77,45 @@
     }
     invisible(x)
 }
+
+## Check the 'samples' to keep from a project: a character vector with the
+## external_id of samples that are in the project metadata. Duplicated samples
+## are dropped with a warning.
+## See https://github.com/LieberInstitute/recount3/issues/11
+.check_samples <- function(samples, external_id, project,
+    arg = rlang::caller_arg(samples), call = rlang::caller_env()) {
+    if (!is.character(samples) || length(samples) == 0 || anyNA(samples)) {
+        cli::cli_abort(
+            c(
+                "{.arg {arg}} should be a {.cls character} vector with the
+                {.field external_id} of the samples you want, without
+                {.code NA} values.",
+                "x" = "You supplied {.obj_type_friendly {samples}}.",
+                "i" = "Use {.fn available_samples} to find the
+                {.field external_id} of the samples of a project."
+            ),
+            call = call
+        )
+    }
+    dups <- unique(samples[duplicated(samples)])
+    if (length(dups) > 0) {
+        cli::cli_warn(c(
+            "Dropping {length(dups)} duplicated sample{?s} in {.arg {arg}}:
+            {.val {dups}}."
+        ))
+        samples <- unique(samples)
+    }
+    missing <- samples[!samples %in% external_id]
+    if (length(missing) > 0) {
+        cli::cli_abort(
+            c(
+                "Not all {.arg {arg}} are in project {.val {project}}.",
+                "x" = "Sample{?s} not in the project: {.val {missing}}.",
+                "i" = "Use {.fn available_samples} to find the
+                {.field external_id} of the samples of a project."
+            ),
+            call = call
+        )
+    }
+    samples
+}

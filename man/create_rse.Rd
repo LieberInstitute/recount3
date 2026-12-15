@@ -11,7 +11,8 @@ create_rse(
   bfc = recount3_cache(),
   jxn_format = c("ALL", "UNIQUE"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
-  verbose = getOption("recount3_verbose", TRUE)
+  verbose = getOption("recount3_verbose", TRUE),
+  samples = NULL
 )
 }
 \arguments{
@@ -50,6 +51,13 @@ you have a favorite mirror.}
 
 \item{verbose}{A \code{logical(1)} indicating whether to show messages with
 updates.}
+
+\item{samples}{A \code{character()} with the \code{external_id} of the samples you
+want, in the order you want them. You can find them with
+\code{available_samples()}. When \code{NULL} (default), all the samples of the
+project are included. Only these samples are read from the counts files,
+which uses less memory and time for projects with many samples. The full
+counts files of the project are still downloaded and cached.}
 }
 \value{
 A
@@ -99,6 +107,19 @@ colnames(colData(rse_gene_SRP009615))
 
 ## Check how much memory this RSE object uses
 lobstr::obj_size(rse_gene_SRP009615)
+
+## Find the samples of this project
+samples_SRP009615 <- subset(available_samples(), project == "SRP009615")
+samples_SRP009615[, c("external_id", "project")]
+
+## Create a RSE object with only some of the samples of this project, which
+## is useful for projects with thousands of samples
+rse_gene_SRP009615_subset <- create_rse(
+    proj_info,
+    samples = samples_SRP009615$external_id[c(3, 1)]
+)
+colnames(rse_gene_SRP009615_subset)
+metadata(rse_gene_SRP009615_subset)$samples
 
 ## Create an RSE object using gencode_v29 instead of gencode_v26
 rse_gene_SRP009615_gencode_v29 <- create_rse(

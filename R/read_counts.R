@@ -7,8 +7,8 @@
 #' @param counts_file A `character(1)` with the local path to a `recount3`
 #' counts file.
 #' @param samples A `character()` with `external_id` sample IDs to read in. When
-#' `NULL` (default), all samples will be read in. This argument is used by
-#' `create_rse_manual()`.
+#' `NULL` (default), all samples will be read in. Otherwise, the columns follow
+#' the order of `samples`. This argument is used by `create_rse_manual()`.
 #'
 #' @return A `data.frame()` with sample IDs as the column names.
 #' @export
@@ -111,6 +111,12 @@ read_counts <- function(counts_file, samples = NULL) {
             data.table = FALSE,
             select = to_read
         )
+
+    ## Return the samples in the order they were asked for, whatever the order
+    ## that fread() used for the selected columns
+    if (!is.null(samples)) {
+        counts <- counts[, c(1, match(samples, colnames(counts))), drop = FALSE]
+    }
 
     ## Save the row names
     rnames <- counts[[1]]
