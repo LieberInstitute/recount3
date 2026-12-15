@@ -1,3 +1,21 @@
+# recount3 1.25.22
+
+DOCUMENTATION
+
+* Split the quick start guide into shorter guides, as discussed at
+<https://github.com/LieberInstitute/recount3/issues/45>. The quick start guide
+now focuses on finding a project, creating a RSE object, and exploring its
+sample metadata, and it lists all the guides. The new "recount3 counts"
+vignette explains what the `raw_counts` are, and how to transform them into
+read counts with `compute_read_counts()`, scaled counts with
+`transform_counts()`, and RPKM or TPM values, which users frequently ask
+about. The new "recount3 advanced guide" vignette has the sections on the
+annotations, the exon and exon-exon junction counts, the BigWig files, the
+local cache, and using your own mirror from the quick start guide, plus how
+to read a region of a BigWig file with `rtracklayer::import.bw()` and how
+`create_rse()` works step by step. The website lists the guides in that
+order, and the README links to all of them.
+
 # recount3 1.25.21
 
 DOCUMENTATION

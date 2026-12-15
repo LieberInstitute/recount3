@@ -1,0 +1,290 @@
+---
+title: "recount3 advanced guide"
+author:
+  - name: Leonardo Collado-Torres
+    affiliation:
+    - &libd Lieber Institute for Brain Development, Johns Hopkins Medical Campus
+    - &ccb Center for Computational Biology, Johns Hopkins University
+    email: lcolladotor@gmail.com
+output:
+  BiocStyle::html_document:
+    self_contained: yes
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    code_folding: show
+date: "`r doc_date()`"
+package: "`r pkg_ver('recount3')`"
+bibliography: recount3.bib
+vignette: >
+  %\VignetteIndexEntry{recount3 advanced guide}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r "knitr_options", include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE,
+    comment = "#>"
+)
+## Track time spent on making the vignette
+startTime <- Sys.time()
+```
+
+# Overview
+
+This guide explains the `r Biocpkg('recount3')` [@recount3paper] features that go beyond the gene counts from the default annotation: the other annotations, the exon and exon-exon junction counts, the BigWig coverage files, how `create_rse()` works step by step, the local cache of `r Biocpkg('recount3')` files, and how to use your own mirror of the `recount3` data.
+
+If you are new to `r Biocpkg('recount3')`, start with the [quick start guide](recount3-quickstart.html). To transform the counts, check the [counts guide](recount3-counts.html).
+
+```{r "load_packages", message = FALSE}
+library("recount3")
+```
+
+In this guide we use the SRP009615 project as an example.
+
+```{r "project_info"}
+human_projects <- available_projects()
+proj_info <- subset(
+    human_projects,
+    project == "SRP009615" & project_type == "data_sources"
+)
+```
+
+# Annotations
+
+The gene and exon counts in `r Biocpkg('recount3')` are available for several annotations, which depend on the organism. To find their names, use `annotation_options()`.
+
+```{r "annotations"}
+annotation_options("human")
+annotation_options("mouse")
+annotation_options("rat")
+```
+
+The main sources are:
+
+* [GENCODE](https://www.gencodegenes.org/) project,
+* [RefSeq](https://www.ncbi.nlm.nih.gov/refseq/): NCBI Reference Sequence Database,
+* FANTOM6_CAT, which was first used with `recount2` [@recount2fantom], and
+* [Ensembl](https://www.ensembl.org/): used for rat (release 105 for mRatBN7.2), pig (release 111 for Sscrofa11.1), and rabbit (the OryCun2.0 gene build from May 2019, which is the same across releases 105 to 111).
+
+The human and mouse annotations also include the sequences of two sets of spike-in controls:
+
+* [ERCC](https://www.nist.gov/programs-projects/external-rna-controls-consortium): External RNA Controls Consortium, 92 control sequences that are commonly used in bulk RNA-seq projects, commercially available from [ThermoFisher Scientific](https://www.thermofisher.com/order/catalog/product/4456740#/4456740), and
+* [SIRV](https://www.biorxiv.org/content/10.1101/080747v1): 69 control sequences, commercially available from [Lexogen](https://www.lexogen.com/sirvs/).
+
+You can find more details about each annotation, such as its version, reference genome, and a link to its documentation, with `annotation_info()`. The documentation explains the columns of the `rowRanges()` of the objects made by `create_rse()`, like the `tag` column from GENCODE.
+
+```{r "annotation_info"}
+annotation_info("human")[, c("annotation", "source", "version", "genome")]
+```
+
+By default, `create_rse()` uses the first annotation listed by `annotation_options()`, such as GENCODE v26 for human. To use another one, use the `annotation` argument, like `create_rse(proj_info, annotation = "refseq")`.
+
+In `r Biocpkg('recount3')` we provide multiple annotations, which is different from `r Biocpkg('recount')` (the `recount2` R/Bioconductor package), where all files were computed using GENCODE version 25. In both, you might also want to quantify your own annotation of interest, as described in the [BigWig files](#bigwig-files) section.
+
+# Exon counts
+
+You might want to study expression at the **exon** level instead of the **gene** level. To do so, use the `type` argument in `create_rse()` as shown below. Like the gene counts, the exon counts are raw base-pair coverage counts, so check the [counts guide](recount3-counts.html) to transform them.
+
+```{r "rse_exon"}
+## Create a RSE object at the exon level
+rse_exon <- create_rse(proj_info, type = "exon")
+
+## Explore the resulting RSE exon object
+rse_exon
+```
+
+Each exon is listed in this object, so you might have to filter the exons of interest. Unlike in `recount2`, these are actual exons and not disjoint exons, as we explain in the [BigWig files](#bigwig-files) section.
+
+```{r "exon_ranges"}
+## Exon annotation information
+rowRanges(rse_exon)
+
+## Exon ids are repeated because a given exon can be part of
+## more than one transcript
+length(unique(rowRanges(rse_exon)$exon_id))
+```
+
+Because there are many more exons than genes, this type of analysis uses more computational resources. Thus, for some large projects you might need to use a high performance computing environment, or the `samples` argument of `create_rse()` to read only some of the samples. To help you proceed with caution, `create_rse()` shows how many features and samples it's trying to read. So if you get an out of memory error, you'll know why that happened.
+
+```{r "exon_memory"}
+## Create a RSE object at the gene level
+rse_gene <- create_rse(proj_info)
+
+## Check how much memory the gene and exon RSE objects use
+lobstr::obj_size(rse_gene)
+lobstr::obj_size(rse_exon)
+```
+
+# Exon-exon junction counts
+
+You can also create RSE objects for exon-exon junctions. Unlike the gene and exon RSE objects, only the junctions present in a given project are included, so you'll have to be more careful when combining exon-exon junction RSE objects from different projects. Furthermore, these are read counts and not raw base-pair coverage counts, so they are stored in the `counts` assay. Given the sparsity of the data, the counts are stored in a sparse matrix from `r CRANpkg("Matrix")`, so exon-exon junction RSE objects can use less memory than the exon RSE objects.
+
+```{r "rse_jxn"}
+## Create a RSE object at the exon-exon junction level
+rse_jxn <- create_rse(proj_info, type = "jxn")
+
+## Explore the resulting RSE exon-exon junctions object
+rse_jxn
+
+## Exon-exon junction information
+rowRanges(rse_jxn)
+
+## Memory used
+lobstr::obj_size(rse_jxn)
+```
+
+If you want to work with the exon-exon junction raw files directly, note that they come in 3 files: a sparse count matrix in Matrix Market format (`MM`), the junction coordinates (`RR`), and the sample `rail_id`s (`ID`). Row `i` of the `MM` file is the `i`-th junction in the `RR` file, and column `j` is the `j`-th sample in the `ID` file, not counting the header lines. The `ID` file is sorted by `rail_id`, which is not necessarily the order of the samples in the metadata, so you need to match them by `rail_id` as `create_rse()` does. Samples without any exon-exon junction reads are not included in these files, and `create_rse()` gives them counts of 0. Check the [exon-exon junction files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html#junction-files) documentation for an example.
+
+# BigWig files
+
+Internally we used `GenomicFeatures::exonicParts()` when processing all annotations in `r Biocpkg('recount3')` instead of `GenomicRanges::disjoin()` that was used in `recount2`. We then re-assembled the counts for each exon or gene to create the count files provided in `r Biocpkg('recount3')`. However, you might want to exclude the overlapping exonic parts from the counts. If that's the case, or if you are interested in specific regions of the genome, you might want to access the base-pair coverage BigWig files. Their URLs are in the `BigWigURL` column of the sample metadata.
+
+```{r "BigWigURLs"}
+## BigWig file names
+## The full URL is stored in BigWigURL
+basename(head(rse_gene$BigWigURL))
+```
+
+These BigWig files can be read from R with `rtracklayer::import.bw()`, which can read only the regions that you are interested in without downloading the whole file. For example, below we read the coverage of the first sample in the GAPDH gene.
+
+```{r "import_bw"}
+## The GAPDH gene
+gapdh <- rowRanges(rse_gene)[rowRanges(rse_gene)$gene_name == "GAPDH"]
+gapdh
+
+## Read the coverage of the first sample in the GAPDH gene
+gapdh_region <- GRanges(as.character(seqnames(gapdh)), ranges(gapdh))
+gapdh_cov <- rtracklayer::import.bw(
+    rse_gene$BigWigURL[1],
+    which = gapdh_region,
+    as = "RleList"
+)
+gapdh_cov <- gapdh_cov[[as.character(seqnames(gapdh))]][
+    start(gapdh):end(gapdh)
+]
+plot(
+    start(gapdh):end(gapdh),
+    as.numeric(gapdh_cov),
+    type = "l",
+    xlab = "Position",
+    ylab = "Base-pair coverage",
+    main = "GAPDH in the first sample of SRP009615"
+)
+```
+
+`r Biocpkg("megadepth")` [@megadepth] is faster at accessing BigWig files and is the software we used internally for generating the `recount3` data. It provides functions for quantifying a set of regions, which might be of interest for co-expression analyses where double counting exonic parts can be problematic. You can also use `r Biocpkg("derfinder")` and `r Biocpkg("derfinderPlot")` to analyze and visualize the base-pair coverage data, and `create_hub()` to make a UCSC track hub for the BigWig files of a project.
+
+# Step by step
+
+`create_rse()` uses several other `r Biocpkg('recount3')` functions to locate the raw files, download them, read them, and build the RSE object. You can use them directly if you only need some of the files, such as the sample metadata.
+
+* `locate_url()` and `locate_url_ann()` give the URLs of the raw files of a project and of the annotation files,
+* `file_retrieve()` downloads a file and caches it, as described in the [local files](#local-files) section,
+* `read_metadata()` reads the sample metadata files, and
+* `read_counts()` reads the count files.
+
+```{r "step_by_step"}
+## URLs of the sample metadata files of SRP009615
+metadata_urls <- locate_url(
+    project = proj_info$project,
+    project_home = proj_info$project_home,
+    type = "metadata"
+)
+basename(metadata_urls)
+
+## Download and read the sample metadata
+metadata_SRP009615 <- read_metadata(file_retrieve(metadata_urls))
+dim(metadata_SRP009615)
+```
+
+`create_rse_manual()` builds an RSE object from the project, project home, organism, and annotation, without using `available_projects()`. It's what `create_rse()` uses internally.
+
+```{r "create_rse_manual"}
+rse_gene_manual <- create_rse_manual(
+    project = "SRP009615",
+    project_home = "data_sources/sra",
+    organism = "human",
+    annotation = "gencode_v26",
+    type = "gene"
+)
+identical(assay(rse_gene_manual), assay(rse_gene))
+```
+
+# Local files
+
+`r Biocpkg('recount3')` depends on `r Biocpkg('BiocFileCache')` for organizing the raw files and caching them, such that if you use the same file more than once, you only have to download it once. `r Biocpkg('BiocFileCache')` will automatically update the file if it detects that the file has changed in the source.
+
+If you want to inspect which files you have downloaded or even delete them, use `recount3_cache_files()` and `recount3_cache_rm()` as illustrated below.
+
+```{r "BiocFileCache"}
+## List the URLs of the recount3 data that you have downloaded
+head(recount3_cache_files())
+```
+
+```{r "remove_files", eval = FALSE}
+## Delete the recount3 files from your cache
+recount3_cache_rm()
+
+## Check that no files are listed
+recount3_cache_files()
+```
+
+# Your own mirror
+
+`r Biocpkg('recount3')` functions such as `create_rse()` have a `recount3_url` argument that can be changed to point to a mirror or to a path in your computing system. This argument enables using `r Biocpkg('recount3')` with data stored in other locations, or even generated using the same processing pipeline that was used for `r Biocpkg('recount3')` but for your own/private data.
+
+The main documentation website documents how the raw files should be organized in your mirror or for your own data. You can inspect the structure of the data by checking the internals of `locate_url()` and `locate_url_ann()`. Both functions can be used to get the full list of URLs. In addition, for a given mirror, `available_projects()` will show the local data sources and collections. Finally, `file_retrieve()` won't cache the data if it detects that the data already exists in the local disk.
+
+With your own `recount3_url`, you can also use organisms and annotations that `r Biocpkg('recount3')` doesn't provide, such as the output of [Monorail](https://github.com/langmead-lab/monorail-external) for zebrafish. The `organism` is then the name of its directory at `recount3_url`. The annotations are listed in a `<organism>/annotation_index` tab-delimited file with the columns `annotation` and `annotation_ext`, or for a local directory, found from the `<organism>/annotations/gene_sums/<organism>.gene_sums.<annotation_ext>.gtf.gz` files. Check the _Custom organisms and annotations_ section of `?annotation_options` for the details.
+
+```{r "custom_organism", eval = FALSE}
+## For example, with the output of Monorail for zebrafish at
+## /path/to/recount3/zebrafish and the gene annotation file at
+## /path/to/recount3/zebrafish/annotations/gene_sums/
+## zebrafish.gene_sums.Z111.gtf.gz
+annotation_options("zebrafish", recount3_url = "/path/to/recount3")
+proj_info_zebrafish <- available_projects(
+    "zebrafish",
+    recount3_url = "/path/to/recount3"
+)
+rse_zebrafish <- create_rse(
+    proj_info_zebrafish[1, ],
+    annotation = "Z111",
+    recount3_url = "/path/to/recount3"
+)
+```
+
+In particular, this functionality can be useful if you want to access the data through [Registry of Open Data on AWS](https://registry.opendata.aws/recount/) or at [IDIES](https://idies.jhu.edu/) using [SciServer Compute](https://apps.sciserver.org/compute/), which are the two official mirrors for `recount3` data.
+
+<a href="https://registry.opendata.aws/recount/"><img src="https://assets.opendata.aws/img/AWS-Logo_White-Color_300x180.png" width="250px"></a>
+
+<a href="https://apps.sciserver.org/compute/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="400px"></a>
+
+# Reproducibility
+
+Date the vignette was generated.
+
+```{r "reproduce1", echo = FALSE}
+## Date the vignette was generated
+Sys.time()
+```
+
+Wallclock time spent generating the vignette.
+
+```{r "reproduce2", echo = FALSE}
+## Processing time in seconds
+totalTime <- diff(c(startTime, Sys.time()))
+round(totalTime, digits = 3)
+```
+
+`R` session information.
+
+```{r "reproduce3", echo = FALSE}
+## Session info
+options(width = 120)
+sessioninfo::session_info()
+```
+
+# References

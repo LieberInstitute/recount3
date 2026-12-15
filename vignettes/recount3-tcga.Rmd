@@ -227,7 +227,7 @@ With the current GDC file and case UUIDs, the aliquot barcodes, and the patient 
 
 # Next steps
 
-The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts. Check the _Counts_ section of the [quick start guide](recount3-quickstart.html) for how to transform them with `transform_counts()` before using them in downstream analyses. As the TCGA samples were processed like all the other `r Biocpkg('recount3')` samples, you can also combine them with samples from other projects, such as GTEx, as described in the [GTEx guide](recount3-gtex.html).
+The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts. Check the [counts guide](recount3-counts.html) for how to transform them with `transform_counts()` before using them in downstream analyses. As the TCGA samples were processed like all the other `r Biocpkg('recount3')` samples, you can also combine them with samples from other projects, such as GTEx, as described in the [GTEx guide](recount3-gtex.html).
 
 # Reproducibility
 

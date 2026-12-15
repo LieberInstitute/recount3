@@ -1,0 +1,216 @@
+---
+title: "recount3 counts"
+author:
+  - name: Leonardo Collado-Torres
+    affiliation:
+    - &libd Lieber Institute for Brain Development, Johns Hopkins Medical Campus
+    - &ccb Center for Computational Biology, Johns Hopkins University
+    email: lcolladotor@gmail.com
+output:
+  BiocStyle::html_document:
+    self_contained: yes
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    code_folding: show
+date: "`r doc_date()`"
+package: "`r pkg_ver('recount3')`"
+bibliography: recount3.bib
+vignette: >
+  %\VignetteIndexEntry{recount3 counts}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r "knitr_options", include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE,
+    comment = "#>"
+)
+## Track time spent on making the vignette
+startTime <- Sys.time()
+```
+
+# Overview
+
+The gene and exon counts in `r Biocpkg('recount3')` [@recount3paper] are not read counts: they are raw base-pair coverage counts, which are stored in the `raw_counts` assay. Before you use them in a downstream analysis, you need to transform them. This guide explains what the raw counts are, and how to transform them into read counts, scaled counts, RPKM, or TPM values.
+
+If you are new to `r Biocpkg('recount3')`, start with the [quick start guide](recount3-quickstart.html), which explains how to find a project and create a `RangedSummarizedExperiment` (RSE) object with `create_rse()`.
+
+```{r "load_packages", message = FALSE}
+library("recount3")
+```
+
+In this guide we use the gene counts of the SRP009615 project, which has 12 single-end samples.
+
+```{r "create_rse"}
+## Create a RSE object at the gene level for SRP009615
+human_projects <- available_projects()
+proj_info <- subset(
+    human_projects,
+    project == "SRP009615" & project_type == "data_sources"
+)
+rse_gene <- create_rse(proj_info)
+assayNames(rse_gene)
+```
+
+# Raw base-pair coverage counts
+
+The raw count of a gene in a sample is the sum of the base-pair coverage across the exonic bases of the gene. In other words, each read adds to the raw count the number of its bases that overlap the exons of the gene, so a 100 base-pair read that is fully within an exon adds 100, instead of 1. These are the same type of counts that `r Biocpkg('recount')` provides for `recount2` [@recount2paper], and the `r Biocpkg('recountWorkflow')` explains them with illustrative figures [@recount2workflow]. Figure \@ref(fig:coverage-counts) shows how the coverage of the reads is used to compute the gene and exon counts.
+
+```{r "fig_caption", echo = FALSE}
+fig_caption <- paste(
+    "Overview of the data available in recount2 and recount3. Reads (pink",
+    "boxes) aligned to the reference genome can be used to compute a",
+    "base-pair coverage curve and identify exon-exon junctions (split",
+    "reads). Gene and exon count matrices are generated using annotation",
+    "information providing the gene (green boxes) and exon (blue boxes)",
+    "coordinates together with the base-level coverage curve. The reads",
+    "spanning exon-exon junctions (jx) are used to compute a third count",
+    "matrix that might include unannotated junctions (jx 3 and 4). DOI:",
+    "<https://doi.org/10.12688/f1000research.12223.1>."
+)
+```
+
+```{r "coverage-counts", fig.cap = fig_caption, echo = FALSE}
+#| out.width: "100%"
+#| fig.align: "center"
+knitr::include_graphics(paste0(
+    "https://raw.githubusercontent.com/LieberInstitute/recountWorkflow/",
+    "master/vignettes/Figure1.png"
+))
+```
+
+As a result, the raw counts depend on the length of the reads, and not only on the number of reads. For example, these are the raw counts of the GAPDH gene in the first samples of SRP009615.
+
+```{r "raw_counts"}
+## Find GAPDH
+gapdh <- which(rowData(rse_gene)$gene_name == "GAPDH")
+assay(rse_gene, "raw_counts")[gapdh, 1:4]
+```
+
+The sample metadata has the information needed to transform the raw counts, like the average length of the mapped reads and the total coverage of each sample, which is the area under the coverage (AUC) curve.
+
+```{r "qc_columns"}
+qc <- data.frame(
+    sequenced_read_length = rse_gene$recount_seq_qc.avg_len,
+    mapped_read_length = rse_gene$recount_qc.star.average_mapped_length,
+    mapped_reads = rse_gene$recount_qc.star.all_mapped_reads,
+    auc = rse_gene$recount_qc.bc_auc.all_reads_all_bases
+)
+head(qc, 4)
+```
+
+Don't use the raw counts in methods that expect read counts, like `r Biocpkg('DESeq2')`, `r Biocpkg('edgeR')`, or `r Biocpkg('limma')` with `voom()`: these methods would treat each base as a read.
+
+# Read counts
+
+`compute_read_counts()` divides the raw counts by the average mapped read length of each sample, which gives an estimate of the number of reads of each gene. For paired-end samples, the average mapped length is the length of both reads of a pair, so `compute_read_counts()` estimates the number of read pairs (fragments). You can check which samples are paired-end with `is_paired_end()`.
+
+```{r "read_counts"}
+## Are the samples paired-end?
+table(is_paired_end(rse_gene))
+
+## Estimate the read counts
+read_counts <- compute_read_counts(rse_gene)
+read_counts[gapdh, 1:4]
+
+## Number of reads assigned to genes, in millions
+head(colSums(read_counts) / 1e6, 4)
+```
+
+The read counts keep the sequencing depth of each sample, so their totals are different across samples, and they are lower than the number of mapped reads, as not all reads overlap genes.
+
+# Scaled counts
+
+`transform_counts()` scales the raw counts using the AUC of each sample, such that each sample has the same total coverage: the coverage of 40 million reads (`targetSize = 4e7`). The result is in units of reads, like the read counts above, but scaled to the same library size, and rounded by default. This is the same as `recount::scale_counts()` from `r Biocpkg('recount')` for `recount2`. We recommend to store them in the `counts` assay, which is the one used by default by many downstream packages.
+
+```{r "transform_counts"}
+## Scale the raw counts by the AUC
+assay(rse_gene, "counts") <- transform_counts(rse_gene)
+assay(rse_gene, "counts")[gapdh, 1:4]
+
+## Number of scaled reads assigned to genes, in millions
+colSums(assay(rse_gene, "counts")) / 1e6
+```
+
+The total of the scaled counts of a sample is 40 million times the fraction of its coverage that is in genes, so it varies across samples. For example, the last two samples of SRP009615 have a lower fraction of their coverage in genes than the other samples.
+
+```{r "fraction_in_genes"}
+## Fraction of the coverage that is in genes
+round(colSums(assay(rse_gene, "raw_counts")) / qc$auc, 2)
+```
+
+`transform_counts()` passes its arguments to `compute_scale_factors()`, which computes the scaling factor of each sample. Check `?compute_scale_factors` for the details, such as how to change the target library size or how to scale by the number of mapped reads instead of the AUC.
+
+```{r "scale_factors"}
+head(compute_scale_factors(rse_gene, by = "auc"), 4)
+```
+
+## Choosing between read counts and scaled counts
+
+Both `compute_read_counts()` and `transform_counts()` take into account the read length of each sample, which is important when you combine samples with different read lengths, like samples from different projects. Their difference is that the scaled counts have the same total coverage for all samples, while the read counts keep the sequencing depth of each sample. Methods like `r Biocpkg('DESeq2')`, `r Biocpkg('edgeR')`, and `r Biocpkg('limma')` with `voom()` compute their own normalization factors, so they can use either of them. The `r Biocpkg('recount3')` and `r Biocpkg('recount')` documentation use `transform_counts()`.
+
+```{r "compare_counts"}
+## Scaled counts versus read counts of GAPDH
+plot(
+    read_counts[gapdh, ],
+    assay(rse_gene, "counts")[gapdh, ],
+    xlab = "Read counts",
+    ylab = "Scaled counts",
+    main = "GAPDH in SRP009615"
+)
+```
+
+# RPKM and TPM
+
+To compare the expression of different genes in the same sample, you need to take into account the length of the genes. With the `counts` assay from `transform_counts()`, you can compute RPKM values with `recount::getRPKM()` and TPM values with `recount::getTPM()` from `r Biocpkg('recount')`. Both use the length of each gene or exon in the `bp_length` column of `rowData()`, which is the number of exonic bases of the gene.
+
+```{r "tpm", message = FALSE}
+## Gene lengths
+head(rowData(rse_gene)$bp_length)
+
+## Compute RPKMs and TPMs using the counts assay and rowData(rse)$bp_length
+assay(rse_gene, "RPKM") <- recount::getRPKM(rse_gene)
+assay(rse_gene, "TPM") <- recount::getTPM(rse_gene)
+
+## The TPMs add up to 1 million for each sample
+colSums(assay(rse_gene, "TPM")) / 1e6
+```
+
+The `bp_length` column is available since `r Biocpkg('recount3')` version 1.3.3 (Bioconductor 3.14). Older versions named it `score`, which made `recount::getTPM()` fail with the error `subscript contains invalid names` ([#30](https://github.com/LieberInstitute/recount3/issues/30)).
+
+# Exon and exon-exon junction counts
+
+The exon counts from `create_rse(type = "exon")` are also raw base-pair coverage counts, so you can transform them the same way as the gene counts. The exon-exon junction counts from `create_rse(type = "jxn")` are different: they are the number of reads that span each junction, so they are already read counts, and they are stored in the `counts` assay. Check the [advanced guide](recount3-advanced.html) for more about the exon and exon-exon junction data.
+
+# Next steps
+
+With the `counts` assay, you can use your RSE object with downstream packages such as `r Biocpkg('DESeq2')`, `r Biocpkg('edgeR')`, and `r Biocpkg('limma')`. To combine samples from different projects, check the [GTEx guide](recount3-gtex.html), which combines GTEx and TCGA samples.
+
+# Reproducibility
+
+Date the vignette was generated.
+
+```{r "reproduce1", echo = FALSE}
+## Date the vignette was generated
+Sys.time()
+```
+
+Wallclock time spent generating the vignette.
+
+```{r "reproduce2", echo = FALSE}
+## Processing time in seconds
+totalTime <- diff(c(startTime, Sys.time()))
+round(totalTime, digits = 3)
+```
+
+`R` session information.
+
+```{r "reproduce3", echo = FALSE}
+## Session info
+options(width = 120)
+sessioninfo::session_info()
+```
+
+# References

@@ -201,7 +201,7 @@ dim(rse_combined)
 table(rse_combined$source, rse_combined$tissue)
 ```
 
-The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts, so we transform them into read counts with `transform_counts()`, which takes into account the different read lengths of the samples. Check the _Counts_ section of the [quick start guide](recount3-quickstart.html) for the details.
+The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts, so we transform them into read counts with `transform_counts()`, which takes into account the different read lengths of the samples. Check the [counts guide](recount3-counts.html) for the details.
 
 ```{r "transform"}
 assay(rse_combined, "counts") <- transform_counts(rse_combined)
@@ -240,7 +240,7 @@ In this example, the first principal component separates the TCGA tumor samples 
 
 # Next steps
 
-Check the [quick start guide](recount3-quickstart.html) for the other types of `r Biocpkg('recount3')` data, such as the exon and exon-exon junction counts. For the TCGA projects, the [TCGA guide](recount3-tcga.html) explains their metadata and how to match the samples to the current data at the NCI Genomic Data Commons.
+Check the [advanced guide](recount3-advanced.html) for the other types of `r Biocpkg('recount3')` data, such as the exon and exon-exon junction counts. For the TCGA projects, the [TCGA guide](recount3-tcga.html) explains their metadata and how to match the samples to the current data at the NCI Genomic Data Commons.
 
 # Reproducibility
 
