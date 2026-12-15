@@ -1,3 +1,26 @@
+# recount3 1.24.20
+
+DOCUMENTATION
+
+* All the vignettes now load the recount3 Google tag (GTM-KKHG2J3Q, which
+sends the data to the recount3 GA4 property), like the pkgdown website
+already did, so the visits to the vignettes at the Bioconductor website are
+also counted. The tag is in `vignettes/google-analytics.html`, and it's not
+loaded when you open a vignette from your computer. The pkgdown website keeps
+using the tag from `_pkgdown.yml`, so its pages load it only once.
+* The quick start guide now shows the map of the visitors to the recount3
+websites by country, like the README.
+* Replaced the figure cross-references in the quick start and counts guides,
+which the pkgdown website showed as `@ref(fig:...)` text.
+* Updated the version in the README citation, which was 1.25.15.
+* The quick start guide now uses the same pandoc citations as the other
+vignettes, with the R package citations from `knitr::write_bib()`, instead of
+`knitcitations`. The Windows GitHub Actions build failed with "reached
+elapsed time limit" while `knitcitations::bibliography()` printed the
+references, because `RefManageR:::cleanupLatex()` sets a 0.5 second elapsed
+time limit that can still be active after the call that needed it.
+`knitcitations` and `RefManageR` are no longer suggested.
+
 # recount3 1.24.19
 
 DOCUMENTATION

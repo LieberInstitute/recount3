@@ -1,6 +1,6 @@
 Package: recount3
 Title: Explore and download data from the recount3 project
-Version: 1.24.19
+Version: 1.24.20
 Date: 2026-12-15
 Authors@R: 
     c(
@@ -26,10 +26,8 @@ biocViews: Coverage, DifferentialExpression, GeneExpression, RNASeq, Sequencing,
 Suggests: 
     BiocStyle,
     covr,
-    knitcitations,
     knitr,
     lobstr,
-    RefManageR,
     rmarkdown,
     testthat,
     recount

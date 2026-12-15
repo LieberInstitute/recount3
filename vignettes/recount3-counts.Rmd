@@ -13,6 +13,8 @@ output:
     toc_float: true
     toc_depth: 2
     code_folding: show
+    includes:
+      in_header: google-analytics.html
 date: "`r doc_date()`"
 package: "`r pkg_ver('recount3')`"
 bibliography: recount3.bib
@@ -56,7 +58,7 @@ assayNames(rse_gene)
 
 # Raw base-pair coverage counts
 
-The raw count of a gene in a sample is the sum of the base-pair coverage across the exonic bases of the gene. In other words, each read adds to the raw count the number of its bases that overlap the exons of the gene, so a 100 base-pair read that is fully within an exon adds 100, instead of 1. These are the same type of counts that `r Biocpkg('recount')` provides for `recount2` [@recount2paper], and the `r Biocpkg('recountWorkflow')` explains them with illustrative figures [@recount2workflow]. Figure \@ref(fig:coverage-counts) shows how the coverage of the reads is used to compute the gene and exon counts.
+The raw count of a gene in a sample is the sum of the base-pair coverage across the exonic bases of the gene. In other words, each read adds to the raw count the number of its bases that overlap the exons of the gene, so a 100 base-pair read that is fully within an exon adds 100, instead of 1. These are the same type of counts that `r Biocpkg('recount')` provides for `recount2` [@recount2paper], and the `r Biocpkg('recountWorkflow')` explains them with illustrative figures [@recount2workflow]. The figure below shows how the coverage of the reads is used to compute the gene and exon counts.
 
 ```{r "fig_caption", echo = FALSE}
 fig_caption <- paste(

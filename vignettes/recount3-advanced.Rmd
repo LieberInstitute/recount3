@@ -13,6 +13,8 @@ output:
     toc_float: true
     toc_depth: 2
     code_folding: show
+    includes:
+      in_header: google-analytics.html
 date: "`r doc_date()`"
 package: "`r pkg_ver('recount3')`"
 bibliography: recount3.bib

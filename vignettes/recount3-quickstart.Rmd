@@ -13,8 +13,13 @@ output:
     toc_float: true
     toc_depth: 2
     code_folding: show
+    includes:
+      in_header: google-analytics.html
 date: "`r doc_date()`"
 package: "`r pkg_ver('recount3')`"
+bibliography:
+  - recount3.bib
+  - "`r file.path(normalizePath(tempdir(), winslash = '/'), 'recount3-quickstart-packages.bib')`"
 vignette: >
   %\VignetteIndexEntry{recount3 quick start guide}
   %\VignetteEngine{knitr::rmarkdown}
@@ -28,68 +33,41 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r vignetteSetup, echo=FALSE, message=FALSE, warning = FALSE}
+```{r vignetteSetup, echo = FALSE, message = FALSE, warning = FALSE}
 ## Track time spent on making the vignette
 startTime <- Sys.time()
 
-## Bib setup
-library("knitcitations")
-
-## Load knitcitations with a clean bibliography
-cleanbib()
-cite_options(hyperlink = "to.doc", citation_format = "text", style = "html")
-# Note links won't show for now due to the following issue
-# https://github.com/cboettig/knitcitations/issues/63
-
-## Write bibliography information
-bib <- c(
-    R = citation(),
-    bioconductor2015 = RefManageR::BibEntry(
-        bibtype = "Article",
-        key = "bioconductor2015",
-        author = "Wolfgang Huber and Vincent J Carey and Robert Gentleman and Simon Anders and Marc Carlson and Benilton S Carvalho and Hector Corrada Bravo and Sean Davis and Laurent Gatto and Thomas Girke and Raphael Gottardo and Florian Hahne and Kasper D Hansen and Rafael A Irizarry and Michael Lawrence and Michael I Love and James MacDonald and Valerie Obenchain and Andrzej K Oles and Hervé Pagès and Alejandro Reyes and Paul Shannon and Gordon K Smyth and Dan Tenenbaum and Levi Waldron and Martin Morgan",
-        title = "Orchestrating high-throughput genomic analysis with Bioconductor",
-        year = 2015, doi = "10.1038/nmeth.3252",
-        journal = "Nature Methods",
-        journaltitle = "Nat Methods"
+## Write the citations of the R packages used in this vignette to the
+## second bibliography file listed in the YAML header
+knitr::write_bib(
+    c(
+        "base",
+        "BiocFileCache",
+        "BiocStyle",
+        "covr",
+        "data.table",
+        "GenomicRanges",
+        "httr",
+        "knitr",
+        "lobstr",
+        "Matrix",
+        "recount3",
+        "rmarkdown",
+        "rtracklayer",
+        "R.utils",
+        "S4Vectors",
+        "sessioninfo",
+        "SummarizedExperiment",
+        "testthat"
     ),
-    BiocFileCache = citation("BiocFileCache")[1],
-    BiocStyle = citation("BiocStyle")[1],
-    covr = citation("covr")[1],
-    data.table = citation("data.table")[1],
-    GenomicRanges = citation("GenomicRanges")[1],
-    httr = citation("httr")[1],
-    knitcitations = citation("knitcitations")[1],
-    knitr = citation("knitr")[3],
-    lobstr = citation("lobstr")[1],
-    Matrix = citation("Matrix")[1],
-    recount1paper = citation("recount")[5],
-    recount2fantom = citation("recount")[7],
-    recount2paper = citation("recount")[1],
-    recount2workflow = citation("recount")[2],
-    recount3 = citation("recount3")[1],
-    recount3paper = citation("recount3")[2],
-    recountbrain = citation("recount")[6],
-    RefManageR = citation("RefManageR")[1],
-    R.utils = citation("R.utils")[1],
-    rmarkdown = citation("rmarkdown")[1],
-    rtracklayer = citation("rtracklayer")[1],
-    S4Vectors = citation("S4Vectors")[1],
-    sessioninfo = citation("sessioninfo")[1],
-    SummarizedExperiment = RefManageR::BibEntry(
-        bibtype = "manual",
-        key = "SummarizedExperiment",
-        author = "Martin Morgan and Valerie Obenchain and Jim Hester and Hervé Pagès",
-        title = "SummarizedExperiment: SummarizedExperiment container",
-        year = 2019, doi = "10.18129/B9.bioc.SummarizedExperiment"
-    ),
-    testthat = citation("testthat")[1]
+    file = file.path(
+        normalizePath(tempdir(), winslash = "/"),
+        "recount3-quickstart-packages.bib"
+    )
 )
-
-write.bibtex(bib, file = "quickstartRef.bib")
 ```
 
-<a href="https://lieberinstitute.github.io/recount3-docs"><img src="https://raw.githubusercontent.com/LieberInstitute/recount3/master/man/figures/logo.png" align="center" width="600"></a>
+<a href="https://lieberinstitute.github.io/recount3-docs"><img src="https://raw.githubusercontent.com/LieberInstitute/recount3/master/man/figures/logo.png" alt="recount3 logo" align="center" width="600"></a>
 
 # Overview
 
@@ -134,7 +112,7 @@ BiocManager::install("LieberInstitute/recount3")
 * `r Biocpkg('DESeq2')` and `r Biocpkg("limma")` packages for performing differential expression analysis with the _RangedSummarizedExperiment_ objects,
 * `r Biocpkg('DEFormats')` package for switching the objects to those used by other differential expression packages such as `r Biocpkg('edgeR')`,
 * `r Biocpkg('derfinder')` package for performing annotation-agnostic differential expression analysis.
-* `r Biocpkg('recount')` package which provided an R/Bioconductor interface to the data in the `recount2` project `r citep(list(bib[["recount2paper"]], bib[["recount2workflow"]]))`.
+* `r Biocpkg('recount')` package which provided an R/Bioconductor interface to the data in the `recount2` project [@recount2paper; @recount2workflow].
 
 If you are asking yourself the question "Where do I start using Bioconductor?" you might be interested in [this blog post](http://lcolladotor.github.io/2014/10/16/startbioc/#.VkOKbq6rRuU).
 
@@ -153,7 +131,7 @@ citation("recount3")
 
 # Quick start
 
-After installing `r Biocpkg('recount3')` `r citep(bib[['recount3paper']])`, we need to load the package, which will automatically load the required dependencies.
+After installing `r Biocpkg('recount3')` [@recount3paper], we need to load the package, which will automatically load the required dependencies.
 
 ```{r 'start', message=FALSE}
 ## Load recount3 R package
@@ -199,14 +177,14 @@ Now you are ready to continue with downstream analysis software.
 
 # Users guide
 
-`r Biocpkg('recount3')` `r citep(bib[['recount3paper']])` provides an interface for downloading the [recount3 raw files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html) and building Bioconductor-friendly R objects `r citep(list(bib[["bioconductor2015"]], bib[["SummarizedExperiment"]]))` that can be used with many downstream packages. To achieve this, the raw data is organized by **study** from a specific **data source**. That same study can be a part of one or more **collections**, which is a manually curated set of studies with collection-specific sample metadata (see the [Data source vs collection](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html#data-source-vs-collection) for details). To get started with `r Biocpkg('recount3')`, you will need to identify the ID for the study of interest from either **human** or **mouse** for a particular **annotation** of interest. Once you have identified study, data source or collection, and annotation, `r Biocpkg('recount3')` can be used to build a `RangedSummarizedExperiment` object `r citep(bib[["SummarizedExperiment"]])` for either **gene**, **exon** or **exon-exon junction** expression feature data. Furthermore, `r Biocpkg('recount3')` provides access to the coverage BigWig files that can be quantified for custom set of genomic regions using `r Biocpkg('megadepth')`. Furthermore, `r Biocpkg('snapcount')` allows fast-queries for custom exon-exon junctions and other custom input.
+`r Biocpkg('recount3')` [@recount3paper] provides an interface for downloading the [recount3 raw files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html) and building Bioconductor-friendly R objects [@bioconductor2015; @R-SummarizedExperiment] that can be used with many downstream packages. To achieve this, the raw data is organized by **study** from a specific **data source**. That same study can be a part of one or more **collections**, which is a manually curated set of studies with collection-specific sample metadata (see the [Data source vs collection](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html#data-source-vs-collection) for details). To get started with `r Biocpkg('recount3')`, you will need to identify the ID for the study of interest from either **human** or **mouse** for a particular **annotation** of interest. Once you have identified study, data source or collection, and annotation, `r Biocpkg('recount3')` can be used to build a `RangedSummarizedExperiment` object [@R-SummarizedExperiment] for either **gene**, **exon** or **exon-exon junction** expression feature data. Furthermore, `r Biocpkg('recount3')` provides access to the coverage BigWig files that can be quantified for custom set of genomic regions using `r Biocpkg('megadepth')`. Furthermore, `r Biocpkg('snapcount')` allows fast-queries for custom exon-exon junctions and other custom input.
 
 ## Available data
 
-`r Biocpkg('recount3')` provides access to most of the [`recount3` raw files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html) in a form that is R/Bioconductor-friendly. As a summary of the data provided by the `recount3` project (Figure \@ref(fig:recountWorkflowFig1)), the main data files provided are:
+`r Biocpkg('recount3')` provides access to most of the [`recount3` raw files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html) in a form that is R/Bioconductor-friendly. As a summary of the data provided by the `recount3` project (see the figure below), the main data files provided are:
 
 * **metadata**: information about the samples in `recount3`, which can come from sources such as the [Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra) as well as `recount3` [quality metrics](https://LieberInstitute.github.io/recount3-docs/docs/quality-check-fields.html).
-* **gene**: RNA expression data quantified at the gene annotation level. This information is provided for multiple annotations that are organism-specific. Similar to the `recount2` project, the `recount3` project provides counts at the base-pair coverage level `r citep(bib[["recount2workflow"]])`.
+* **gene**: RNA expression data quantified at the gene annotation level. This information is provided for multiple annotations that are organism-specific. Similar to the `recount2` project, the `recount3` project provides counts at the base-pair coverage level [@recount2workflow].
 * **exon**: RNA expression data quantified at the exon annotation level. The data is also annotation-specific and the counts are also at the base-pair coverage level.
 * **exon-exon junctions**: RNA expression data quantified at the exon-exon junction level. This data is annotation-agnostic (it does not depend on the annotation) and is variable across each study because different sets of exon-exon junctions are measured in each study.
 * **bigWig**: RNA expression data in raw format at the base-pair coverage resolution. This raw data when coupled with a given annotation can be used to generate gene and exon level counts using software such as `r Biocpkg("megadepth")`. It enables exploring the RNA expression landscape in an annotation-agnostic way.
@@ -218,9 +196,9 @@ knitr::include_graphics("https://raw.githubusercontent.com/LieberInstitute/recou
 
 ## Terminology
 
-Here we describe some of the common terminology and acronyms used throughout the rest of the documentation. `r Biocpkg('recount3')` enables creating `RangedSummarizedExperiment` objects that contain expression quantitative data (Figure \@ref(fig:recountWorkflowFig2)). As a quick overview, some of the main terms are:
+Here we describe some of the common terminology and acronyms used throughout the rest of the documentation. `r Biocpkg('recount3')` enables creating `RangedSummarizedExperiment` objects that contain expression quantitative data (see the figure below). As a quick overview, some of the main terms are:
 
-* **rse**: a `RangedSummarizedExperiment` object from `r Biocpkg("SummarizedExperiment")` `r citep(bib[["SummarizedExperiment"]])` that contains:
+* **rse**: a `RangedSummarizedExperiment` object from `r Biocpkg("SummarizedExperiment")` [@R-SummarizedExperiment] that contains:
   * **counts**: a matrix with the expression feature data (either: gene, exon, or exon-exon junctions) and that can be accessed using `assays(counts)`.
   * **metadata**: a table with information about the samples and quality metrics that can be accessed using `colData(rse)`.
   * **annotation**: a table-like object with information about the expression features which can be annotation-specific (gene and exons) or annotation-agnostic (exon-exon junctions). This information can be accessed using `rowRanges(rse)`.
@@ -235,10 +213,10 @@ knitr::include_graphics("https://raw.githubusercontent.com/LieberInstitute/recou
 * **project**: the project ID, which is typically the same ID that is used externally to identify that project in databases like the [Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra) ^[GTEx and TCGA are broken up by tissue as described in the [GTEx guide](recount3-gtex.html) and the [TCGA guide](recount3-tcga.html).]
 * **project_home**: the location for where the project is located at in the main `recount3` data host: IDIES SciServer. We have two types of project homes:
   * **data_source**: this identifies where the raw data was downloaded from for creating `recount3`.
-  * **collection**: this identifies a human-curated set of projects or samples. The main difference compared to a *data_source* is that a *collection* has collection-specific metadata. For example, someone might have created a table of information about samples in several projects by reading the papers describing these studies as in `recount-brain` `r citep(bib[["recountbrain"]])`.
+  * **collection**: this identifies a human-curated set of projects or samples. The main difference compared to a *data_source* is that a *collection* has collection-specific metadata. For example, someone might have created a table of information about samples in several projects by reading the papers describing these studies as in `recount-brain` [@recountbrain].
 * **organism**: the reference organism (species) for the RNA-seq data, which is either _human_ (hg38), _mouse_ (mm10), _rat_ (mRatBN7.2, also known as rn7), _pig_ (Sscrofa11.1, also known as susScr11), or _rabbit_ (OryCun2.0, also known as oryCun2). Data for rat, pig, and rabbit was added in 2026 and is available for a few projects per organism.
 
-Since the original `recount3` release, data from new projects was added to the data sources described in the `recount3` paper `r citep(bib[['recount3paper']])` (`sra`, `gtex`, and `tcga`), and new human data sources were added: `ANSWER_ALS`, `TARGET_ALS`, `ega`, and `LIBD`. You can find which ones are available with `project_homes()`.
+Since the original `recount3` release, data from new projects was added to the data sources described in the `recount3` paper [@recount3paper] (`sra`, `gtex`, and `tcga`), and new human data sources were added: `ANSWER_ALS`, `TARGET_ALS`, `ega`, and `LIBD`. You can find which ones are available with `project_homes()`.
 
 ```{r "project_homes"}
 project_homes("human")
@@ -246,7 +224,7 @@ project_homes("human")
 
 Many of the [`recount3` raw files](https://LieberInstitute.github.io/recount3-docs/docs/raw-files.html) include three columns that are used to identify each sample and that allow merging the data across these files. Those are:
 
-* **rail_id**: an internal ID used by the `recount` team. The name stems from `Rail-RNA` which was the aligner used for generated the data in `recount2` `r citep(bib[["recount2paper"]])`.
+* **rail_id**: an internal ID used by the `recount` team. The name stems from `Rail-RNA` which was the aligner used for generated the data in `recount2` [@recount2paper].
 * **external_id**: the external ID for the samle, such as the [Sequence Read Archive](https://www.ncbi.nlm.nih.gov/sra) `run` ID.
 * **study**: the **project** ID.
 
@@ -285,7 +263,7 @@ project_info[, c("project", "organism", "project_home")]
 
 ## Build a RSE
 
-Once you have chosen a project, you can now build a `RangedSummarizedExperiment` object `r citep(list(bib[["bioconductor2015"]], bib[["SummarizedExperiment"]]))`. To do so, we recommend using the `create_rse()` function as shown below for GENCODE v26 (the default annotation for human files). Check the [advanced guide](recount3-advanced.html) for the other annotations that are available, and how to choose them with `annotation_options()`. `create_rse()` internally uses several other `r Biocpkg('recount3')` functions for locating the necessary raw files, downloading them, reading them, and building the `RangedSummarizedExperiment` (RSE) object. `create_rse()` shows several status message updates that you can silence with `suppressMessages(create_rse())` if you want to.
+Once you have chosen a project, you can now build a `RangedSummarizedExperiment` object [@bioconductor2015; @R-SummarizedExperiment]. To do so, we recommend using the `create_rse()` function as shown below for GENCODE v26 (the default annotation for human files). Check the [advanced guide](recount3-advanced.html) for the other annotations that are available, and how to choose them with `annotation_options()`. `create_rse()` internally uses several other `r Biocpkg('recount3')` functions for locating the necessary raw files, downloading them, reading them, and building the `RangedSummarizedExperiment` (RSE) object. `create_rse()` shows several status message updates that you can silence with `suppressMessages(create_rse())` if you want to.
 
 ```{r "rse_gencode_v26"}
 ## Create a RSE object at the gene level
@@ -407,13 +385,19 @@ The `ReCount` family involves the following teams:
 
 ## Project history
 
-To clarify the relationship between the R/Bioconductor packages and the phases of `ReCount` `r citep(bib[["recount1paper"]])` please check the table below:
+To clarify the relationship between the R/Bioconductor packages and the phases of `ReCount` [@recount1paper] please check the table below:
 
 | Year | Phase | Main references | R/Bioconductor |
 | --- | --- | --- | --- |
 | 2011 | [`ReCount`](http://bowtie-bio.sourceforge.net/recount/) | DOI: [10.1186/1471-2105-12-449](https://doi.org/10.1186/1471-2105-12-449) | none |
 | 2017 | [`recount2`](https://jhubiostatistics.shinyapps.io/recount/) | DOI: [10.1038/nbt.3838](https://doi.org/10.1038/nbt.3838) [10.12688/f1000research.12223.1](https://doi.org/10.12688/f1000research.12223.1) | `r Biocpkg('recount')` |
 | 2021 | [`recount3`](https://LieberInstitute.github.io/recount3-docs) | DOI: [10.1186/s13059-021-02533-6](https://doi.org/10.1186/s13059-021-02533-6) | `r Biocpkg('recount3')` |
+
+## Where our visitors come from
+
+The number of visitors to the `recount3` websites ([rna.recount.bio](https://rna.recount.bio/), its documentation, the [study explorer](https://jhubiostatistics.shinyapps.io/recount3-study-explorer/), and the [documentation website](https://research.libd.org/recount3/) and vignettes of this package) by country, from Google Analytics. We started collecting this information in December 2026. You can also open the [full report](https://datastudio.google.com/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d).
+
+<iframe data-external="1" src="https://datastudio.google.com/embed/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d/page/oJUFG" title="Visitors to the recount3 websites by country" loading="lazy" style="width: 100%; aspect-ratio: 1000 / 450; border: 0;" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
 
 ## Other related tools
 
@@ -432,28 +416,26 @@ P.S. An [alternative version of this vignette is available](https://LieberInstit
 
 # Reproducibility
 
-The `r Biocpkg('recount3')` package `r citep(bib[['recount3']])` was made possible thanks to:
+The `r Biocpkg('recount3')` package [@R-recount3] was made possible thanks to:
 
-* R `r citep(bib[['R']])`
-* `r Biocpkg('BiocFileCache')` `r citep(bib[['BiocFileCache']])`
-* `r Biocpkg('BiocStyle')` `r citep(bib[['BiocStyle']])`
+* R [@R-base]
+* `r Biocpkg('BiocFileCache')` [@R-BiocFileCache]
+* `r Biocpkg('BiocStyle')` [@R-BiocStyle]
 * `r Biocpkg("biocthis")`
-* `r CRANpkg('covr')` `r citep(bib[['covr']])`
-* `r CRANpkg('data.table')` `r citep(bib[['data.table']])`
-* `r Biocpkg('GenomicRanges')` `r citep(bib[['GenomicRanges']])`
-* `r CRANpkg('httr')` `r citep(bib[['httr']])`
-* `r CRANpkg('knitcitations')` `r citep(bib[['knitcitations']])`
-* `r CRANpkg('knitr')` `r citep(bib[['knitr']])`
-* `r CRANpkg('lobstr')` `r citep(bib[['lobstr']])`
-* `r CRANpkg('Matrix')` `r citep(bib[['Matrix']])`
-* `r CRANpkg('R.utils')` `r citep(bib[['R.utils']])`
-* `r CRANpkg('RefManageR')` `r citep(bib[['RefManageR']])`
-* `r CRANpkg('rmarkdown')` `r citep(bib[['rmarkdown']])`
-* `r Biocpkg('rtracklayer')` `r citep(bib[['rtracklayer']])`
-* `r Biocpkg('S4Vectors')` `r citep(bib[['S4Vectors']])`
-* `r CRANpkg('sessioninfo')` `r citep(bib[['sessioninfo']])`
-* `r Biocpkg('SummarizedExperiment')` `r citep(bib[['SummarizedExperiment']])`
-* `r CRANpkg('testthat')` `r citep(bib[['testthat']])`
+* `r CRANpkg('covr')` [@R-covr]
+* `r CRANpkg('data.table')` [@R-data.table]
+* `r Biocpkg('GenomicRanges')` [@R-GenomicRanges]
+* `r CRANpkg('httr')` [@R-httr]
+* `r CRANpkg('knitr')` [@R-knitr]
+* `r CRANpkg('lobstr')` [@R-lobstr]
+* `r CRANpkg('Matrix')` [@R-Matrix]
+* `r CRANpkg('R.utils')` [@R-R.utils]
+* `r CRANpkg('rmarkdown')` [@R-rmarkdown]
+* `r Biocpkg('rtracklayer')` [@R-rtracklayer]
+* `r Biocpkg('S4Vectors')` [@R-S4Vectors]
+* `r CRANpkg('sessioninfo')` [@R-sessioninfo]
+* `r Biocpkg('SummarizedExperiment')` [@R-SummarizedExperiment]
+* `r CRANpkg('testthat')` [@R-testthat]
 
 Code for creating the vignette
 
@@ -467,10 +449,6 @@ library("knitr")
 knit("recount3-quickstart.Rmd", tangle = TRUE)
 ```
 
-```{r createVignette2}
-## Clean up
-file.remove("quickstartRef.bib")
-```
 
 Date the vignette was generated.
 
@@ -500,13 +478,7 @@ session_info()
 
 # Bibliography
 
-This vignette was generated using `r Biocpkg('BiocStyle')` `r citep(bib[['BiocStyle']])`
-with `r CRANpkg('knitr')` `r citep(bib[['knitr']])` and `r CRANpkg('rmarkdown')` `r citep(bib[['rmarkdown']])` running behind the scenes.
+This vignette was generated using `r Biocpkg('BiocStyle')` [@R-BiocStyle]
+with `r CRANpkg('knitr')` [@R-knitr] and `r CRANpkg('rmarkdown')` [@R-rmarkdown] running behind the scenes.
 
-Citations made with `r CRANpkg('knitcitations')` `r citep(bib[['knitcitations']])`.
-
-```{r vignetteBiblio, results = 'asis', echo = FALSE, warning = FALSE, message = FALSE}
-## Print bibliography
-bibliography()
-```
 
