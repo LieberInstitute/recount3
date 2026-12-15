@@ -404,6 +404,31 @@ rse_gene_SRP009615_expanded <-
 colData(rse_gene_SRP009615_expanded)[, ncol(colData(rse_gene_SRP009615)):ncol(colData(rse_gene_SRP009615_expanded))]
 ```
 
+### Current GDC data for TCGA samples
+
+The TCGA data in `r Biocpkg('recount3')` was processed from the files that were available at the NCI [Genomic Data Commons](https://gdc.cancer.gov/) (GDC) in 2019, and its `tcga.*` metadata columns are from that time. Since then, the GDC has re-processed the TCGA RNA-seq data, so the file identifiers (UUIDs) that `r Biocpkg('recount3')` uses as `external_id` for TCGA samples no longer exist at the GDC, and some GDC fields have been renamed, such as `demographic.gender`, which is now `demographic.sex_at_birth`. As a result, you can't match the `r Biocpkg('recount3')` TCGA samples to the current GDC data, such as its clinical data, by their UUIDs.
+
+The TCGA barcodes don't change, so `expand_tcga_gdc()` uses them with the [GDC API](https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/) to add the current GDC file and case identifiers to the `colData()` of a TCGA RSE object, as well as case information such as clinical data. Below we use the TCGA cholangiocarcinoma (CHOL) project, which has 45 samples. Check `?expand_tcga_gdc` for the details, such as how to choose the GDC `fields` to add.
+
+```{r "expand_tcga_gdc"}
+## Create a RSE object for the TCGA CHOL project
+proj_info_CHOL <- subset(
+    human_projects,
+    project == "CHOL" & file_source == "tcga" & project_type == "data_sources"
+)
+rse_gene_CHOL <- create_rse(proj_info_CHOL)
+
+## Add the current GDC information, matched by TCGA barcode
+rse_gene_CHOL <- expand_tcga_gdc(rse_gene_CHOL)
+
+## The new columns start with gdc_current
+gdc_cols <- grep("^gdc_current", colnames(colData(rse_gene_CHOL)), value = TRUE)
+head(colData(rse_gene_CHOL)[, c("tcga.tcga_barcode", gdc_cols)])
+
+## The GDC data release that was used
+metadata(rse_gene_CHOL)$gdc_current$data_release
+```
+
 
 
 ## Counts

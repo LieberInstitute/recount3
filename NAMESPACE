@@ -11,6 +11,7 @@ export(create_hub)
 export(create_rse)
 export(create_rse_manual)
 export(expand_sra_attributes)
+export(expand_tcga_gdc)
 export(file_retrieve)
 export(is_paired_end)
 export(locate_url)
@@ -45,6 +46,14 @@ importFrom(SummarizedExperiment,
   colData
 )
 importFrom(data.table,fread)
+importFrom(httr,
+  GET,
+  POST
+)
+importFrom(jsonlite,
+  fromJSON,
+  toJSON
+)
 importFrom(methods,is)
 importFrom(rtracklayer,import.gff)
 importFrom(sessioninfo,package_info)

@@ -1,3 +1,24 @@
+# recount3 1.25.20
+
+NEW FEATURES
+
+* Added `expand_tcga_gdc()` to add the current NCI Genomic Data Commons (GDC)
+information to the `colData()` of TCGA RSE objects, using the GDC API. The
+GDC file UUIDs that `recount3` uses as `external_id` for TCGA samples, and
+that are in `tcga.gdc_file_id`, are from the files at the GDC in 2019, which
+are no longer available. The current GDC RNA-seq files have different UUIDs,
+and some GDC fields have been renamed, such as `demographic.gender`, now
+`demographic.sex_at_birth`. `expand_tcga_gdc()` matches the samples by their
+TCGA barcodes instead: the aliquot barcode for the current GDC
+`STAR - Counts` files and the patient barcode for the GDC cases. It adds the
+`gdc_current.file_id` and `gdc_current.case_id` columns, plus the GDC case
+fields you choose, such as clinical data, and stores the GDC data release
+in `metadata(rse)$gdc_current`. For `diagnoses.*` fields, it uses the
+primary diagnosis of each case. It only uses `httr` and `jsonlite`, which
+`recount3` already depended on. The quick start vignette now has a short
+section about it. Related to
+<https://github.com/LieberInstitute/recount3/issues/46>.
+
 # recount3 1.25.19
 
 NEW FEATURES
