@@ -37,7 +37,11 @@ The `r Biocpkg('recount3')` R/Bioconductor package is part of the `recount3` pro
 
 ## Documentation
 
-For more information about `r Biocpkg('recount3')` check the vignettes [through Bioconductor](http://bioconductor.org/packages/recount3) or at the [documentation website](http://lieberinstitute.github.io/recount3).
+For more information about `r Biocpkg('recount3')` check the vignettes [through Bioconductor](http://bioconductor.org/packages/recount3) or at the [documentation website](http://lieberinstitute.github.io/recount3). The vignettes are:
+
+* [quick start guide](https://research.libd.org/recount3/articles/recount3-quickstart.html),
+* [recount3 for GTEx data](https://research.libd.org/recount3/articles/recount3-gtex.html), and
+* [recount3 for TCGA data](https://research.libd.org/recount3/articles/recount3-tcga.html).
 
 ## Installation instructions
 

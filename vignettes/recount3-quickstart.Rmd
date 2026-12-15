@@ -97,6 +97,8 @@ The `r Biocpkg('recount3')` R/Bioconductor package is an interface to the recoun
 
 The **main documentation website** for all the `recount3`-related projects is available at [**recount.bio**](https://LieberInstitute.github.io/recount3-docs). Please check that website for more information about how this R/Bioconductor package and other tools are related to each other.
 
+For the GTEx and TCGA data in `r Biocpkg('recount3')`, which have their own metadata, check the [GTEx guide](recount3-gtex.html) and the [TCGA guide](recount3-tcga.html).
+
 # Basics
 
 ## Installing `recount3`
@@ -408,7 +410,7 @@ colData(rse_gene_SRP009615_expanded)[, ncol(colData(rse_gene_SRP009615)):ncol(co
 
 The TCGA data in `r Biocpkg('recount3')` was processed from the files that were available at the NCI [Genomic Data Commons](https://gdc.cancer.gov/) (GDC) in 2019, and its `tcga.*` metadata columns are from that time. Since then, the GDC has re-processed the TCGA RNA-seq data, so the file identifiers (UUIDs) that `r Biocpkg('recount3')` uses as `external_id` for TCGA samples no longer exist at the GDC, and some GDC fields have been renamed, such as `demographic.gender`, which is now `demographic.sex_at_birth`. As a result, you can't match the `r Biocpkg('recount3')` TCGA samples to the current GDC data, such as its clinical data, by their UUIDs.
 
-The TCGA barcodes don't change, so `expand_tcga_gdc()` uses them with the [GDC API](https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/) to add the current GDC file and case identifiers to the `colData()` of a TCGA RSE object, as well as case information such as clinical data. Below we use the TCGA cholangiocarcinoma (CHOL) project, which has 45 samples. Check `?expand_tcga_gdc` for the details, such as how to choose the GDC `fields` to add.
+The TCGA barcodes don't change, so `expand_tcga_gdc()` uses them with the [GDC API](https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/) to add the current GDC file and case identifiers to the `colData()` of a TCGA RSE object, as well as case information such as clinical data. Below we use the TCGA cholangiocarcinoma (CHOL) project, which has 45 samples. Check `?expand_tcga_gdc` for the details, such as how to choose the GDC `fields` to add, and the [TCGA guide](recount3-tcga.html) for more about the TCGA data in `r Biocpkg('recount3')`.
 
 ```{r "expand_tcga_gdc"}
 ## Create a RSE object for the TCGA CHOL project
