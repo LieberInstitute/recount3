@@ -1,3 +1,13 @@
+# recount3 1.24.15
+
+BUG FIXES
+
+* Restored the import of `SummarizedExperiment::metadata<-()`, which
+`roxygen2` 8 dropped from the `NAMESPACE` because it ignores unindented
+continuation lines of a multi-line `@importFrom` tag. Each of those tags is now
+written on its own line. `create_rse_manual()` kept working because
+`SummarizedExperiment` is in `Depends`, but the import should not rely on that.
+
 # recount3 1.24.14
 
 SIGNIFICANT USER-VISIBLE CHANGES

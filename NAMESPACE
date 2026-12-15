@@ -38,6 +38,7 @@ importFrom(S4Vectors,DataFrame)
 importFrom(SummarizedExperiment,
   "assayNames<-",
   "colData<-",
+  "metadata<-",
   SummarizedExperiment,
   assayNames,
   assays,
