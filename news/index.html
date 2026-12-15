@@ -27,7 +27,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.19</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.20</span>
       </span>
     </div>
 
@@ -67,6 +67,11 @@
       <small>Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.20" id="recount3-12520">recount3 1.25.20<a class="anchor" aria-label="anchor" href="#recount3-12520"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>Added <code><a href="../reference/expand_tcga_gdc.html">expand_tcga_gdc()</a></code> to add the current NCI Genomic Data Commons (GDC) information to the <code><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">colData()</a></code> of TCGA RSE objects, using the GDC API. The GDC file UUIDs that <code>recount3</code> uses as <code>external_id</code> for TCGA samples, and that are in <code>tcga.gdc_file_id</code>, are from the files at the GDC in 2019, which are no longer available. The current GDC RNA-seq files have different UUIDs, and some GDC fields have been renamed, such as <code>demographic.gender</code>, now <code>demographic.sex_at_birth</code>. <code><a href="../reference/expand_tcga_gdc.html">expand_tcga_gdc()</a></code> matches the samples by their TCGA barcodes instead: the aliquot barcode for the current GDC <code>STAR - Counts</code> files and the patient barcode for the GDC cases. It adds the <code>gdc_current.file_id</code> and <code>gdc_current.case_id</code> columns, plus the GDC case fields you choose, such as clinical data, and stores the GDC data release in <code>metadata(rse)$gdc_current</code>. For <code>diagnoses.*</code> fields, it uses the primary diagnosis of each case. It only uses <code>httr</code> and <code>jsonlite</code>, which <code>recount3</code> already depended on. The quick start vignette now has a short section about it. Related to <a href="https://github.com/LieberInstitute/recount3/issues/46" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/46</a>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.19" id="recount3-12519">recount3 1.25.19<a class="anchor" aria-label="anchor" href="#recount3-12519"></a></h2>
 <p>NEW FEATURES</p>
