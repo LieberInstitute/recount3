@@ -27,5 +27,10 @@ Authors:
   \item Leonardo Collado-Torres \email{lcolladotor@gmail.com} (\href{https://orcid.org/0000-0003-2140-308X}{ORCID})
 }
 
+Other contributors:
+\itemize{
+  \item Nicholas Eagles \email{nickeagles77@gmail.com} (\href{https://orcid.org/0000-0002-9808-5254}{ORCID}) [contributor]
+}
+
 }
 \keyword{internal}
