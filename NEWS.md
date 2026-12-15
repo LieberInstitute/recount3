@@ -1,3 +1,17 @@
+# recount3 1.25.19
+
+NEW FEATURES
+
+* `create_rse()` and `create_rse_manual()` have a new `samples` argument for
+making an RSE object with only some of the samples of a project. Give it the
+`external_id` of the samples you want, which you can find with
+`available_samples()`. Only those samples are read from the counts files, in
+the order you give them, which uses less memory and time for projects with
+thousands of samples. The full counts files of the project are still
+downloaded and cached. The samples are listed in `metadata(rse)$samples`.
+Requested by @schelhorn at
+<https://github.com/LieberInstitute/recount3/issues/11>.
+
 # recount3 1.25.18
 
 BUG FIXES

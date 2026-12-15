@@ -321,6 +321,26 @@ rse_gene_SRP009615 <- create_rse(project_info)
 rse_gene_SRP009615
 ```
 
+### Only some of the samples
+
+Some projects have thousands of samples, and making an RSE object with all of them can use a lot of memory and time when you only need some of them. In that case, find the samples you want with `available_samples()` and give their `external_id` to the `samples` argument of `create_rse()`. Only those samples are read from the counts files, in the order you give them. Note that the full counts files of the project are still downloaded and cached.
+
+```{r "rse_some_samples"}
+## Find the samples of SRP009615
+samples_SRP009615 <- subset(available_samples(), project == "SRP009615")
+nrow(samples_SRP009615)
+
+## Create a RSE object with only the first two samples of SRP009615
+rse_gene_SRP009615_two <- create_rse(
+    project_info,
+    samples = samples_SRP009615$external_id[1:2]
+)
+dim(rse_gene_SRP009615_two)
+
+## The samples you asked for are listed under metadata()
+metadata(rse_gene_SRP009615_two)$samples
+```
+
 ## Explore the RSE
 
 Because the RSE object is created at run-time in `r Biocpkg('recount3')`, unlike the static files provided by `r Biocpkg('recount')` for `recount2`, `create_rse()` stores information about how this RSE object was made under `metadata()`. This information is useful in case you share the RSE object and someone else wants to be able to re-make the object with the latest data ^[This new design allows us to couple the expression data with metadata on the fly, as well as have flexibility in case we uncover an error in the files.].

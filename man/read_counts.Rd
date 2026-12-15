@@ -11,8 +11,8 @@ read_counts(counts_file, samples = NULL)
 counts file.}
 
 \item{samples}{A \code{character()} with \code{external_id} sample IDs to read in. When
-\code{NULL} (default), all samples will be read in. This argument is used by
-\code{create_rse_manual()}.}
+\code{NULL} (default), all samples will be read in. Otherwise, the columns follow
+the order of \code{samples}. This argument is used by \code{create_rse_manual()}.}
 }
 \value{
 A \code{data.frame()} with sample IDs as the column names.

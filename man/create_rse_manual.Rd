@@ -13,7 +13,8 @@ create_rse_manual(
   bfc = recount3_cache(),
   jxn_format = c("ALL", "UNIQUE"),
   recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
-  verbose = getOption("recount3_verbose", TRUE)
+  verbose = getOption("recount3_verbose", TRUE),
+  samples = NULL
 )
 }
 \arguments{
@@ -58,6 +59,13 @@ you have a favorite mirror.}
 
 \item{verbose}{A \code{logical(1)} indicating whether to show messages with
 updates.}
+
+\item{samples}{A \code{character()} with the \code{external_id} of the samples you
+want, in the order you want them. You can find them with
+\code{available_samples()}. When \code{NULL} (default), all the samples of the
+project are included. Only these samples are read from the counts files,
+which uses less memory and time for projects with many samples. The full
+counts files of the project are still downloaded and cached.}
 }
 \value{
 A
@@ -67,7 +75,8 @@ circular (like \code{chrM}), and the UCSC name of the reference genome (like
 \code{hg38}), which is \code{NA} for the ERCC and SIRV spike-in controls. For \code{gene}
 and \code{exon} objects, \code{metadata()$annotation_info} describes the annotation
 that was used, including a link to its documentation; see
-\code{annotation_info()}.
+\code{annotation_info()}. When you use \code{samples}, \code{metadata()$samples} lists
+them.
 }
 \description{
 This function is used internally by \code{create_rse()} to construct a \code{recount3}
@@ -87,6 +96,14 @@ rse_gene_SRP009615_manual
 
 ## Check how much memory this RSE object uses
 lobstr::obj_size(rse_gene_SRP009615_manual)
+
+## Create an RSE object with only two of the samples of this study
+rse_gene_SRP009615_two <- create_rse_manual(
+    "SRP009615",
+    "data_sources/sra",
+    samples = c("SRR387777", "SRR389077")
+)
+rse_gene_SRP009615_two
 
 ## Test with a collection that has a single sample
 ## NOTE: this requires loading the full data for this study when

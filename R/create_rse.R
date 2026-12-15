@@ -53,6 +53,19 @@
 #' ## Check how much memory this RSE object uses
 #' lobstr::obj_size(rse_gene_SRP009615)
 #'
+#' ## Find the samples of this project
+#' samples_SRP009615 <- subset(available_samples(), project == "SRP009615")
+#' samples_SRP009615[, c("external_id", "project")]
+#'
+#' ## Create a RSE object with only some of the samples of this project, which
+#' ## is useful for projects with thousands of samples
+#' rse_gene_SRP009615_subset <- create_rse(
+#'     proj_info,
+#'     samples = samples_SRP009615$external_id[c(3, 1)]
+#' )
+#' colnames(rse_gene_SRP009615_subset)
+#' metadata(rse_gene_SRP009615_subset)$samples
+#'
 #' ## Create an RSE object using gencode_v29 instead of gencode_v26
 #' rse_gene_SRP009615_gencode_v29 <- create_rse(
 #'     proj_info,
@@ -136,7 +149,8 @@ create_rse <-
     bfc = recount3_cache(),
     jxn_format = c("ALL", "UNIQUE"),
     recount3_url = getOption("recount3_url", "http://duffel.rail.bio/recount3"),
-    verbose = getOption("recount3_verbose", TRUE)) {
+    verbose = getOption("recount3_verbose", TRUE),
+    samples = NULL) {
         ## Check the inputs
         if (!is.data.frame(project_info)) {
             cli::cli_abort(c(
@@ -174,7 +188,8 @@ create_rse <-
             bfc = bfc,
             jxn_format = jxn_format,
             recount3_url = recount3_url,
-            verbose = verbose
+            verbose = verbose,
+            samples = samples
         )
 
         return(rse)
