@@ -49,7 +49,16 @@ For more information about
 *[recount3](https://bioconductor.org/packages/3.24/recount3)* check the
 vignettes [through
 Bioconductor](http://bioconductor.org/packages/recount3) or at the
-[documentation website](http://lieberinstitute.github.io/recount3).
+[documentation website](http://lieberinstitute.github.io/recount3). The
+vignettes are:
+
+- [quick start
+  guide](https://research.libd.org/recount3/articles/recount3-quickstart.html),
+- [recount3 for GTEx
+  data](https://research.libd.org/recount3/articles/recount3-gtex.html),
+  and
+- [recount3 for TCGA
+  data](https://research.libd.org/recount3/articles/recount3-tcga.html).
 
 ## Installation instructions
 

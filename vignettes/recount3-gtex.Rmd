@@ -1,0 +1,270 @@
+---
+title: "recount3 for GTEx data"
+author:
+  - name: Leonardo Collado-Torres
+    affiliation:
+    - &libd Lieber Institute for Brain Development, Johns Hopkins Medical Campus
+    - &ccb Center for Computational Biology, Johns Hopkins University
+    email: lcolladotor@gmail.com
+output:
+  BiocStyle::html_document:
+    self_contained: yes
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    code_folding: show
+date: "`r doc_date()`"
+package: "`r pkg_ver('recount3')`"
+bibliography: recount3.bib
+vignette: >
+  %\VignetteIndexEntry{recount3 for GTEx data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r "knitr_options", include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE,
+    comment = "#>"
+)
+## Track time spent on making the vignette
+startTime <- Sys.time()
+```
+
+# Overview
+
+The [Genotype-Tissue Expression](https://gtexportal.org/home/) (GTEx) project [@gtex2013; @gtex2020] has RNA-seq data from many tissues of hundreds of donors who did not have cancer, and `r Biocpkg('recount3')` [@recount3paper] provides the data from the GTEx v8 release processed with the same pipeline as all the other `r Biocpkg('recount3')` projects. This guide explains what is particular about the GTEx data in `r Biocpkg('recount3')`: how its projects are organized, which metadata is available, which samples to use, and how to combine GTEx samples with samples from The Cancer Genome Atlas (TCGA).
+
+If you are new to `r Biocpkg('recount3')`, start with the [quick start guide](recount3-quickstart.html). For the TCGA data, check the [TCGA guide](recount3-tcga.html).
+
+```{r "load_packages", message = FALSE}
+library("recount3")
+```
+
+# GTEx projects
+
+`r Biocpkg('recount3')` splits the GTEx data into one project for each tissue, with the tissue name in upper case as the project name. You can find them with `available_projects()`, where their `file_source` is `"gtex"`.
+
+```{r "gtex_projects"}
+## Find all the available human projects
+human_projects <- available_projects()
+
+## The GTEx projects
+gtex_projects <- subset(
+    human_projects,
+    file_source == "gtex" & project_type == "data_sources"
+)
+nrow(gtex_projects)
+sum(gtex_projects$n_samples)
+gtex_projects[order(gtex_projects$n_samples), c("project", "n_samples")]
+```
+
+These are all the GTEx v8 RNA-seq samples, including the ones that are not part of the GTEx analysis freeze, as we explain in the [choosing samples](#choosing-samples) section. The `STUDY_NA` project has the GTEx samples that have no tissue information in the GTEx metadata.
+
+In this guide we use the kidney project (`KIDNEY`), which is one of the smaller ones. The code works the same way for the other GTEx projects, which can have thousands of samples, like `BRAIN`.
+
+```{r "create_rse"}
+## Create a RSE object at the gene level for GTEx KIDNEY
+proj_info <- subset(gtex_projects, project == "KIDNEY")
+rse_gene <- create_rse(proj_info)
+rse_gene
+```
+
+# GTEx metadata in recount3
+
+The sample metadata of the GTEx projects in `r Biocpkg('recount3')` has the GTEx columns, which start with `gtex.`, in addition to the `recount_*` quality control and project columns that all `r Biocpkg('recount3')` projects have. The `gtex.` columns have the same names as in the GTEx v8 sample and subject attribute files, in lower case, and only include the open access information. Check the [GTEx metadata documentation](https://gtexportal.org/home/downloads/adult-gtex/metadata) for what each column means.
+
+```{r "gtex_columns"}
+gtex_cols <- grep("^gtex\\.", colnames(colData(rse_gene)), value = TRUE)
+length(gtex_cols)
+head(gtex_cols, 12)
+```
+
+## Samples and donors
+
+The `external_id` of the GTEx samples, which are also the column names of the RSE object, are the GTEx sample identifiers (`gtex.sampid`) with a `.1` suffix. The donor identifier is in `gtex.subjid`, and some donors have more than one sample in the same project. The `gtex.run_acc` column has the SRA run accession of the samples that have one. The samples that were added in GTEx v8 are not in the SRA, so their `gtex.run_acc` is `NA`.
+
+```{r "gtex_ids"}
+head(data.frame(
+    external_id = rse_gene$external_id,
+    sample = rse_gene$gtex.sampid,
+    donor = rse_gene$gtex.subjid,
+    run = rse_gene$gtex.run_acc
+))
+
+## Number of donors
+length(unique(rse_gene$gtex.subjid))
+```
+
+As GTEx donors gave samples from several tissues, the same donor can be in more than one GTEx project. You can use `gtex.subjid` to match the samples of a donor across projects.
+
+## Tissues
+
+The project name is based on the tissue type in `gtex.smts`. Some projects, like `KIDNEY`, have more than one detailed tissue type, which is in `gtex.smtsd`. Depending on your question, you might want to use only one of them.
+
+```{r "gtex_tissues"}
+table(rse_gene$gtex.smts)
+table(rse_gene$gtex.smtsd)
+```
+
+## Donor information
+
+The open access donor information includes the sex (`gtex.sex`, where 1 is male and 2 is female), the age in 10 year groups (`gtex.age`), and the death classification based on the 4-point Hardy scale (`gtex.dthhrdy`), where 0 is for ventilator cases, and 1 to 4 go from violent and fast deaths to slow deaths. More donor information, like the exact age, is only available with controlled access through dbGaP.
+
+```{r "gtex_donors"}
+## Recode the sex of the donors
+rse_gene$sex <- factor(
+    rse_gene$gtex.sex,
+    levels = c(1, 2),
+    labels = c("male", "female")
+)
+table(rse_gene$sex)
+table(rse_gene$gtex.age)
+table(rse_gene$gtex.dthhrdy, useNA = "ifany")
+```
+
+## Choosing samples
+
+Not all of the GTEx RNA-seq samples passed the GTEx quality control. The `gtex.smafrze` column is `RNASEQ` for the samples that are part of the GTEx analysis freeze, and `EXCLUDE` for the ones that are not. Other columns have sample quality information, like the RNA integrity number (RIN) in `gtex.smrin`, and the time between death and tissue stabilization (ischemic time, in minutes) in `gtex.smtsisch`.
+
+```{r "gtex_freeze"}
+table(rse_gene$gtex.smtsd, rse_gene$gtex.smafrze)
+summary(rse_gene$gtex.smrin)
+summary(rse_gene$gtex.smtsisch)
+```
+
+Projects like `BRAIN` have thousands of samples, and you might not need all of them. Before you make an RSE object, you can download and read only the sample metadata with `locate_url()`, `file_retrieve()`, and `read_metadata()`. Then, you can use the `samples` argument of `create_rse()` to read the counts of only the samples you want, which uses less memory. Note that the full counts file of the project is still downloaded and cached.
+
+```{r "choose_samples"}
+## Read only the sample metadata
+metadata_KIDNEY <- read_metadata(file_retrieve(
+    locate_url(
+        project = proj_info$project,
+        project_home = proj_info$project_home,
+        type = "metadata"
+    )
+))
+dim(metadata_KIDNEY)
+
+## Choose the kidney cortex samples in the GTEx analysis freeze
+cortex <- metadata_KIDNEY$external_id[
+    metadata_KIDNEY$gtex.smtsd == "Kidney - Cortex" &
+        metadata_KIDNEY$gtex.smafrze == "RNASEQ"
+]
+
+## Create a RSE object with only those samples
+rse_gene_cortex <- create_rse(proj_info, samples = cortex)
+dim(rse_gene_cortex)
+```
+
+# Combining GTEx and TCGA samples
+
+All `r Biocpkg('recount3')` projects for the same organism were processed with the same pipeline and the same annotation, so their RSE objects have the same features. That makes it possible to combine GTEx samples with samples from other projects. For example, you might want to compare tumor samples from TCGA against normal samples from GTEx. Here we combine the GTEx kidney cortex samples with the TCGA kidney chromophobe (`KICH`) samples.
+
+```{r "create_rse_tcga"}
+## Create a RSE object at the gene level for TCGA KICH
+proj_info_KICH <- subset(
+    human_projects,
+    project == "KICH" & file_source == "tcga" & project_type == "data_sources"
+)
+rse_gene_KICH <- create_rse(proj_info_KICH)
+
+## Both RSE objects have the same features
+identical(rowRanges(rse_gene_cortex), rowRanges(rse_gene_KICH))
+```
+
+The GTEx and TCGA projects have different `gtex.*` and `tcga.*` metadata columns, so to combine them with `cbind()`, we first keep the `colData()` columns that they have in common. These are the `r Biocpkg('recount3')` columns, like the quality control columns `recount_qc.*`, which are needed by `transform_counts()`. You can keep the specific columns that you need by adding them to both objects with the same name before you combine them. For example, the TCGA aliquot barcode tells us which TCGA samples are tumor samples.
+
+```{r "combine"}
+## Add the information to keep with the same column names
+rse_gene_cortex$source <- "GTEx"
+rse_gene_cortex$tissue <- "normal"
+rse_gene_KICH$source <- "TCGA"
+rse_gene_KICH$tissue <- ifelse(
+    substr(rse_gene_KICH$tcga.tcga_barcode, 14, 15) == "01",
+    "tumor",
+    "normal"
+)
+
+## Keep the columns in common
+common <- intersect(
+    colnames(colData(rse_gene_cortex)),
+    colnames(colData(rse_gene_KICH))
+)
+length(common)
+colData(rse_gene_cortex) <- colData(rse_gene_cortex)[, common]
+colData(rse_gene_KICH) <- colData(rse_gene_KICH)[, common]
+
+## Combine the RSE objects
+rse_combined <- cbind(rse_gene_cortex, rse_gene_KICH)
+dim(rse_combined)
+table(rse_combined$source, rse_combined$tissue)
+```
+
+The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts, so we transform them into read counts with `transform_counts()`, which takes into account the different read lengths of the samples. Check the _Counts_ section of the [quick start guide](recount3-quickstart.html) for the details.
+
+```{r "transform"}
+assay(rse_combined, "counts") <- transform_counts(rse_combined)
+```
+
+With read counts, we can explore the samples, for example, with a principal component analysis of the log2 counts per million of the most variable genes.
+
+```{r "pca"}
+## log2 counts per million
+counts <- assay(rse_combined, "counts")
+log_cpm <- log2(t(t(counts) / colSums(counts)) * 1e6 + 1)
+
+## Principal components of the 1,000 most variable genes
+top_genes <- head(order(apply(log_cpm, 1, var), decreasing = TRUE), 1000)
+pca <- prcomp(t(log_cpm[top_genes, ]))
+
+## Figure caption
+pca_caption <- paste(
+    "Principal components of the GTEx kidney cortex and TCGA KICH samples,",
+    "colored by group."
+)
+```
+
+```{r "pca-plot", fig.cap = pca_caption}
+group <- factor(paste(rse_combined$source, rse_combined$tissue))
+plot(
+    pca$x[, 1:2],
+    col = as.integer(group),
+    pch = 20,
+    main = "GTEx kidney cortex and TCGA KICH"
+)
+legend("topright", levels(group), col = seq_along(levels(group)), pch = 20)
+```
+
+In this example, the first principal component separates the TCGA tumor samples from the normal samples, and the TCGA normal samples, which are adjacent normal tissue from the same patients, are close to the GTEx samples. However, the source of the samples is confounded with the tissue status: all the GTEx samples are normal, and most of the TCGA samples are tumors. The GTEx and TCGA samples were also collected and sequenced differently, so some of the differences between them can be technical. Check @wang2018 for an example of how to combine GTEx and TCGA RNA-seq data and correct for their batch effects.
+
+# Next steps
+
+Check the [quick start guide](recount3-quickstart.html) for the other types of `r Biocpkg('recount3')` data, such as the exon and exon-exon junction counts. For the TCGA projects, the [TCGA guide](recount3-tcga.html) explains their metadata and how to match the samples to the current data at the NCI Genomic Data Commons.
+
+# Reproducibility
+
+Date the vignette was generated.
+
+```{r "reproduce1", echo = FALSE}
+## Date the vignette was generated
+Sys.time()
+```
+
+Wallclock time spent generating the vignette.
+
+```{r "reproduce2", echo = FALSE}
+## Processing time in seconds
+totalTime <- diff(c(startTime, Sys.time()))
+round(totalTime, digits = 3)
+```
+
+`R` session information.
+
+```{r "reproduce3", echo = FALSE}
+## Session info
+options(width = 120)
+sessioninfo::session_info()
+```
+
+# References

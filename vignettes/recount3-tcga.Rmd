@@ -1,0 +1,257 @@
+---
+title: "recount3 for TCGA data"
+author:
+  - name: Leonardo Collado-Torres
+    affiliation:
+    - &libd Lieber Institute for Brain Development, Johns Hopkins Medical Campus
+    - &ccb Center for Computational Biology, Johns Hopkins University
+    email: lcolladotor@gmail.com
+output:
+  BiocStyle::html_document:
+    self_contained: yes
+    toc: true
+    toc_float: true
+    toc_depth: 2
+    code_folding: show
+date: "`r doc_date()`"
+package: "`r pkg_ver('recount3')`"
+bibliography: recount3.bib
+vignette: >
+  %\VignetteIndexEntry{recount3 for TCGA data}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r "knitr_options", include = FALSE}
+knitr::opts_chunk$set(
+    collapse = TRUE,
+    comment = "#>"
+)
+## Track time spent on making the vignette
+startTime <- Sys.time()
+```
+
+# Overview
+
+[The Cancer Genome Atlas](https://www.cancer.gov/ccg/research/genome-sequencing/tcga) (TCGA) [@tcga2013] is one of the most used RNA-seq datasets, and `r Biocpkg('recount3')` [@recount3paper] provides its data processed with the same pipeline as all the other `r Biocpkg('recount3')` projects. This guide explains what is particular about the TCGA data in `r Biocpkg('recount3')`: how its projects are organized, how to read the TCGA sample identifiers, which metadata is available, and how to match the samples to the current data at the NCI [Genomic Data Commons](https://gdc.cancer.gov/) (GDC) [@gdc2016], such as its clinical data.
+
+If you are new to `r Biocpkg('recount3')`, start with the [quick start guide](recount3-quickstart.html). For the Genotype-Tissue Expression (GTEx) data, check the [GTEx guide](recount3-gtex.html).
+
+```{r "load_packages", message = FALSE}
+library("recount3")
+```
+
+# TCGA projects
+
+`r Biocpkg('recount3')` has one project for each TCGA cancer type, with the TCGA study abbreviation as the project name. You can find them with `available_projects()`, where their `file_source` is `"tcga"`.
+
+```{r "tcga_projects"}
+## Find all the available human projects
+human_projects <- available_projects()
+
+## The TCGA projects
+tcga_projects <- subset(
+    human_projects,
+    file_source == "tcga" & project_type == "data_sources"
+)
+nrow(tcga_projects)
+sum(tcga_projects$n_samples)
+tcga_projects[order(tcga_projects$n_samples), c("project", "n_samples")]
+```
+
+In this guide we use the cholangiocarcinoma project (`CHOL`), which is the smallest one. The code works the same way for the other TCGA projects, which can have more than a thousand samples, like `BRCA` for breast invasive carcinoma.
+
+```{r "create_rse"}
+## Create a RSE object at the gene level for TCGA CHOL
+proj_info <- subset(tcga_projects, project == "CHOL")
+rse_gene <- create_rse(proj_info)
+rse_gene
+```
+
+# TCGA sample identifiers
+
+The `external_id` of the TCGA samples in `r Biocpkg('recount3')`, which are also the column names of the RSE object, are the GDC file identifiers (UUIDs) of the RNA-seq data that was processed by `r Biocpkg('recount3')` in 2019. They are also in the `tcga.gdc_file_id` column.
+
+```{r "external_id"}
+head(colnames(rse_gene))
+identical(rse_gene$external_id, rse_gene$tcga.gdc_file_id)
+```
+
+These UUIDs are no longer used by the GDC, as we explain in the [current GDC data](#current-gdc-data) section. Instead, the most useful identifier is the TCGA aliquot barcode in `tcga.tcga_barcode`, which encodes the patient, the sample, and the aliquot that was sequenced. Check the [GDC documentation](https://docs.gdc.cancer.gov/Encyclopedia/pages/TCGA_Barcode/) for the details of each part of the barcode.
+
+```{r "barcode"}
+head(rse_gene$tcga.tcga_barcode)
+```
+
+For example, `TCGA-W5-AA30-11A-11R-A41I-07` is made of:
+
+* `TCGA-W5-AA30`: the patient (also called participant or case), which are the first 12 characters,
+* `11A`: the sample, where `11` is the [sample type code](https://gdc.cancer.gov/resources-tcga-users/tcga-code-tables/sample-type-codes) and `A` is the vial. Codes `01` to `09` are tumor samples, like `01` for the primary solid tumor, and codes `10` to `19` are normal samples, like `11` for solid tissue normal,
+* `11R`: the portion and the analyte, where `R` is for RNA,
+* `A41I`: the plate, and
+* `07`: the sequencing center.
+
+With `substr()`, you can extract the patient and the sample type from the barcode.
+
+```{r "barcode_parts"}
+## Patient barcode and sample type code
+rse_gene$patient <- substr(rse_gene$tcga.tcga_barcode, 1, 12)
+rse_gene$sample_type_code <- substr(rse_gene$tcga.tcga_barcode, 14, 15)
+
+## Compare against the sample type in the GDC metadata
+table(rse_gene$sample_type_code, rse_gene$tcga.gdc_cases.samples.sample_type)
+```
+
+Some patients have more than one sample. In `CHOL`, some patients have both a primary tumor and a solid tissue normal sample, which can be useful for paired analyses. In larger projects, the same aliquot can also have more than one RNA-seq run, so check for duplicated barcodes before matching the samples to other data.
+
+```{r "patients"}
+## Number of patients
+length(unique(rse_gene$patient))
+
+## Patients with a tumor and a normal sample
+paired <- intersect(
+    rse_gene$patient[rse_gene$sample_type_code == "01"],
+    rse_gene$patient[rse_gene$sample_type_code == "11"]
+)
+length(paired)
+
+## Aliquots with more than one recount3 sample
+sum(duplicated(rse_gene$tcga.tcga_barcode))
+```
+
+## Choosing samples
+
+Projects like `BRCA` have more than a thousand samples, and you might not need all of them. Before you make an RSE object, you can download and read only the sample metadata with `locate_url()`, `file_retrieve()`, and `read_metadata()`. Then, you can use the `samples` argument of `create_rse()` to read the counts of only the samples you want, which uses less memory. Note that the full counts file of the project is still downloaded and cached.
+
+```{r "choose_samples"}
+## Read only the sample metadata
+metadata_CHOL <- read_metadata(file_retrieve(
+    locate_url(
+        project = proj_info$project,
+        project_home = proj_info$project_home,
+        type = "metadata"
+    )
+))
+dim(metadata_CHOL)
+
+## Choose the primary tumor samples
+tumors <- metadata_CHOL$external_id[
+    substr(metadata_CHOL$tcga.tcga_barcode, 14, 15) == "01"
+]
+
+## Create a RSE object with only those samples
+rse_gene_tumors <- create_rse(proj_info, samples = tumors)
+dim(rse_gene_tumors)
+```
+
+# TCGA metadata in recount3
+
+The sample metadata of the TCGA projects in `r Biocpkg('recount3')` has hundreds of columns that start with `tcga.`, in addition to the `recount_*` quality control and project columns that all `r Biocpkg('recount3')` projects have. The `tcga.` columns come from three sources, which were all queried in 2019:
+
+* `tcga.gdc_*`: the GDC,
+* `tcga.cgc_*`: the [Cancer Genomics Cloud](https://docs.cancergenomicscloud.org/docs/tcga-data) (CGC), and
+* `tcga.xml_*`: the TCGA clinical XML files.
+
+```{r "metadata_sources"}
+tcga_cols <- grep("^tcga\\.", colnames(colData(rse_gene)), value = TRUE)
+table(sub("^tcga\\.([a-z]+)_.*", "\\1", tcga_cols))
+```
+
+For example, these are some of the columns with the sex of the patients.
+
+```{r "metadata_sex"}
+grep("gender", tcga_cols, value = TRUE)
+```
+
+The same variable can have different values across sources. For example, the vital status of some patients differs between the GDC and the CGC, as each source was updated at different times. Thus, check which source you use, and when it was last updated.
+
+```{r "metadata_vital"}
+table(
+    GDC = rse_gene$tcga.gdc_cases.diagnoses.vital_status,
+    CGC = rse_gene$tcga.cgc_case_vital_status,
+    useNA = "ifany"
+)
+```
+
+# Current GDC data
+
+The GDC has re-processed the TCGA RNA-seq data since `r Biocpkg('recount3')` was made. The files that `r Biocpkg('recount3')` processed were in the GDC Legacy Archive, which is no longer available, and the current GDC RNA-seq files have different UUIDs. The GDC clinical data has also been updated, and some of its fields have been renamed: for example, `demographic.gender` is now `demographic.sex_at_birth`. So you can't match the `r Biocpkg('recount3')` TCGA samples to the current GDC data by their UUIDs.
+
+The TCGA barcodes don't change, so `expand_tcga_gdc()` uses them with the [GDC API](https://docs.gdc.cancer.gov/API/Users_Guide/Getting_Started/) to add the current GDC file and case identifiers to the `colData()`, as well as the current GDC case information. It matches the aliquot barcodes to the current GDC `STAR - Counts` gene expression files, and the patient barcodes to the GDC cases. It needs internet access.
+
+```{r "expand_tcga_gdc"}
+rse_gene <- expand_tcga_gdc(rse_gene)
+```
+
+Some aliquots that `r Biocpkg('recount3')` processed are no longer in the current GDC files, so `expand_tcga_gdc()` lists them and their `gdc_current.file_id` is `NA`. The new columns start with `gdc_current.`, and the GDC data release that was used is stored in `metadata()`.
+
+```{r "gdc_current"}
+gdc_cols <- grep("^gdc_current", colnames(colData(rse_gene)), value = TRUE)
+gdc_cols
+head(data.frame(
+    barcode = rse_gene$tcga.tcga_barcode,
+    file_id = rse_gene$gdc_current.file_id,
+    sex = rse_gene$gdc_current.demographic.sex_at_birth,
+    vital_status = rse_gene$gdc_current.demographic.vital_status
+))
+
+## The GDC data release that was used
+metadata(rse_gene)$gdc_current$data_release
+```
+
+The GDC also changed the format of some fields. For example, the primary diagnosis in the `r Biocpkg('recount3')` GDC metadata from 2019 is an [ICD-10](https://icd.who.int/browse10/2019/en) code for the tumor site, while the current GDC primary diagnosis is the name of the diagnosis.
+
+```{r "gdc_diagnosis"}
+table(
+    recount3_GDC_2019 = rse_gene$tcga.gdc_cases.diagnoses.primary_diagnosis,
+    GDC_current = rse_gene$gdc_current.diagnoses.primary_diagnosis,
+    useNA = "ifany"
+)
+```
+
+Other values can change between GDC data releases, as the GDC updates the clinical data of the cases, so check the data release in `metadata()` when you report your results.
+
+By default, `expand_tcga_gdc()` adds the sex at birth, vital status, days to death, age at diagnosis, AJCC pathologic stage, and primary diagnosis of each case. You can choose other GDC case fields with the `fields` argument, such as the `demographic.*` and `diagnoses.*` fields of the [GDC data dictionary](https://docs.gdc.cancer.gov/Data_Dictionary/viewer/). A case can have more than one diagnosis, so for the `diagnoses.*` fields, `expand_tcga_gdc()` uses the primary diagnosis. If you ask for a field that the GDC renamed, `expand_tcga_gdc()` suggests its current name. Check `?expand_tcga_gdc` for the details.
+
+```{r "gdc_fields"}
+## Choose other GDC case fields
+rse_gene <- expand_tcga_gdc(
+    rse_gene,
+    fields = c("disease_type", "primary_site", "demographic.race"),
+    verbose = FALSE
+)
+table(rse_gene$gdc_current.primary_site)
+```
+
+With the current GDC file and case UUIDs, the aliquot barcodes, and the patient barcodes, you can match the `r Biocpkg('recount3')` TCGA samples to other TCGA resources, like the GDC files of other data types, or tables of clinical data. To match two tables, use the barcode at the level of the data you want to match: the patient barcode for clinical data, and the aliquot barcode for data from the same RNA extraction.
+
+# Next steps
+
+The counts in `r Biocpkg('recount3')` are raw base-pair coverage counts. Check the _Counts_ section of the [quick start guide](recount3-quickstart.html) for how to transform them with `transform_counts()` before using them in downstream analyses. As the TCGA samples were processed like all the other `r Biocpkg('recount3')` samples, you can also combine them with samples from other projects, such as GTEx, as described in the [GTEx guide](recount3-gtex.html).
+
+# Reproducibility
+
+Date the vignette was generated.
+
+```{r "reproduce1", echo = FALSE}
+## Date the vignette was generated
+Sys.time()
+```
+
+Wallclock time spent generating the vignette.
+
+```{r "reproduce2", echo = FALSE}
+## Processing time in seconds
+totalTime <- diff(c(startTime, Sys.time()))
+round(totalTime, digits = 3)
+```
+
+`R` session information.
+
+```{r "reproduce3", echo = FALSE}
+## Session info
+options(width = 120)
+sessioninfo::session_info()
+```
+
+# References

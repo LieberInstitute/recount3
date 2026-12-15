@@ -1,3 +1,20 @@
+# recount3 1.25.21
+
+DOCUMENTATION
+
+* Added two vignettes: "recount3 for GTEx data" and "recount3 for TCGA
+data". They explain how the GTEx and TCGA projects are organized in
+`recount3`, which metadata they have, and how to choose samples with the
+`samples` argument of `create_rse()`. The GTEx guide shows how to choose
+samples in the GTEx analysis freeze and how to combine GTEx and TCGA samples.
+The TCGA guide explains the TCGA barcodes and how to match the samples to
+the current GDC data with `expand_tcga_gdc()`. Both use small projects
+(GTEx `KIDNEY`, TCGA `KICH` and `CHOL`) so that they are quick to build.
+The quick start guide and the README link to them. See
+<https://github.com/LieberInstitute/recount3/issues/46>. They are also a
+first step towards splitting the documentation into shorter guides, as
+discussed at <https://github.com/LieberInstitute/recount3/issues/45>.
+
 # recount3 1.25.20
 
 NEW FEATURES
