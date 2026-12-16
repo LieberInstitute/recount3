@@ -92,7 +92,7 @@ CampusCenter for Computational Biology, Johns Hopkins
 University<br><a class="author_email" href="mailto:#"></a><a href="mailto:lcolladotor@gmail.com" class="email">lcolladotor@gmail.com</a>
       </address>
                   
-            <h4 data-toc-skip class="date">15 December 2026</h4>
+            <h4 data-toc-skip class="date">16 December 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/vignettes/recount3-counts.Rmd" class="external-link"><code>vignettes/recount3-counts.Rmd</code></a></small>
       <div class="hidden name"><code>recount3-counts.Rmd</code></div>
@@ -125,30 +125,30 @@ has 12 single-end samples.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Create a RSE object at the gene level for SRP009615</span></span>
 <span><span class="va">human_projects</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/available_projects.html">available_projects</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:28 caching file sra.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:28 caching file gtex.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:29 caching file tcga.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:29 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:29 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:30 caching file ega.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:30 caching file LIBD.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:04 caching file sra.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:04 caching file gtex.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:04 caching file tcga.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:05 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:05 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:06 caching file ega.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:06 caching file LIBD.recount_project.MD.gz.</span></span>
 <span><span class="va">proj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
 <span>    <span class="va">human_projects</span>,</span>
 <span>    <span class="va">project</span> <span class="op">==</span> <span class="st">"SRP009615"</span> <span class="op">&amp;</span> <span class="va">project_type</span> <span class="op">==</span> <span class="st">"data_sources"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">rse_gene</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span><span class="va">proj_info</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:35 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:35 caching file sra.sra.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:35 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:36 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:36 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:36 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:38 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:38 caching file human.gene_sums.G026.gtf.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:38 downloading and reading the counts: 12 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:11 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:11 caching file sra.sra.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:12 caching file sra.recount_project.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:12 caching file sra.recount_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:12 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:13 caching file sra.recount_pred.SRP009615.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:14 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:14 caching file human.gene_sums.G026.gtf.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:15 downloading and reading the counts: 12 samples across</span></span>
 <span><span class="co">#&gt;   63856 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:39 caching file sra.gene_sums.SRP009615.G026.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:35:39 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:15 caching file sra.gene_sums.SRP009615.G026.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:37:15 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/SummarizedExperiment/man/SummarizedExperiment-class.html" class="external-link">assayNames</a></span><span class="op">(</span><span class="va">rse_gene</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "raw_counts"</span></span></code></pre></div>
@@ -370,9 +370,9 @@ samples.</p>
 <h2 id="reproducibility">Reproducibility<a class="anchor" aria-label="anchor" href="#reproducibility"></a>
 </h2>
 <p>Date the vignette was generated.</p>
-<pre><code><span><span class="co">#&gt; [1] "2026-12-15 22:35:42 UTC"</span></span></code></pre>
+<pre><code><span><span class="co">#&gt; [1] "2026-12-16 15:37:19 UTC"</span></span></code></pre>
 <p>Wallclock time spent generating the vignette.</p>
-<pre><code><span><span class="co">#&gt; Time difference of 23.53 secs</span></span></code></pre>
+<pre><code><span><span class="co">#&gt; Time difference of 25.688 secs</span></span></code></pre>
 <p><code>R</code> session information.</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #00BBBB; font-weight: bold;">─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt;  <span style="color: #555555; font-style: italic;">setting </span> <span style="color: #555555; font-style: italic;">value</span></span></span>
@@ -384,7 +384,7 @@ samples.</p>
 <span><span class="co">#&gt;  collate  en_US.UTF-8</span></span>
 <span><span class="co">#&gt;  ctype    en_US.UTF-8</span></span>
 <span><span class="co">#&gt;  tz       UTC</span></span>
-<span><span class="co">#&gt;  date     2026-12-15</span></span>
+<span><span class="co">#&gt;  date     2026-12-16</span></span>
 <span><span class="co">#&gt;  pandoc   3.14 @ /usr/bin/ (via rmarkdown)</span></span>
 <span><span class="co">#&gt;  quarto   1.10.19 @ /usr/local/bin/quarto</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -400,7 +400,7 @@ samples.</p>
 <span><span class="co">#&gt;  BiocGenerics         * 0.60.1     <span style="color: #555555;">2026-12-01</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  BiocIO                 1.24.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  BiocManager            1.30.27    <span style="color: #555555;">2025-11-14</span> <span style="color: #555555;">[2]</span> <span style="color: #555555;">CRAN (R 4.6.2)</span></span></span>
-<span><span class="co">#&gt;  BiocParallel           1.48.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
+<span><span class="co">#&gt;  BiocParallel           1.48.0.1   <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  BiocStyle            * 2.42.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  Biostrings             2.82.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  bit                    4.6.0      <span style="color: #555555;">2025-03-06</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
@@ -422,7 +422,7 @@ samples.</p>
 <span><span class="co">#&gt;  curl                   8.3.0      <span style="color: #555555;">2026-12-11</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  data.table             1.18.6.1   <span style="color: #555555;">2026-08-24</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  DBI                    1.4.0      <span style="color: #555555;">2026-11-30</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
-<span><span class="co">#&gt;  dbplyr                 2.6.0      <span style="color: #555555;">2026-06-17</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
+<span><span class="co">#&gt;  dbplyr                 2.6.1      <span style="color: #555555;">2026-12-15</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  DelayedArray           0.40.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  derfinder              1.48.2     <span style="color: #555555;">2026-12-14</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  derfinderHelper        1.48.1     <span style="color: #555555;">2026-12-14</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
@@ -478,7 +478,7 @@ samples.</p>
 <span><span class="co">#&gt;  pkgdown                <span style="color: #BB00BB; font-weight: bold;">2.2.1.9000</span> <span style="color: #555555;">2026-12-12</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">Github (r-lib/pkgdown@f69b62a)</span></span></span>
 <span><span class="co">#&gt;  plyr                   1.8.9      <span style="color: #555555;">2023-10-02</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  png                    0.1-9      <span style="color: #555555;">2026-03-15</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
-<span><span class="co">#&gt;  purrr                  1.2.2      <span style="color: #555555;">2026-04-10</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
+<span><span class="co">#&gt;  purrr                  1.3.0      <span style="color: #555555;">2026-12-15</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  qvalue                 2.46.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  R.methodsS3            1.8.2      <span style="color: #555555;">2022-06-13</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  R.oo                   1.27.1     <span style="color: #555555;">2025-05-02</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
@@ -490,7 +490,7 @@ samples.</p>
 <span><span class="co">#&gt;  RCurl                  1.98-1.20  <span style="color: #555555;">2026-08-21</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  readr                  2.2.0      <span style="color: #555555;">2026-02-19</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  recount                1.40.1     <span style="color: #555555;">2026-12-13</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
-<span><span class="co">#&gt;  recount3             * 1.25.24    <span style="color: #555555;">2026-12-15</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor</span></span></span>
+<span><span class="co">#&gt;  recount3             * 1.25.24    <span style="color: #555555;">2026-12-16</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor</span></span></span>
 <span><span class="co">#&gt;  rentrez                1.2.4      <span style="color: #555555;">2025-06-11</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  reshape2               1.4.5      <span style="color: #555555;">2025-11-12</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  restfulr               0.0.17     <span style="color: #555555;">2026-06-11</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>

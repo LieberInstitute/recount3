@@ -163,13 +163,13 @@ structure of the TCGA barcodes.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Find the TCGA cholangiocarcinoma project, which has 45 samples</span></span></span>
 <span class="r-in"><span><span class="va">human_projects</span> <span class="op">&lt;-</span> <span class="fu"><a href="available_projects.html">available_projects</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:42 caching file sra.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:42 caching file gtex.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:43 caching file tcga.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:43 caching file ANSWER_ALS.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:43 caching file TARGET_ALS.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:43 caching file ega.recount_project.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:44 caching file LIBD.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:34:59 caching file sra.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:00 caching file gtex.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:00 caching file tcga.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:00 caching file ANSWER_ALS.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:01 caching file TARGET_ALS.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:01 caching file ega.recount_project.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:02 caching file LIBD.recount_project.MD.gz.</span>
 <span class="r-in"><span><span class="va">proj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="va">human_projects</span>,</span></span>
 <span class="r-in"><span>    <span class="va">project</span> <span class="op">==</span> <span class="st">"CHOL"</span> <span class="op">&amp;</span> <span class="va">file_source</span> <span class="op">==</span> <span class="st">"tcga"</span> <span class="op">&amp;</span></span></span>
@@ -178,22 +178,22 @@ structure of the TCGA barcodes.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Create a RSE object at the gene level</span></span></span>
 <span class="r-in"><span><span class="va">rse_gene_CHOL</span> <span class="op">&lt;-</span> <span class="fu"><a href="create_rse.html">create_rse</a></span><span class="op">(</span><span class="va">proj_info</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:45 downloading and reading the metadata.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:46 caching file tcga.tcga.CHOL.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:46 caching file tcga.recount_project.CHOL.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:46 caching file tcga.recount_qc.CHOL.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:46 caching file tcga.recount_seq_qc.CHOL.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:47 downloading and reading the feature information.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:47 caching file human.gene_sums.G026.gtf.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:47 downloading and reading the counts: 45 samples across</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:03 downloading and reading the metadata.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:04 caching file tcga.tcga.CHOL.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:04 caching file tcga.recount_project.CHOL.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:04 caching file tcga.recount_qc.CHOL.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:05 caching file tcga.recount_seq_qc.CHOL.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:05 downloading and reading the feature information.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:06 caching file human.gene_sums.G026.gtf.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:06 downloading and reading the counts: 45 samples across</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   63856 features.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:48 caching file tcga.gene_sums.CHOL.G026.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:48 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:06 caching file tcga.gene_sums.CHOL.G026.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:07 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   object.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Add the current GDC information</span></span></span>
 <span class="r-in"><span><span class="va">rse_gene_CHOL</span> <span class="op">&lt;-</span> <span class="fu">expand_tcga_gdc</span><span class="op">(</span><span class="va">rse_gene_CHOL</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-15 22:33:48 querying the GDC (Data Release 46.0) for the current</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-16 15:35:07 querying the GDC (Data Release 46.0) for the current</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   files and cases of <span style="color: #0000BB;">"TCGA-CHOL"</span>.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BB00;">✔</span> 44 of 45 samples matched a current GDC <span style="color: #0000BB;">"STAR - Counts"</span> file by aliquot</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   barcode.</span>
@@ -318,7 +318,7 @@ structure of the TCGA barcodes.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Data Release 46.0"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $date</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-15 22:33:49 UTC"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-12-16 15:35:08 UTC"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $fields</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "demographic.sex_at_birth"        "demographic.vital_status"       </span>
