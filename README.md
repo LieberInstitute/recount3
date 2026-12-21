@@ -204,13 +204,13 @@ The `ReCount` family involves the following teams:
 
 ## Where our visitors come from
 
-The number of visitors to the `recount3` websites ([rna.recount.bio](https://rna.recount.bio/), its documentation, the [study explorer](https://jhubiostatistics.shinyapps.io/recount3-study-explorer/), and this website) by country, from Google Analytics. We started collecting this information in December 2026. You can also open the [full report](https://datastudio.google.com/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d).
+The number of visitors to the `recount3` websites ([rna.recount.bio](https://rna.recount.bio/), its documentation, the [study explorer](https://jhubiostatistics.shinyapps.io/recount3-study-explorer/), and this website) by country, from Google Analytics. We started collecting this information in December 2026. You can also open the [full report](https://datastudio.google.com/reporting/b3b9b74d-96d9-4ab2-ad39-6a0e99265664).
 
-<div class="ga-map" data-external="1" data-src="https://datastudio.google.com/embed/reporting/693b9498-36fb-4a8f-8501-6db3aab6d63d/page/oJUFG" data-title="Visitors to the recount3 websites by country" data-canvas="1000x450" data-parts="map:22,29,635,400;table:657,29,331,400"></div>
+<div class="ga-map" data-external="1" data-src="https://datastudio.google.com/embed/reporting/b3b9b74d-96d9-4ab2-ad39-6a0e99265664/page/U2eFG" data-title="Visitors to the recount3 websites by country" data-canvas="1000x449" data-parts="map:15,30,552,405;table:567,30,400,405"></div>
 <script>
 /* Show a Data Studio map report so it can be read on any screen.
    Each <div class="ga-map"> names the report (data-src), its canvas size in
-   pixels (data-canvas="1000x450") and where its parts sit on that canvas
+   pixels (data-canvas="1000x449") and where its parts sit on that canvas
    (data-parts="map:x,y,w,h;table:x,y,w,h"). Wide screens show the whole
    report. Narrow screens show the report at full size, cropped into its parts
    stacked one above the other, each scaled to the screen width. If the report
