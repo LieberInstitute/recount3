@@ -1,3 +1,14 @@
+# recount3 1.25.25
+
+BUG FIXES
+
+* `read_metadata()`, and thus `create_rse()` and related functions, now always
+uses the name `recount_qc.intron_sum_%`. The `recount_qc` metadata files of
+10,088 mouse projects had a typo in this column name (`Iintron_sum_%`), so it
+was `recount_qc.iintron_sum_%` for them, unlike for the human projects and the
+28 other mouse projects. The values were right. If your code uses
+`recount_qc.iintron_sum_%`, change it to `recount_qc.intron_sum_%`.
+
 # recount3 1.25.24
 
 BUG FIXES

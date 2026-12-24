@@ -27,3 +27,23 @@ test_that("Incomplete metadata", {
     metadata_files <- file_retrieve(url)
     expect_warning(read_metadata(metadata_files), "The following metadata files are empty and will be dropped")
 })
+
+test_that("The intron_sum_% typo of the mouse projects is fixed", {
+    write_qc <- function(column) {
+        qc <- data.frame(1:2, c("SRR1", "SRR2"), "SRP1", c(1.5, 2.5), c(10L, 20L))
+        colnames(qc) <- c("rail_id", "external_id", "study", column, "intron_sum")
+        f <- tempfile(fileext = ".MD.gz")
+        con <- gzfile(f, "w")
+        on.exit(close(con))
+        write.table(qc, con, sep = "\t", quote = FALSE, row.names = FALSE)
+        c("sra.recount_qc.SRP1.MD.gz" = f)
+    }
+    typo <- write_qc("Iintron_sum_%")
+    right <- write_qc("intron_sum_%")
+    expect_true("Iintron_sum_%" %in% strsplit(readLines(typo)[1], "\t")[[1]])
+
+    ## It's not something that users need to know about
+    expect_silent(meta <- read_metadata(typo))
+    expect_equal(meta[["recount_qc.intron_sum_%"]], c(1.5, 2.5))
+    expect_identical(meta, read_metadata(right))
+})

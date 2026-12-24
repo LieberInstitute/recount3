@@ -12,7 +12,8 @@ metadata files.}
 }
 \value{
 A \code{data.frame()} with all lower case column names for the sample
-metadata.
+metadata. The \verb{recount_qc.intron_sum_\%} column always has this name, though
+the files of most mouse projects had a typo in it (\verb{Iintron_sum_\%}).
 }
 \description{
 This function reads in the \code{recount3} metadata files into R. You can first
