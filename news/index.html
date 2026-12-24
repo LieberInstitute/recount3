@@ -27,7 +27,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.24</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.25</span>
       </span>
     </div>
 
@@ -60,6 +60,12 @@
       <small>Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.25" id="recount3-12525">recount3 1.25.25<a class="anchor" aria-label="anchor" href="#recount3-12525"></a></h2>
+<p>BUG FIXES</p>
+<ul><li>
+<code><a href="../reference/read_metadata.html">read_metadata()</a></code>, and thus <code><a href="../reference/create_rse.html">create_rse()</a></code> and related functions, now always uses the name <code>recount_qc.intron_sum_%</code>. The <code>recount_qc</code> metadata files of 10,088 mouse projects had a typo in this column name (<code>Iintron_sum_%</code>), so it was <code>recount_qc.iintron_sum_%</code> for them, unlike for the human projects and the 28 other mouse projects. The values were right. If your code uses <code>recount_qc.iintron_sum_%</code>, change it to <code>recount_qc.intron_sum_%</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.24" id="recount3-12524">recount3 1.25.24<a class="anchor" aria-label="anchor" href="#recount3-12524"></a></h2>
 <p>BUG FIXES</p>
