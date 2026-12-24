@@ -8,7 +8,8 @@
 #' metadata files.
 #'
 #' @return A `data.frame()` with all lower case column names for the sample
-#' metadata.
+#' metadata. The `recount_qc.intron_sum_%` column always has this name, though
+#' the files of most mouse projects had a typo in it (`Iintron_sum_%`).
 #' @export
 #' @importFrom utils read.delim
 #'
@@ -130,6 +131,10 @@ read_metadata <- function(metadata_files) {
             cli::cli_warn("Replacing {.field run_acc} by {.field external_id} in {.file {names(meta_list)[i]}}.")
             colnames(meta_list[[i]])[colnames(meta_list[[i]]) == "run_acc"] <- "external_id"
         }
+
+        ## The recount_qc files of most mouse projects had a typo in this
+        ## column name, and users can have older copies in their cache
+        colnames(meta_list[[i]])[colnames(meta_list[[i]]) == "iintron_sum_%"] <- "intron_sum_%"
     }
 
     ## Merge the metadata files
