@@ -26,7 +26,9 @@ updates.}
 A \code{character(1)} with the path to the cached file.
 }
 \description{
-Download a remote file and cache it to re-use later
+The files that are already in the cache are downloaded again if they changed
+on the \code{recount3} servers, as some files were corrected after the original
+\code{recount3} release. See \url{https://rna.recount.bio/docs/whats-new.html}.
 }
 \examples{
 
