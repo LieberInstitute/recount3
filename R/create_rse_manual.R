@@ -254,10 +254,29 @@ create_rse_manual <- function(project,
         feature_info <- GenomicRanges::GRanges(feature_info)
     }
 
-    ## Warn about the projects whose gene and exon counts are wrong
-    ## See https://github.com/LieberInstitute/recount3/issues/62
     if (type %in% c("gene", "exon")) {
-        .warn_wrong_counts(project, project_home, organism, type)
+        counts_file <- file_retrieve(
+            url = locate_url(
+                project = project,
+                project_home = project_home,
+                type = type,
+                organism = organism,
+                annotation = annotation,
+                recount3_url = recount3_url
+            ),
+            bfc = bfc,
+            verbose = verbose
+        )
+        ## Some samples don't have counts for the annotations that were added
+        ## later, as they don't have BigWig files
+        metadata <- .keep_with_counts(
+            metadata,
+            counts_file,
+            samples,
+            type,
+            annotation,
+            project
+        )
     }
 
     if (verbose) {
@@ -268,21 +287,7 @@ create_rse_manual <- function(project,
         ))
     }
     if (type %in% c("gene", "exon")) {
-        counts <- read_counts(
-            file_retrieve(
-                url = locate_url(
-                    project = project,
-                    project_home = project_home,
-                    type = type,
-                    organism = organism,
-                    annotation = annotation,
-                    recount3_url = recount3_url
-                ),
-                bfc = bfc,
-                verbose = verbose
-            ),
-            samples = metadata$external_id
-        )
+        counts <- read_counts(counts_file, samples = metadata$external_id)
     } else if (type == "jxn") {
         counts <- Matrix::readMM(file_retrieve(
             url = jxn_files[grep("\\.MM\\.gz$", jxn_files)],
@@ -420,6 +425,60 @@ create_rse_manual <- function(project,
         S4Vectors::metadata(rse)$jxn_format <- NULL
     }
     return(rse)
+}
+
+## Keep the samples of the metadata that are in the gene or exon counts file,
+## with a warning if there are others. The samples that the user asked for are
+## not dropped: read_counts() explains which ones are not available.
+.keep_with_counts <- function(metadata, counts_file, samples, type,
+    annotation, project, call = rlang::caller_env()) {
+    use_other <- c(
+        "i" = "Samples without BigWig files don't have counts for the
+        annotations added after the original {.pkg recount3} release. Try with
+        another {.arg annotation}, see {.fn annotation_options}."
+    )
+    if (is.na(counts_file)) {
+        cli::cli_abort(
+            c(
+                "There are no {type} counts of project {.val {project}} for the
+                {.val {annotation}} annotation.",
+                use_other
+            ),
+            call = call
+        )
+    }
+    available <- colnames(utils::read.delim(
+        counts_file,
+        skip = 2,
+        nrows = 1,
+        check.names = FALSE
+    ))
+    has_counts <- metadata$external_id %in% available
+    if (all(has_counts) || !is.null(samples)) {
+        return(metadata)
+    }
+    if (!any(has_counts)) {
+        cli::cli_abort(
+            c(
+                "None of the samples of project {.val {project}} have {type}
+                counts for the {.val {annotation}} annotation.",
+                use_other
+            ),
+            call = call
+        )
+    }
+    n_drop <- sum(!has_counts)
+    cli::cli_warn(
+        c(
+            "Dropping {n_drop} of the {nrow(metadata)} samples of project
+            {.val {project}}, which {cli::qty(n_drop)}{?doesn't/don't} have
+            {type} counts for the
+            {.val {annotation}} annotation.",
+            use_other
+        ),
+        call = call
+    )
+    metadata[has_counts, , drop = FALSE]
 }
 
 ## Build the Seqinfo for a set of sequences using the table made by

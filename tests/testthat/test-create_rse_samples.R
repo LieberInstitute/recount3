@@ -121,3 +121,27 @@ test_that("read_counts() returns the samples in the order asked for", {
         rev_samples
     )
 })
+
+test_that("samples without counts for an annotation are dropped", {
+    metadata <- data.frame(external_id = c("a", "b", "c"))
+    write_counts <- function(samples) {
+        f <- tempfile(fileext = ".gz")
+        con <- gzfile(f, "w")
+        on.exit(close(con))
+        writeLines(c("##annotation=G050", "##date.generated=x", paste(c("gene_id", samples), collapse = "\t"), paste(c("g1", rep(1, length(samples))), collapse = "\t")), con)
+        f
+    }
+    keep <- function(f, samples = NULL) {
+        .keep_with_counts(metadata, f, samples, "gene", "gencode_v50", "SRP1")
+    }
+    expect_silent(all <- keep(write_counts(c("c", "b", "a"))))
+    expect_equal(all, metadata)
+    expect_warning(some <- keep(write_counts(c("c", "a"))), "Dropping 1 of the 3 samples.*doesn't")
+    expect_equal(some$external_id, c("a", "c"))
+    ## read_counts() has the error for the samples that the user asked for
+    f <- write_counts("a")
+    expect_equal(keep(f, samples = "b"), metadata)
+    expect_error(read_counts(f, samples = "b"), "Invalid sample name")
+    expect_error(keep(write_counts("d")), "None of the samples")
+    expect_error(keep(NA_character_), "There are no gene counts")
+})

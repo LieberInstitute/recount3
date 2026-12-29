@@ -3,8 +3,9 @@
 These scripts find the `recount3` projects whose gene and exon count files
 (`gene_sums` and `exon_sums`) have wrong values for many genes, while their
 BigWig files are correct. They made the list of projects at
-`inst/extdata/wrong_counts_projects.csv`, which `create_rse_manual()` uses to
-warn about these projects. See
+`results/wrong_counts_projects.csv`, which `create_rse_manual()` used to
+warn about these projects (from version 1.25.16 to 1.25.25, and from 1.24.13 to
+1.24.22) until their files were corrected. See
 <https://github.com/LieberInstitute/recount3/issues/62>, reported by
 @matthewhirschey.
 
@@ -39,7 +40,7 @@ wrong. The BigWig files and the `recount_qc` sample metadata are correct.
    projects, then again for the projects whose check failed (`NA`), which were
    due to network errors.
 6. `06_combine.R` combines the results into `results/human.tsv`,
-   `results/mouse.tsv`, and `inst/extdata/wrong_counts_projects.csv`.
+   `results/mouse.tsv`, and `results/wrong_counts_projects.csv`.
 
 The first 2,522 mouse and 1,109 human projects were checked with an earlier
 version of `04_check_projects.R` that read `chrM` from the remote BigWig files
