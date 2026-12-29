@@ -1,5 +1,5 @@
 ## Combine the results of 05_run_checks.sh into results/<organism>.tsv and the
-## list of projects with wrong counts in inst/extdata/wrong_counts_projects.csv
+## list of projects with wrong counts in results/wrong_counts_projects.csv
 wrong <- lapply(c("human", "mouse"), function(organism) {
     projects <- read.delim(paste0("projects_", organism, ".tsv"),
         header = FALSE, col.names = c("project", "project_home")
@@ -31,7 +31,7 @@ wrong <- lapply(c("human", "mouse"), function(organism) {
 })
 wrong <- do.call(rbind, wrong)
 wrong <- wrong[order(wrong$organism, wrong$project), ]
-write.csv(wrong, here::here("inst", "extdata", "wrong_counts_projects.csv"),
+write.csv(wrong, file.path("results", "wrong_counts_projects.csv"),
     row.names = FALSE, quote = FALSE
 )
 table(wrong$organism, substr(wrong$project, nchar(wrong$project), nchar(wrong$project)))
