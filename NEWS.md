@@ -1,3 +1,37 @@
+# recount3 1.25.26
+
+NEW FEATURES
+
+* `annotation_options()` has 3 new annotations, with gene and exon counts for
+all the samples with BigWig files: `"gencode_v50"` (GENCODE v50) and
+`"refseq_r202611"` (RefSeq `RS_2026_11`) for human, and `"gencode_v25"`
+(GENCODE M25) for mouse. The default annotations are the same as before. See
+<https://rna.recount.bio/docs/whats-new.html>.
+* `create_rse()` and `create_rse_manual()` now drop, with a warning, the
+samples that don't have counts for the annotation you asked for, instead of
+stopping with an error. This happens with the new annotations in
+`ANSWER_ALS_V5`, where 665 samples don't have BigWig files. If no sample has
+counts, the error suggests using another annotation.
+
+BUG FIXES
+
+* `file_retrieve()`, and thus `create_rse()` and related functions, now
+downloads again the files in your cache that have changed on the recount3
+servers. Previously, you kept using the old version of a file that was
+corrected, unless you removed it with `recount3_cache_rm()`.
+* `create_rse()` and `create_rse_manual()` no longer warn about the 1,843 mouse
+projects with wrong gene and exon counts reported by @matthewhirschey at
+<https://github.com/LieberInstitute/recount3/issues/62>, since their files have
+been corrected. While fixing them we checked the files of all the human and
+mouse projects, and corrected the others that had errors, including the exon
+counts of 805 human projects. See
+<https://rna.recount.bio/docs/whats-new.html> for the list.
+* `read_metadata()` now keeps the samples that are missing from the
+`recount_pred` file of their project, with `NA` in the `recount_pred` columns.
+Previously, `create_rse()` dropped them without a message. This affected 1,754
+samples of 59 human projects. The projects without any sample in this file were
+not affected.
+
 # recount3 1.25.25
 
 BUG FIXES
