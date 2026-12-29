@@ -138,7 +138,18 @@ read_metadata <- function(metadata_files) {
     }
 
     ## Merge the metadata files
-    meta <- Reduce(function(...) merge(..., by = keys), meta_list)
+    ## The recount_pred files don't have all the samples of some projects: keep
+    ## the samples, with NAs in the recount_pred columns
+    meta <- meta_list[[1]]
+    for (i in seq_along(meta_list)[-1]) {
+        meta <- merge(
+            meta,
+            meta_list[[i]],
+            by = keys,
+            all.x = grepl("\\.recount_pred\\.", names(meta_list)[i]) &&
+                !all(meta$external_id %in% meta_list[[i]]$external_id)
+        )
+    }
 
     ## Add the origin to the colnames
     origin <- vapply(
