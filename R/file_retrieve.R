@@ -1,5 +1,9 @@
 #' Download a remote file and cache it to re-use later
 #'
+#' The files that are already in the cache are downloaded again if they changed
+#' on the `recount3` servers, as some files were corrected after the original
+#' `recount3` release. See <https://rna.recount.bio/docs/whats-new.html>.
+#'
 #' @param url A `character(1)` with the file URL or the actual local path in
 #' which case, it won't be cached. If `length(url) > 1` , this function
 #' will be used recursively.
@@ -106,6 +110,24 @@ file_retrieve <-
         }
 
         .check_bfc(bfc)
+        ## Download again the files that changed on the recount3 servers
+        cached <- BiocFileCache::bfcquery(
+            bfc,
+            url,
+            field = "rname",
+            exact = TRUE
+        )
+        cached_file <- if (nrow(cached) == 1) {
+            unname(BiocFileCache::bfcrpath(bfc, rids = cached$rid))
+        }
+        if (!is.null(cached_file) && !is.na(cached_file) &&
+            .has_changed(cached_file, url, url_status)) {
+            cli::cli_inform(c(
+                "!" = "{basename(url)} has changed since it was cached:
+                downloading the new version."
+            ))
+            BiocFileCache::bfcdownload(bfc, cached$rid, ask = FALSE)
+        }
         if (verbose) {
             cli::cli_inform(c("i" = "{format(Sys.time())} caching file {basename(url)}."))
         }

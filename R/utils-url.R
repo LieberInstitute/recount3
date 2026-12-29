@@ -34,6 +34,8 @@
 ## * server_down: whether the server responded with a 5xx status code or
 ##   could not be reached at all
 ## * reason: the HTTP status, or the connection error message
+## * size and modified: the size in bytes of the file and when it was last
+##   modified, if the server says it, or NA
 .url_status <- function(url) {
     ## Local paths (or anything else that is not a URL) can't be from a
     ## server that is down
@@ -55,8 +57,33 @@
     list(
         ok = status < 400,
         server_down = status >= 500,
-        reason = httr::http_status(res)$message
+        reason = httr::http_status(res)$message,
+        size = .header(res, "content-length", as.numeric),
+        modified = .header(res, "last-modified", httr::parse_http_date)
     )
+}
+
+## A header of a response, or NA
+.header <- function(res, name, convert) {
+    value <- httr::headers(res)[[name]]
+    if (is.null(value)) {
+        return(NA)
+    }
+    suppressWarnings(convert(value))
+}
+
+## Whether a file from the recount3 servers has changed since it was cached.
+## Some files were corrected after the original recount3 release, such as the
+## ones from https://github.com/LieberInstitute/recount3/issues/62, and
+## BiocFileCache::bfcrpath() doesn't check it. The files from other servers are
+## not checked since they might always have a new date.
+.has_changed <- function(cached_file, url, url_status) {
+    if (.recount3_server(url) == "other" || !file.exists(cached_file)) {
+        return(FALSE)
+    }
+    info <- file.info(cached_file)
+    isTRUE(url_status$size != info$size) ||
+        isTRUE(url_status$modified > info$mtime)
 }
 
 ## The bullets explaining that a server is not available, with suggestions.
