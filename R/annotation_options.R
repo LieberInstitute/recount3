@@ -12,6 +12,19 @@
 #' * rabbit: Ensembl for the OryCun2.0 genome assembly (gene build from May
 #' 2019, which is the same across Ensembl releases 105 to 111).
 #'
+#' For human and mouse, these annotations were added after the original
+#' `recount3` release, with counts made from the BigWig file of each sample:
+#'
+#' * `"gencode_v50"` (human): GENCODE v50.
+#' * `"refseq_r202611"` (human): RefSeq `RS_2026_11`.
+#' * `"gencode_v25"` (mouse): GENCODE M25, the last release for GRCm38 (mm10).
+#'
+#' Their exon files have one row for each unique exon: an exon that is part of
+#' several genes has all their ids, separated by commas, in `gene_id`. They
+#' are not available for about 12 thousand samples without BigWig files, from
+#' some of the projects added to `recount3` after 2020 and the `ANSWER_ALS`
+#' project home: use another annotation for them.
+#'
 #' @section Custom organisms and annotations:
 #' With your own `recount3_url`, such as a local directory with the output of
 #' [Monorail](https://github.com/langmead-lab/monorail-external) in the

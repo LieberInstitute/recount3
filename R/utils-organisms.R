@@ -19,9 +19,11 @@
             gencode_v29 = "G029",
             fantom6_cat = "F006",
             refseq = "R109",
+            gencode_v50 = "G050",
+            refseq_r202611 = "R202611",
             spikeins
         ),
-        mouse = c(gencode_v23 = "M023", spikeins),
+        mouse = c(gencode_v23 = "M023", gencode_v25 = "M025", spikeins),
         ## rat, pig, and rabbit have a single main annotation from Ensembl
         rat = c(ensembl = "M105", spikeins),
         pig = c(ensembl = "MP11", spikeins),
