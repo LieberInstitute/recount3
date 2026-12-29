@@ -12,3 +12,11 @@ test_that("Spike-in annotation extentions", {
         expect_equal(annotation_ext(organism, "sirv"), "SIRV")
     }
 })
+
+test_that("Annotations added after the original release", {
+    expect_equal(annotation_ext("human", "gencode_v50"), "G050")
+    expect_equal(annotation_ext("human", "refseq_r202611"), "R202611")
+    expect_equal(annotation_ext("mouse", "gencode_v25"), "M025")
+    ## The exact match is used
+    expect_equal(annotation_ext("human", "refseq"), "R109")
+})

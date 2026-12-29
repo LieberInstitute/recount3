@@ -60,6 +60,7 @@ annotation_info <- function(
     }
 
     gencode_doc <- "https://www.gencodegenes.org/pages/data_format.html"
+    refseq_doc <- "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/"
     ensembl_doc <- "https://www.ensembl.org/info/website/upload/gff.html"
     ercc <- data.frame(
         annotation = "ercc",
@@ -92,21 +93,34 @@ annotation_info <- function(
                     "gencode_v26",
                     "gencode_v29",
                     "fantom6_cat",
-                    "refseq"
+                    "refseq",
+                    "gencode_v50",
+                    "refseq_r202611"
                 ),
-                source = c("GENCODE", "GENCODE", "FANTOM6 CAT", "RefSeq"),
+                source = c(
+                    "GENCODE",
+                    "GENCODE",
+                    "FANTOM6 CAT",
+                    "RefSeq",
+                    "GENCODE",
+                    "RefSeq"
+                ),
                 version = c(
                     "26 (Ensembl 88)",
                     "29 (Ensembl 94)",
                     "FANTOM6",
-                    "annotation release 109"
+                    "annotation release 109",
+                    "50",
+                    "RS_2026_11"
                 ),
                 genome = "hg38",
                 documentation = c(
                     gencode_doc,
                     gencode_doc,
                     "https://doi.org/10.1101/gr.254656.119",
-                    "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/"
+                    refseq_doc,
+                    gencode_doc,
+                    refseq_doc
                 )
             ),
             ercc,
@@ -114,9 +128,9 @@ annotation_info <- function(
         ),
         mouse = rbind(
             data.frame(
-                annotation = "gencode_v23",
+                annotation = c("gencode_v23", "gencode_v25"),
                 source = "GENCODE",
-                version = "M23 (Ensembl 98)",
+                version = c("M23 (Ensembl 98)", "M25 (Ensembl 100)"),
                 genome = "mm10",
                 documentation = gencode_doc
             ),
