@@ -39,5 +39,17 @@ c(
         journal = "Genome Biol",
         doi = "10.1186/s13059-021-02533-6",
         url = "https://doi.org/10.1186/s13059-021-02533-6"
+    ),
+    ## The files corrected in December 2026 and the annotations added then. This
+    ## DOI is for all the versions, and leads to the latest one.
+    bibentry(bibtype="misc",
+        title = "LieberInstitute/fix_counts_recount3_issue_62: recount3 issue 62 fix + new counts (human GENCODE v50 + RefSeq R202611 + mouse M25)",
+        author = personList(
+            as.person("Leonardo Collado-Torres")
+        ),
+        year = 2026,
+        publisher = "Zenodo",
+        doi = "10.5281/zenodo.25820933",
+        url = "https://doi.org/10.5281/zenodo.25820933"
     )
 )

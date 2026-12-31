@@ -122,7 +122,7 @@ As package developers, we try to explain clearly how to use our packages and in 
 
 ## Citing `r Biocpkg('recount3')`
 
-We hope that `r Biocpkg('recount3')` will be useful for your research. Please use the following information to cite the package and the overall approach. Thank you!
+We hope that `r Biocpkg('recount3')` will be useful for your research. Please use the following information to cite the package and the overall approach. If you use the files that were corrected in December 2026, or the annotations that were added then (GENCODE v50 and RefSeq `RS_2026_11` for human, and GENCODE M25 for mouse), please also cite the repository that has the code, the checks, and the list of samples that changed [@recount3issue62]. Thank you!
 
 ```{r 'citation'}
 ## Citation info

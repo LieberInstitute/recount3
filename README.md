@@ -97,7 +97,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>   project_. doi:10.18129/B9.bioc.recount3
 #>   <https://doi.org/10.18129/B9.bioc.recount3>.
 #>   https://github.com/LieberInstitute/recount3 - R package version
-#>   1.25.25, <http://www.bioconductor.org/packages/recount3>.
+#>   1.25.28, <http://www.bioconductor.org/packages/recount3>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -106,7 +106,7 @@ print(citation("recount3"), bibtex = TRUE)
 #>     author = {Leonardo Collado-Torres},
 #>     year = {2026},
 #>     url = {http://www.bioconductor.org/packages/recount3},
-#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.25},
+#>     note = {https://github.com/LieberInstitute/recount3 - R package version 1.25.28},
 #>     doi = {10.18129/B9.bioc.recount3},
 #>   }
 #> 
@@ -127,6 +127,24 @@ print(citation("recount3"), bibtex = TRUE)
 #>     journal = {Genome Biol},
 #>     doi = {10.1186/s13059-021-02533-6},
 #>     url = {https://doi.org/10.1186/s13059-021-02533-6},
+#>   }
+#> 
+#>   Collado-Torres L (2026).
+#>   "LieberInstitute/fix_counts_recount3_issue_62: recount3 issue 62 fix
+#>   + new counts (human GENCODE v50 + RefSeq R202611 + mouse M25)."
+#>   doi:10.5281/zenodo.25820933
+#>   <https://doi.org/10.5281/zenodo.25820933>.
+#>   <https://doi.org/10.5281/zenodo.25820933>.
+#> 
+#> A BibTeX entry for LaTeX users is
+#> 
+#>   @Misc{,
+#>     title = {LieberInstitute/fix_counts_recount3_issue_62: recount3 issue 62 fix + new counts (human GENCODE v50 + RefSeq R202611 + mouse M25)},
+#>     author = {Leonardo Collado-Torres},
+#>     year = {2026},
+#>     publisher = {Zenodo},
+#>     doi = {10.5281/zenodo.25820933},
+#>     url = {https://doi.org/10.5281/zenodo.25820933},
 #>   }
 ```
 
