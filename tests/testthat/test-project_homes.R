@@ -16,18 +16,19 @@ test_that("Default project homes by organism", {
     expect_true("data_sources/sra" %in% project_homes("pig"))
     expect_true("data_sources/sra" %in% project_homes("rabbit"))
 
-    ## The original recount3 release
-    expect_equal(
-        project_homes(
-            "human",
-            recount3_url = "https://data.idies.jhu.edu/recount3/data"
-        ),
+    ## The original recount3 release. IDIES can also have the data sources that
+    ## were added later, so we check that we have at least the original ones.
+    expect_true(all(
         c(
             "data_sources/sra",
             "data_sources/gtex",
             "data_sources/tcga"
-        )
-    )
+        ) %in%
+            project_homes(
+                "human",
+                recount3_url = "https://data.idies.jhu.edu/recount3/data"
+            )
+    ))
     expect_error(
         project_homes(recount3_url = file.path(tempdir(), "random")),
         "is not a valid supported URL"
