@@ -1,3 +1,12 @@
+# recount3 1.24.25
+
+NEW FEATURES
+
+* `citation("recount3")` and the vignettes now include the DOI of the repository
+with the code and checks of the files corrected in December 2026, and of the
+annotations added then: <https://doi.org/10.5281/zenodo.25820933>. This DOI is
+for all the versions of the repository.
+
 # recount3 1.24.24
 
 BUG FIXES
