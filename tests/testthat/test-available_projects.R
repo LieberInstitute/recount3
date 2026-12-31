@@ -33,30 +33,31 @@ test_that("number of available projects by organism works", {
     expect_gte(nrow(rabbit_projects), 3)
     expect_equal(unique(rabbit_projects$organism), "rabbit")
 
-    ## Test https://idies.jhu.edu/recount3/data URLs, which have the data
-    ## from the original recount3 release
-    expect_equal(
-        dim(available_projects(
-            "human",
-            recount3_url = "https://idies.jhu.edu/recount3/data"
-        )),
-        c(8742, 6)
+    ## Test https://idies.jhu.edu/recount3/data URLs, which have the projects
+    ## from the original recount3 release: 8,742 for human and 10,088 for mouse.
+    ## Since 2026-12-30 the mouse list can also have the projects added later, so
+    ## we check that we have at least the original ones.
+    human_idies <- available_projects(
+        "human",
+        recount3_url = "https://idies.jhu.edu/recount3/data"
     )
-    expect_equal(
-        dim(available_projects(
-            "mouse",
-            recount3_url = "https://idies.jhu.edu/recount3/data"
-        )),
-        c(10088, 6)
+    expect_equal(ncol(human_idies), 6)
+    expect_gte(nrow(human_idies), 8742)
+    mouse_idies <- available_projects(
+        "mouse",
+        recount3_url = "https://idies.jhu.edu/recount3/data"
     )
+    expect_equal(ncol(mouse_idies), 6)
+    expect_gte(nrow(mouse_idies), 10088)
+
     ## Note that https://idies.jhu.edu/recount3/data actually redirects to
     ## https://data.idies.jhu.edu/recount3/data/
     expect_equal(
-        dim(available_projects(
+        available_projects(
             "human",
             recount3_url = "https://data.idies.jhu.edu/recount3/data/"
-        )),
-        c(8742, 6)
+        ),
+        human_idies
     )
 })
 
