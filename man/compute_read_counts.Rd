@@ -38,6 +38,19 @@ and with a different name to avoid NAMESPACE conflicts. Note that the default
 value of \code{round} is different than in \code{recount::read_counts()}. This
 was done to match the default value of \code{round} in \code{transform_counts()}.
 }
+\section{Overlapping genes}{
+
+When the exons of several genes overlap, even in opposite strands, the same
+bases are part of the raw count of each gene. So the total of the raw counts
+of a sample can be larger than its total coverage (AUC), mostly when genes
+from ribosomal RNA have a lot of its coverage. This is expected, and doesn't
+change the scaling factors, since the AUC used by default counts each base
+of the genome only once. The total of the raw exon counts can be even
+larger, since exons of the same gene also overlap. See
+\code{vignette("recount3-counts", package = "recount3")} for more details and an
+example.
+}
+
 \examples{
 
 ## Create a RSE object at the gene level

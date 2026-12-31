@@ -58,6 +58,19 @@ This function computes the count scaling factors used by
 \code{transform_counts()}. This function is similar to
 \code{recount::scale_counts(factor_only = TRUE)}, but it is more general.
 }
+\section{Overlapping genes}{
+
+When the exons of several genes overlap, even in opposite strands, the same
+bases are part of the raw count of each gene. So the total of the raw counts
+of a sample can be larger than its total coverage (AUC), mostly when genes
+from ribosomal RNA have a lot of its coverage. This is expected, and doesn't
+change the scaling factors, since the AUC used by default counts each base
+of the genome only once. The total of the raw exon counts can be even
+larger, since exons of the same gene also overlap. See
+\code{vignette("recount3-counts", package = "recount3")} for more details and an
+example.
+}
+
 \examples{
 
 ## Download the metadata for SRP009615, a single-end study

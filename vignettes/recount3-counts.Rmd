@@ -105,6 +105,19 @@ head(qc, 4)
 
 Don't use the raw counts in methods that expect read counts, like `r Biocpkg('DESeq2')`, `r Biocpkg('edgeR')`, or `r Biocpkg('limma')` with `voom()`: these methods would treat each base as a read.
 
+## Overlapping genes {#overlapping-genes}
+
+The total of the raw counts of a sample can be **larger than its total coverage** (AUC). This is expected, and not an error in the files. The raw count of a gene includes all the coverage over its exons, without using the strand, as the coverage of `r Biocpkg('recount3')` is not separated by strand. When the exons of several genes overlap, even in opposite strands, the same bases are part of the raw count of each of these genes.
+
+The difference can be large when genes that overlap have a lot of the coverage of a sample, like the ones from ribosomal RNA (rRNA). For example, in the mouse project SRP170963 with the GENCODE M23 annotation, the total of the raw gene counts is larger than the AUC in 362 of the 369 samples, and 1.26 times the AUC in the median sample. Nearly all the difference is from 3 genes that overlap in an rRNA repeat of chr17: _Gm42418_, _AY036118_, and _CT010467.1_. If you count that region only once, the total is larger than the AUC in only 2 samples, which have almost no reads.
+
+In practice:
+
+* Don't use the total of the raw counts to check if a sample has the right data. You can compare it with the AUC, but a larger total is not enough to say that something is wrong.
+* The scaling factors of `transform_counts()` are not affected, since `recount_qc.bc_auc.all_reads_all_bases` counts each base of the genome only once. However, `recount_qc.bc_auc.all_reads_annotated_bases` can be larger than it, as it includes the exons of both strands.
+* The library sizes that other packages calculate by adding the counts of all the genes do include these repeated bases. If a few rRNA genes have a large part of the counts of your samples, consider removing them before you normalize the data.
+* The total of the raw exon counts can be even larger, since exons of the same gene also overlap, and some annotations list the same exon once for each of its transcripts.
+
 # Read counts
 
 `compute_read_counts()` divides the raw counts by the average mapped read length of each sample, which gives an estimate of the number of reads of each gene. For paired-end samples, the average mapped length is the length of both reads of a pair, so `compute_read_counts()` estimates the number of read pairs (fragments). You can check which samples are paired-end with `is_paired_end()`.
@@ -121,7 +134,7 @@ read_counts[gapdh, 1:4]
 head(colSums(read_counts) / 1e6, 4)
 ```
 
-The read counts keep the sequencing depth of each sample, so their totals are different across samples, and they are lower than the number of mapped reads, as not all reads overlap genes.
+The read counts keep the sequencing depth of each sample, so their totals are different across samples, and they are usually lower than the number of mapped reads, as not all reads overlap genes.
 
 # Scaled counts
 
@@ -136,10 +149,10 @@ assay(rse_gene, "counts")[gapdh, 1:4]
 colSums(assay(rse_gene, "counts")) / 1e6
 ```
 
-The total of the scaled counts of a sample is 40 million times the fraction of its coverage that is in genes, so it varies across samples. For example, the last two samples of SRP009615 have a lower fraction of their coverage in genes than the other samples.
+The total of the scaled counts of a sample is 40 million times the total of its raw counts divided by its AUC, so it varies across samples. This is close to the fraction of its coverage that is in genes, unless [genes that overlap](#overlapping-genes) have a lot of its coverage. For example, the last two samples of SRP009615 have a lower fraction of their coverage in genes than the other samples.
 
 ```{r "fraction_in_genes"}
-## Fraction of the coverage that is in genes
+## Approximate fraction of the coverage that is in genes
 round(colSums(assay(rse_gene, "raw_counts")) / qc$auc, 2)
 ```
 

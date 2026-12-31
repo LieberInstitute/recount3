@@ -17,6 +17,17 @@
 #' `recount::scale_counts()` but more general and with a different name to
 #' avoid NAMESPACE conflicts.
 #'
+#' @section Overlapping genes:
+#' When the exons of several genes overlap, even in opposite strands, the same
+#' bases are part of the raw count of each gene. So the total of the raw counts
+#' of a sample can be larger than its total coverage (AUC), mostly when genes
+#' from ribosomal RNA have a lot of its coverage. This is expected, and doesn't
+#' change the scaling factors, since the AUC used by default counts each base
+#' of the genome only once. The total of the raw exon counts can be even
+#' larger, since exons of the same gene also overlap. See
+#' `vignette("recount3-counts", package = "recount3")` for more details and an
+#' example.
+#'
 #' @param rse A
 #' [RangedSummarizedExperiment-class][SummarizedExperiment::RangedSummarizedExperiment-class]
 #' created by `create_rse()`.
@@ -121,6 +132,7 @@ transform_counts <- function(rse,
 #' @param paired_end A `logical()` vector specifying whether each
 #' sample is paired-end or not.
 #' @inheritParams is_paired_end
+#' @inheritSection transform_counts Overlapping genes
 #'
 #' @return A `numeric()` with the sample scale factors that are used by
 #' `transform_counts()`.
@@ -296,6 +308,7 @@ is_paired_end <- function(x,
 #'
 #' @inheritParams transform_counts
 #' @inheritParams is_paired_end
+#' @inheritSection transform_counts Overlapping genes
 #'
 #' @return A `matrix()` with the read counts. By default this function uses
 #' the average read length to the QC annotation.

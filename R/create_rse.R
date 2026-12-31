@@ -10,6 +10,7 @@
 #' information for the project you are interested in. You can find which
 #' project to work on using `available_projects()`.
 #' @inheritParams create_rse_manual
+#' @inheritSection transform_counts Overlapping genes
 #'
 #' @return A
 #'  [RangedSummarizedExperiment-class][SummarizedExperiment::RangedSummarizedExperiment-class]
