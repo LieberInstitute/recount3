@@ -1,3 +1,14 @@
+# recount3 1.24.26
+
+NEW FEATURES
+
+* The "recount3 counts guide" vignette and the documentation of `create_rse()`,
+`transform_counts()`, `compute_read_counts()`, and `compute_scale_factors()` now
+explain why the total of the raw counts of a sample can be larger than its total
+coverage: the same bases count for each of the genes that overlap. This was part
+of the report by @matthewhirschey at
+<https://github.com/LieberInstitute/recount3/issues/62>.
+
 # recount3 1.24.25
 
 NEW FEATURES
