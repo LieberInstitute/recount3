@@ -1,3 +1,10 @@
+# recount3 1.24.27
+
+BUG FIXES
+
+* Updated the test of `project_homes()` for the IDIES copy of recount3, which
+will also have the projects that were added after the original release.
+
 # recount3 1.24.26
 
 NEW FEATURES
