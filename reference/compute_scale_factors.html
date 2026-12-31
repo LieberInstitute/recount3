@@ -29,7 +29,7 @@ recount::scale_counts(factor_only = TRUE), but it is more general."><meta proper
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.25</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.29</span>
       </span>
     </div>
 
@@ -140,6 +140,20 @@ sample is paired-end or not.</p></dd>
     <p>A <code><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric()</a></code> with the sample scale factors that are used by
 <code><a href="transform_counts.html">transform_counts()</a></code>.</p>
     </div>
+    <div id="overlapping-genes">
+    <h2>Overlapping genes</h2>
+
+
+<p>When the exons of several genes overlap, even in opposite strands, the same
+bases are part of the raw count of each gene. So the total of the raw counts
+of a sample can be larger than its total coverage (AUC), mostly when genes
+from ribosomal RNA have a lot of its coverage. This is expected, and doesn't
+change the scaling factors, since the AUC used by default counts each base
+of the genome only once. The total of the raw exon counts can be even
+larger, since exons of the same gene also overlap. See
+<code><a href="../articles/recount3-counts.html">vignette("recount3-counts", package = "recount3")</a></code> for more details and an
+example.</p>
+    </div>
     <div id="see-also">
     <h2>See also</h2>
     <div class="dont-index"><p>Other count transformation functions:
@@ -160,11 +174,11 @@ sample is paired-end or not.</p></dd>
 <span class="r-in"><span>        <span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:29 caching file sra.sra.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:29 caching file sra.recount_project.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:30 caching file sra.recount_qc.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:30 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:30 caching file sra.recount_pred.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:54 caching file sra.sra.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:54 caching file sra.recount_project.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:55 caching file sra.recount_qc.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:55 caching file sra.recount_seq_qc.SRP009615.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:55 caching file sra.recount_pred.SRP009615.MD.gz.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Compute the scaling factors</span></span></span>
 <span class="r-in"><span><span class="fu">compute_scale_factors</span><span class="op">(</span><span class="va">SRP009615_meta</span>, by <span class="op">=</span> <span class="st">"auc"</span><span class="op">)</span></span></span>
@@ -187,11 +201,11 @@ sample is paired-end or not.</p></dd>
 <span class="r-in"><span>        <span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:31 caching file sra.sra.DRP000499.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:31 caching file sra.recount_project.DRP000499.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:32 caching file sra.recount_qc.DRP000499.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:32 caching file sra.recount_seq_qc.DRP000499.MD.gz.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:15:32 caching file sra.recount_pred.DRP000499.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:56 caching file sra.sra.DRP000499.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:56 caching file sra.recount_project.DRP000499.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:56 caching file sra.recount_qc.DRP000499.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:57 caching file sra.recount_seq_qc.DRP000499.MD.gz.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:20:57 caching file sra.recount_pred.DRP000499.MD.gz.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Compute the scaling factors</span></span></span>
 <span class="r-in"><span><span class="fu">compute_scale_factors</span><span class="op">(</span><span class="va">DRP000499_meta</span>, by <span class="op">=</span> <span class="st">"auc"</span><span class="op">)</span></span></span>

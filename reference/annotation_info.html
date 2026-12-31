@@ -32,7 +32,7 @@ documentation of GENCODE explains what the tag column is."><meta property="og:im
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.25</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.29</span>
       </span>
     </div>
 
@@ -144,55 +144,61 @@ used in <code>metadata(rse)$annotation_info</code>.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Information about all the annotations</span></span></span>
 <span class="r-in"><span><span class="fu">annotation_info</span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    organism  annotation annotation_ext                 source</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     human gencode_v26           G026                GENCODE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     human gencode_v29           G029                GENCODE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     human fantom6_cat           F006            FANTOM6 CAT</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     human      refseq           R109                 RefSeq</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5     human        ercc           ERCC ERCC spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6     human        sirv           SIRV SIRV spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7     mouse gencode_v23           M023                GENCODE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8     mouse        ercc           ERCC ERCC spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9     mouse        sirv           SIRV SIRV spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10      rat     ensembl           M105                Ensembl</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11      rat        ercc           ERCC ERCC spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12      rat        sirv           SIRV SIRV spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13      pig     ensembl           MP11                Ensembl</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14      pig        ercc           ERCC ERCC spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15      pig        sirv           SIRV SIRV spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16   rabbit     ensembl           MR20                Ensembl</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17   rabbit        ercc           ERCC ERCC spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18   rabbit        sirv           SIRV SIRV spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    organism     annotation annotation_ext                 source</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     human    gencode_v26           G026                GENCODE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     human    gencode_v29           G029                GENCODE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     human    fantom6_cat           F006            FANTOM6 CAT</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     human         refseq           R109                 RefSeq</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     human    gencode_v50           G050                GENCODE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     human refseq_r202611        R202611                 RefSeq</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     human           ercc           ERCC ERCC spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     human           sirv           SIRV SIRV spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     mouse    gencode_v23           M023                GENCODE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    mouse    gencode_v25           M025                GENCODE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    mouse           ercc           ERCC ERCC spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    mouse           sirv           SIRV SIRV spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13      rat        ensembl           M105                Ensembl</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14      rat           ercc           ERCC ERCC spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15      rat           sirv           SIRV SIRV spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16      pig        ensembl           MP11                Ensembl</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17      pig           ercc           ERCC ERCC spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18      pig           sirv           SIRV SIRV spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19   rabbit        ensembl           MR20                Ensembl</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20   rabbit           ercc           ERCC ERCC spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21   rabbit           sirv           SIRV SIRV spike-in controls</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                      version   genome</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                            26 (Ensembl 88)     hg38</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2                                            29 (Ensembl 94)     hg38</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                    FANTOM6     hg38</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4                                     annotation release 109     hg38</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                               92 sequences     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6                            7 sequences with 69 transcripts     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                           M23 (Ensembl 98)     mm10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                               92 sequences     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                            7 sequences with 69 transcripts     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                       105      rn7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                         50     hg38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                 RS_2026_11     hg38</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                               92 sequences     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                            7 sequences with 69 transcripts     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                           M23 (Ensembl 98)     mm10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                         M25 (Ensembl 100)     mm10</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11                                              92 sequences     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12                           7 sequences with 69 transcripts     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                       111 susScr11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                       105      rn7</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 14                                              92 sequences     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 15                           7 sequences with 69 transcripts     &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 gene build from May 2019 (the same in Ensembl 105 to 111)  oryCun2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16                                                       111 susScr11</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 17                                              92 sequences     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18                           7 sequences with 69 transcripts     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19 gene build from May 2019 (the same in Ensembl 105 to 111)  oryCun2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                                              92 sequences     &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                           7 sequences with 69 transcripts     &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                                  documentation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                                                          https://www.gencodegenes.org/pages/data_format.html</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 2                                                          https://www.gencodegenes.org/pages/data_format.html</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 3                                                                        https://doi.org/10.1101/gr.254656.119</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 4  https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                      https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6                                                                               https://www.lexogen.com/sirvs/</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                                          https://www.gencodegenes.org/pages/data_format.html</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                      https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                                               https://www.lexogen.com/sirvs/</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                        https://www.ensembl.org/info/website/upload/gff.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5                                                          https://www.gencodegenes.org/pages/data_format.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  https://www.ncbi.nlm.nih.gov/datasets/docs/v2/reference-docs/file-formats/annotation-files/about-ncbi-gff3/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7                                      https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8                                                                               https://www.lexogen.com/sirvs/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9                                                          https://www.gencodegenes.org/pages/data_format.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10                                                         https://www.gencodegenes.org/pages/data_format.html</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 11                                     https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 12                                                                              https://www.lexogen.com/sirvs/</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 13                                                        https://www.ensembl.org/info/website/upload/gff.html</span>
@@ -201,67 +207,81 @@ used in <code>metadata(rse)$annotation_info</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 16                                                        https://www.ensembl.org/info/website/upload/gff.html</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 17                                     https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 18                                                                              https://www.lexogen.com/sirvs/</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                     gene_gtf</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G026.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G029.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.F006.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.R109.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7    http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.M023.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8    http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9    http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10       http://duffel.rail.bio/recount3/rat/annotations/gene_sums/rat.gene_sums.M105.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11       http://duffel.rail.bio/recount3/rat/annotations/gene_sums/rat.gene_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12       http://duffel.rail.bio/recount3/rat/annotations/gene_sums/rat.gene_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13       http://duffel.rail.bio/recount3/pig/annotations/gene_sums/pig.gene_sums.MP11.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14       http://duffel.rail.bio/recount3/pig/annotations/gene_sums/pig.gene_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15       http://duffel.rail.bio/recount3/pig/annotations/gene_sums/pig.gene_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 http://duffel.rail.bio/recount3/rabbit/annotations/gene_sums/rabbit.gene_sums.MR20.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 http://duffel.rail.bio/recount3/rabbit/annotations/gene_sums/rabbit.gene_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 http://duffel.rail.bio/recount3/rabbit/annotations/gene_sums/rabbit.gene_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                     exon_gtf</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1    http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.G026.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.G029.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.F006.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4    http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.R109.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5    http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 6    http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 7    http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.M023.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 8    http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 9    http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 10       http://duffel.rail.bio/recount3/rat/annotations/exon_sums/rat.exon_sums.M105.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 11       http://duffel.rail.bio/recount3/rat/annotations/exon_sums/rat.exon_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 12       http://duffel.rail.bio/recount3/rat/annotations/exon_sums/rat.exon_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 13       http://duffel.rail.bio/recount3/pig/annotations/exon_sums/pig.exon_sums.MP11.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 14       http://duffel.rail.bio/recount3/pig/annotations/exon_sums/pig.exon_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 15       http://duffel.rail.bio/recount3/pig/annotations/exon_sums/pig.exon_sums.SIRV.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 16 http://duffel.rail.bio/recount3/rabbit/annotations/exon_sums/rabbit.exon_sums.MR20.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 17 http://duffel.rail.bio/recount3/rabbit/annotations/exon_sums/rabbit.exon_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 18 http://duffel.rail.bio/recount3/rabbit/annotations/exon_sums/rabbit.exon_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19                                                        https://www.ensembl.org/info/website/upload/gff.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20                                     https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21                                                                              https://www.lexogen.com/sirvs/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                      gene_gtf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G026.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G029.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.F006.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.R109.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.G050.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.R202611.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     http://duffel.rail.bio/recount3/human/annotations/gene_sums/human.gene_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.M023.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.M025.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13        http://duffel.rail.bio/recount3/rat/annotations/gene_sums/rat.gene_sums.M105.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14        http://duffel.rail.bio/recount3/rat/annotations/gene_sums/rat.gene_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15        http://duffel.rail.bio/recount3/rat/annotations/gene_sums/rat.gene_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16        http://duffel.rail.bio/recount3/pig/annotations/gene_sums/pig.gene_sums.MP11.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17        http://duffel.rail.bio/recount3/pig/annotations/gene_sums/pig.gene_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18        http://duffel.rail.bio/recount3/pig/annotations/gene_sums/pig.gene_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19  http://duffel.rail.bio/recount3/rabbit/annotations/gene_sums/rabbit.gene_sums.MR20.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20  http://duffel.rail.bio/recount3/rabbit/annotations/gene_sums/rabbit.gene_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21  http://duffel.rail.bio/recount3/rabbit/annotations/gene_sums/rabbit.gene_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                      exon_gtf</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.G026.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.G029.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.F006.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.R109.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.G050.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.R202611.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     http://duffel.rail.bio/recount3/human/annotations/exon_sums/human.exon_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.M023.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.M025.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13        http://duffel.rail.bio/recount3/rat/annotations/exon_sums/rat.exon_sums.M105.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14        http://duffel.rail.bio/recount3/rat/annotations/exon_sums/rat.exon_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15        http://duffel.rail.bio/recount3/rat/annotations/exon_sums/rat.exon_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16        http://duffel.rail.bio/recount3/pig/annotations/exon_sums/pig.exon_sums.MP11.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17        http://duffel.rail.bio/recount3/pig/annotations/exon_sums/pig.exon_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18        http://duffel.rail.bio/recount3/pig/annotations/exon_sums/pig.exon_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19  http://duffel.rail.bio/recount3/rabbit/annotations/exon_sums/rabbit.exon_sums.MR20.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20  http://duffel.rail.bio/recount3/rabbit/annotations/exon_sums/rabbit.exon_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21  http://duffel.rail.bio/recount3/rabbit/annotations/exon_sums/rabbit.exon_sums.SIRV.gtf.gz</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## Only for mouse</span></span></span>
 <span class="r-in"><span><span class="fu">annotation_info</span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   organism  annotation annotation_ext                 source</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1    mouse gencode_v23           M023                GENCODE</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2    mouse        ercc           ERCC ERCC spike-in controls</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3    mouse        sirv           SIRV SIRV spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    mouse gencode_v25           M025                GENCODE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    mouse        ercc           ERCC ERCC spike-in controls</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    mouse        sirv           SIRV SIRV spike-in controls</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                           version genome</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                M23 (Ensembl 98)   mm10</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2                    92 sequences   &lt;NA&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 7 sequences with 69 transcripts   &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2               M25 (Ensembl 100)   mm10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3                    92 sequences   &lt;NA&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 7 sequences with 69 transcripts   &lt;NA&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                             documentation</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1                     https://www.gencodegenes.org/pages/data_format.html</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3                                          https://www.lexogen.com/sirvs/</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2                     https://www.gencodegenes.org/pages/data_format.html</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 https://www.nist.gov/programs-projects/external-rna-controls-consortium</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4                                          https://www.lexogen.com/sirvs/</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                  gene_gtf</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.M023.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.M025.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 http://duffel.rail.bio/recount3/mouse/annotations/gene_sums/mouse.gene_sums.SIRV.gtf.gz</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                                                                                  exon_gtf</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> 1 http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.M023.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.ERCC.gtf.gz</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.SIRV.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.M025.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.ERCC.gtf.gz</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 http://duffel.rail.bio/recount3/mouse/annotations/exon_sums/mouse.exon_sums.SIRV.gtf.gz</span>
 </code></pre></div>
     </div>
   </div>

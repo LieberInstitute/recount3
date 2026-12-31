@@ -47,7 +47,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.25</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.29</span>
       </span>
     </div>
 
@@ -92,7 +92,7 @@ CampusCenter for Computational Biology, Johns Hopkins
 University<br><a class="author_email" href="mailto:#"></a><a href="mailto:lcolladotor@gmail.com" class="email">lcolladotor@gmail.com</a>
       </address>
                   
-            <h4 data-toc-skip class="date">24 December 2026</h4>
+            <h4 data-toc-skip class="date">31 December 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/vignettes/recount3-gtex.Rmd" class="external-link"><code>vignettes/recount3-gtex.Rmd</code></a></small>
       <div class="hidden name"><code>recount3-gtex.Rmd</code></div>
@@ -134,13 +134,13 @@ is <code>"gtex"</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Find all the available human projects</span></span>
 <span><span class="va">human_projects</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/available_projects.html">available_projects</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:41 caching file sra.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:41 caching file gtex.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:42 caching file tcga.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:42 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:43 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:43 caching file ega.recount_project.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:43 caching file LIBD.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:15 caching file sra.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:15 caching file gtex.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:15 caching file tcga.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:16 caching file ANSWER_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:16 caching file TARGET_ALS.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:16 caching file ega.recount_project.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:17 caching file LIBD.recount_project.MD.gz.</span></span>
 <span></span>
 <span><span class="co">## The GTEx projects</span></span>
 <span><span class="va">gtex_projects</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
@@ -197,17 +197,17 @@ GTEx projects, which can have thousands of samples, like
 <code class="sourceCode R"><span><span class="co">## Create a RSE object at the gene level for GTEx KIDNEY</span></span>
 <span><span class="va">proj_info</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">gtex_projects</span>, <span class="va">project</span> <span class="op">==</span> <span class="st">"KIDNEY"</span><span class="op">)</span></span>
 <span><span class="va">rse_gene</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span><span class="va">proj_info</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:47 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:48 caching file gtex.gtex.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:48 caching file gtex.recount_project.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:48 caching file gtex.recount_qc.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:50 caching file gtex.recount_seq_qc.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:50 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:50 caching file human.gene_sums.G026.gtf.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:51 downloading and reading the counts: 98 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:22 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:22 caching file gtex.gtex.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:22 caching file gtex.recount_project.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:23 caching file gtex.recount_qc.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:23 caching file gtex.recount_seq_qc.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:23 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:23 caching file human.gene_sums.G026.gtf.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:24 caching file gtex.gene_sums.KIDNEY.G026.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:24 downloading and reading the counts: 98 samples across</span></span>
 <span><span class="co">#&gt;   63856 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:51 caching file gtex.gene_sums.KIDNEY.G026.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:52 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:27 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span><span class="va">rse_gene</span></span>
 <span><span class="co">#&gt; class: RangedSummarizedExperiment </span></span>
@@ -362,10 +362,10 @@ of the project is still downloaded and cached.</p>
 <span>        type <span class="op">=</span> <span class="st">"metadata"</span></span>
 <span>    <span class="op">)</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:53 caching file gtex.gtex.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:53 caching file gtex.recount_project.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:53 caching file gtex.recount_qc.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:54 caching file gtex.recount_seq_qc.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:27 caching file gtex.gtex.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:28 caching file gtex.recount_project.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:28 caching file gtex.recount_qc.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:28 caching file gtex.recount_seq_qc.KIDNEY.MD.gz.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">metadata_KIDNEY</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  98 197</span></span>
 <span></span>
@@ -377,18 +377,18 @@ of the project is still downloaded and cached.</p>
 <span></span>
 <span><span class="co">## Create a RSE object with only those samples</span></span>
 <span><span class="va">rse_gene_cortex</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span><span class="va">proj_info</span>, samples <span class="op">=</span> <span class="va">cortex</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:54 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:54 caching file gtex.gtex.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:55 caching file gtex.recount_project.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:55 caching file gtex.recount_qc.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:55 caching file gtex.recount_seq_qc.KIDNEY.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:56 keeping 85 of the 98 samples of project <span style="color: #0000BB;">"KIDNEY"</span>.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:56 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:56 caching file human.gene_sums.G026.gtf.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:56 downloading and reading the counts: 85 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:28 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:29 caching file gtex.gtex.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:29 caching file gtex.recount_project.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:29 caching file gtex.recount_qc.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:29 caching file gtex.recount_seq_qc.KIDNEY.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:30 keeping 85 of the 98 samples of project <span style="color: #0000BB;">"KIDNEY"</span>.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:30 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:30 caching file human.gene_sums.G026.gtf.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:31 caching file gtex.gene_sums.KIDNEY.G026.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:31 downloading and reading the counts: 85 samples across</span></span>
 <span><span class="co">#&gt;   63856 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:57 caching file gtex.gene_sums.KIDNEY.G026.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:58 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:32 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">rse_gene_cortex</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 63856    85</span></span></code></pre></div>
@@ -412,17 +412,17 @@ samples.</p>
 <span>    <span class="va">project</span> <span class="op">==</span> <span class="st">"KICH"</span> <span class="op">&amp;</span> <span class="va">file_source</span> <span class="op">==</span> <span class="st">"tcga"</span> <span class="op">&amp;</span> <span class="va">project_type</span> <span class="op">==</span> <span class="st">"data_sources"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">rse_gene_KICH</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/create_rse.html">create_rse</a></span><span class="op">(</span><span class="va">proj_info_KICH</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:58 downloading and reading the metadata.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:58 caching file tcga.tcga.KICH.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:58 caching file tcga.recount_project.KICH.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:59 caching file tcga.recount_qc.KICH.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:59 caching file tcga.recount_seq_qc.KICH.MD.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:19:59 downloading and reading the feature information.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:20:00 caching file human.gene_sums.G026.gtf.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:20:00 downloading and reading the counts: 91 samples across</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:32 downloading and reading the metadata.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:32 caching file tcga.tcga.KICH.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:33 caching file tcga.recount_project.KICH.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:33 caching file tcga.recount_qc.KICH.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:33 caching file tcga.recount_seq_qc.KICH.MD.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:34 downloading and reading the feature information.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:34 caching file human.gene_sums.G026.gtf.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:34 caching file tcga.gene_sums.KICH.G026.gz.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:34 downloading and reading the counts: 91 samples across</span></span>
 <span><span class="co">#&gt;   63856 features.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:20:00 caching file tcga.gene_sums.KICH.G026.gz.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-24 07:20:01 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> 2026-12-31 05:25:36 constructing the <span style="color: #0000BB;">&lt;RangedSummarizedExperiment&gt;</span> (`rse`)</span></span>
 <span><span class="co">#&gt;   object.</span></span>
 <span></span>
 <span><span class="co">## Both RSE objects have the same features</span></span>
@@ -530,9 +530,9 @@ Genomic Data Commons.</p>
 <h2 id="reproducibility">Reproducibility<a class="anchor" aria-label="anchor" href="#reproducibility"></a>
 </h2>
 <p>Date the vignette was generated.</p>
-<pre><code><span><span class="co">#&gt; [1] "2026-12-24 07:20:06 UTC"</span></span></code></pre>
+<pre><code><span><span class="co">#&gt; [1] "2026-12-31 05:25:41 UTC"</span></span></code></pre>
 <p>Wallclock time spent generating the vignette.</p>
-<pre><code><span><span class="co">#&gt; Time difference of 32.996 secs</span></span></code></pre>
+<pre><code><span><span class="co">#&gt; Time difference of 36.534 secs</span></span></code></pre>
 <p><code>R</code> session information.</p>
 <pre><code><span><span class="co">#&gt; <span style="color: #00BBBB; font-weight: bold;">─ Session info ───────────────────────────────────────────────────────────────────────────────────────────────────────</span></span></span>
 <span><span class="co">#&gt;  <span style="color: #555555; font-style: italic;">setting </span> <span style="color: #555555; font-style: italic;">value</span></span></span>
@@ -544,7 +544,7 @@ Genomic Data Commons.</p>
 <span><span class="co">#&gt;  collate  en_US.UTF-8</span></span>
 <span><span class="co">#&gt;  ctype    en_US.UTF-8</span></span>
 <span><span class="co">#&gt;  tz       UTC</span></span>
-<span><span class="co">#&gt;  date     2026-12-24</span></span>
+<span><span class="co">#&gt;  date     2026-12-31</span></span>
 <span><span class="co">#&gt;  pandoc   3.14 @ /usr/bin/ (via rmarkdown)</span></span>
 <span><span class="co">#&gt;  quarto   1.10.19 @ /usr/local/bin/quarto</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -558,7 +558,7 @@ Genomic Data Commons.</p>
 <span><span class="co">#&gt;  BiocIO                 1.24.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  BiocManager            1.30.28    <span style="color: #555555;">2026-12-19</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  BiocParallel           1.48.1     <span style="color: #555555;">2026-12-15</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
-<span><span class="co">#&gt;  BiocStyle            * 2.42.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
+<span><span class="co">#&gt;  BiocStyle            * 2.42.2     <span style="color: #555555;">2026-12-27</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  Biostrings             2.82.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  bit                    4.6.0      <span style="color: #555555;">2025-03-06</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  bit64                  4.8.6      <span style="color: #555555;">2026-09-01</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
@@ -575,7 +575,7 @@ Genomic Data Commons.</p>
 <span><span class="co">#&gt;  data.table             1.18.6.1   <span style="color: #555555;">2026-08-24</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  DBI                    1.4.0      <span style="color: #555555;">2026-11-30</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  dbplyr                 2.6.1      <span style="color: #555555;">2026-12-15</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
-<span><span class="co">#&gt;  DelayedArray           0.40.0     <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
+<span><span class="co">#&gt;  DelayedArray           0.40.1     <span style="color: #555555;">2026-12-27</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  desc                   1.4.3      <span style="color: #555555;">2023-12-10</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  digest                 0.6.39     <span style="color: #555555;">2025-11-19</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  dplyr                  1.2.1      <span style="color: #555555;">2026-04-03</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
@@ -613,7 +613,7 @@ Genomic Data Commons.</p>
 <span><span class="co">#&gt;  R6                     2.6.1      <span style="color: #555555;">2025-02-15</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  ragg                   1.6.0      <span style="color: #555555;">2026-12-09</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  RCurl                  1.98-1.20  <span style="color: #555555;">2026-08-21</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
-<span><span class="co">#&gt;  recount3             * 1.25.25    <span style="color: #555555;">2026-12-24</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor</span></span></span>
+<span><span class="co">#&gt;  recount3             * 1.25.29    <span style="color: #555555;">2026-12-31</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor</span></span></span>
 <span><span class="co">#&gt;  restfulr               0.0.17     <span style="color: #555555;">2026-06-11</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  rjson                  0.2.23     <span style="color: #555555;">2024-09-16</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  rlang                  1.3.0      <span style="color: #555555;">2026-07-05</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
@@ -621,8 +621,8 @@ Genomic Data Commons.</p>
 <span><span class="co">#&gt;  Rsamtools              2.30.1     <span style="color: #555555;">2026-12-02</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  RSQLite                3.54.1     <span style="color: #555555;">2026-11-28</span> <span style="color: #555555;">[1]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  rtracklayer            1.74.1     <span style="color: #555555;">2026-12-15</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
-<span><span class="co">#&gt;  S4Arrays               1.14.3     <span style="color: #555555;">2026-12-16</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
-<span><span class="co">#&gt;  S4Vectors            * 0.52.1     <span style="color: #555555;">2026-12-01</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
+<span><span class="co">#&gt;  S4Arrays               1.14.4     <span style="color: #555555;">2026-12-27</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
+<span><span class="co">#&gt;  S4Vectors            * 0.52.2     <span style="color: #555555;">2026-12-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  sass                   0.5.0      <span style="color: #555555;">2026-11-20</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>
 <span><span class="co">#&gt;  Seqinfo              * 1.4.0      <span style="color: #555555;">2026-11-23</span> <span style="color: #555555;">[1]</span> <span style="color: #555555;">Bioconductor 3.24 (R 4.6.2)</span></span></span>
 <span><span class="co">#&gt;  sessioninfo            1.2.4      <span style="color: #555555;">2026-06-04</span> <span style="color: #555555;">[2]</span> <span style="color: #BB00BB; font-weight: bold;">RSPM (R 4.6.0)</span></span></span>

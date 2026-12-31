@@ -28,7 +28,7 @@ organism."><meta property="og:image" content="https://research.libd.org/recount3
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.25</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.29</span>
       </span>
     </div>
 
@@ -113,7 +113,16 @@ the main annotation is <code>"ensembl"</code>, which corresponds to:</p><ul><li>
 <li><p>pig: Ensembl release 111 for the Sscrofa11.1 genome assembly.</p></li>
 <li><p>rabbit: Ensembl for the OryCun2.0 genome assembly (gene build from May
 2019, which is the same across Ensembl releases 105 to 111).</p></li>
-</ul></div>
+</ul><p>For human and mouse, these annotations were added after the original
+<code>recount3</code> release, with counts made from the BigWig file of each sample:</p><ul><li><p><code>"gencode_v50"</code> (human): GENCODE v50.</p></li>
+<li><p><code>"refseq_r202611"</code> (human): RefSeq <code>RS_2026_11</code>.</p></li>
+<li><p><code>"gencode_v25"</code> (mouse): GENCODE M25, the last release for GRCm38 (mm10).</p></li>
+</ul><p>Their exon files have one row for each unique exon: an exon that is part of
+several genes has all their ids, separated by commas, in <code>gene_id</code>. They
+are not available for about 12 thousand samples without BigWig files, from
+some of the projects added to <code>recount3</code> after 2020 and the <code>ANSWER_ALS</code>
+project home: use another annotation for them.</p>
+    </div>
     <div id="custom-organisms-and-annotations">
     <h2>Custom organisms and annotations</h2>
 
@@ -146,10 +155,10 @@ are available.</p>
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">annotation_options</span><span class="op">(</span><span class="st">"human"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "gencode_v26" "gencode_v29" "fantom6_cat" "refseq"      "ercc"       </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6] "sirv"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "gencode_v26"    "gencode_v29"    "fantom6_cat"    "refseq"        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "gencode_v50"    "refseq_r202611" "ercc"           "sirv"          </span>
 <span class="r-in"><span><span class="fu">annotation_options</span><span class="op">(</span><span class="st">"mouse"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "gencode_v23" "ercc"        "sirv"       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "gencode_v23" "gencode_v25" "ercc"        "sirv"       </span>
 <span class="r-in"><span><span class="fu">annotation_options</span><span class="op">(</span><span class="st">"rat"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "ensembl" "ercc"    "sirv"   </span>
 <span class="r-in"><span><span class="fu">annotation_options</span><span class="op">(</span><span class="st">"pig"</span><span class="op">)</span></span></span>

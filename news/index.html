@@ -27,7 +27,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">recount3</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.25</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.29</span>
       </span>
     </div>
 
@@ -60,6 +60,37 @@
       <small>Source: <a href="https://github.com/LieberInstitute/recount3/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.29" id="recount3-12529">recount3 1.25.29<a class="anchor" aria-label="anchor" href="#recount3-12529"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>The “recount3 counts guide” vignette and the documentation of <code><a href="../reference/create_rse.html">create_rse()</a></code>, <code><a href="../reference/transform_counts.html">transform_counts()</a></code>, <code><a href="../reference/compute_read_counts.html">compute_read_counts()</a></code>, and <code><a href="../reference/compute_scale_factors.html">compute_scale_factors()</a></code> now explain why the total of the raw counts of a sample can be larger than its total coverage: the same bases count for each of the genes that overlap. This was part of the report by <a href="https://github.com/matthewhirschey" class="external-link">@matthewhirschey</a> at <a href="https://github.com/LieberInstitute/recount3/issues/62" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/62</a>.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.28" id="recount3-12528">recount3 1.25.28<a class="anchor" aria-label="anchor" href="#recount3-12528"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>
+<code>citation("recount3")</code> and the vignettes now include the DOI of the repository with the code and checks of the files corrected in December 2026, and of the annotations added then: <a href="https://doi.org/10.5281/zenodo.25820933" class="external-link uri">https://doi.org/10.5281/zenodo.25820933</a>. This DOI is for all the versions of the repository.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.27" id="recount3-12527">recount3 1.25.27<a class="anchor" aria-label="anchor" href="#recount3-12527"></a></h2>
+<p>BUG FIXES</p>
+<ul><li>Updated the tests of <code><a href="../reference/available_projects.html">available_projects()</a></code> for the IDIES copy of recount3, which has the corrected files since 2026-12-30.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.26" id="recount3-12526">recount3 1.25.26<a class="anchor" aria-label="anchor" href="#recount3-12526"></a></h2>
+<p>NEW FEATURES</p>
+<ul><li>
+<code><a href="../reference/annotation_options.html">annotation_options()</a></code> has 3 new annotations, with gene and exon counts for all the samples with BigWig files: <code>"gencode_v50"</code> (GENCODE v50) and <code>"refseq_r202611"</code> (RefSeq <code>RS_2026_11</code>) for human, and <code>"gencode_v25"</code> (GENCODE M25) for mouse. The default annotations are the same as before. See <a href="https://rna.recount.bio/docs/whats-new.html" class="external-link uri">https://rna.recount.bio/docs/whats-new.html</a>.</li>
+<li>
+<code><a href="../reference/create_rse.html">create_rse()</a></code> and <code><a href="../reference/create_rse_manual.html">create_rse_manual()</a></code> now drop, with a warning, the samples that don’t have counts for the annotation you asked for, instead of stopping with an error. This happens with the new annotations in <code>ANSWER_ALS_V5</code>, where 665 samples don’t have BigWig files. If no sample has counts, the error suggests using another annotation.</li>
+</ul><p>BUG FIXES</p>
+<ul><li>
+<code><a href="../reference/file_retrieve.html">file_retrieve()</a></code>, and thus <code><a href="../reference/create_rse.html">create_rse()</a></code> and related functions, now downloads again the files in your cache that have changed on the recount3 servers. Previously, you kept using the old version of a file that was corrected, unless you removed it with <code><a href="../reference/recount3_cache_rm.html">recount3_cache_rm()</a></code>.</li>
+<li>
+<code><a href="../reference/create_rse.html">create_rse()</a></code> and <code><a href="../reference/create_rse_manual.html">create_rse_manual()</a></code> no longer warn about the 1,843 mouse projects with wrong gene and exon counts reported by <a href="https://github.com/matthewhirschey" class="external-link">@matthewhirschey</a> at <a href="https://github.com/LieberInstitute/recount3/issues/62" class="external-link uri">https://github.com/LieberInstitute/recount3/issues/62</a>, since their files have been corrected. While fixing them we checked the files of all the human and mouse projects, and corrected the others that had errors, including the exon counts of 805 human projects. See <a href="https://rna.recount.bio/docs/whats-new.html" class="external-link uri">https://rna.recount.bio/docs/whats-new.html</a> for the list.</li>
+<li>
+<code><a href="../reference/read_metadata.html">read_metadata()</a></code> now keeps the samples that are missing from the <code>recount_pred</code> file of their project, with <code>NA</code> in the <code>recount_pred</code> columns. Previously, <code><a href="../reference/create_rse.html">create_rse()</a></code> dropped them without a message. This affected 1,754 samples of 59 human projects. The projects without any sample in this file were not affected.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.25" id="recount3-12525">recount3 1.25.25<a class="anchor" aria-label="anchor" href="#recount3-12525"></a></h2>
 <p>BUG FIXES</p>
