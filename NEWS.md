@@ -1,3 +1,10 @@
+# recount3 1.24.24
+
+BUG FIXES
+
+* Updated the tests of `available_projects()` for the IDIES copy of recount3,
+which has the corrected files since 2026-12-30.
+
 # recount3 1.24.23
 
 NEW FEATURES
